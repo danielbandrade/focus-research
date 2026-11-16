@@ -14,7 +14,7 @@ At each common quarterly origin, the AR(1) agent uses only previously realized i
 
 ## 2. Why simulation?
 
-The AR(1) agent repeatedly estimates its rule and generates a forward path from its own predictions. Unlike a fixed historical forecast series, its expectations are produced by a specified decision rule at each origin. A paired circular block bootstrap then simulates resamples of the historical forecast episodes to estimate uncertainty in the agents' accuracy difference. Neither step simulates prices changing in response to agents' choices; there are no interacting agents or random AR(1) shocks.
+The AR(1) agent repeatedly estimates its rule and generates a forward path from its own predictions. Unlike a fixed historical forecast series, its expectations are produced by a specified decision rule at each origin. This is a deterministic replay over historical forecast origins: the agents do not interact or change realized inflation, and no random shocks are added to the AR(1) forecasts.
 
 ## 3. Proposed methods
 
@@ -23,7 +23,6 @@ The AR(1) agent repeatedly estimates its rule and generates a forward path from 
 3. **Run the AR(1) agent.** Fit `y_q = alpha + phi*y_(q-1) + error_q` by ordinary least squares on an expanding history. Refit once per quarter, recursively predict four quarterly log changes, and convert the first 1, 2, and 4 predicted changes to cumulative percentage inflation. Save each fit's coefficients and training end date to audit the information boundary.
 4. **Run the Focus agent.** Compound the published monthly Focus IPCA medians for the same 3, 6, and 12 months (`Indicador = 'IPCA'`, `baseCalculo = 0`). These constructed cumulative paths are not medians of institution-level cumulative forecasts. Keep the BCB's published 12-month series as a distinct descriptive benchmark.
 5. **Compare matched errors.** For each agent and horizon, compute forecast minus realized IPCA, bias, mean absolute error (MAE), RMSE, and the paired difference in absolute error. Compare agents within each horizon; longer cumulative windows have a different scale. Inspect distributions and changes over time.
-6. **Quantify uncertainty.** Use **10,000 paired circular moving-block bootstrap draws** with four-quarter blocks and seed `20261113`. Resample complete quarterly rows to retain the agents' pairing and some dependence from overlapping 12-month outcomes. Report percentile 95% intervals and the fraction of draws favoring Focus for each horizon. Treat these as uncertainty about the historical accuracy gap, not a guarantee of future superiority.
 
 The [quarterly agent notebook](ipca_quarterly_agent_comparison.ipynb) implements the comparison in R and checks the outcome windows directly against the IBGE index. The [monthly Focus panel notebook](ipca_rolling_horizon_comparison.ipynb) constructs its input. The existing [monthly AR(1) comparison](ipca_focus_vs_ar1_comparison.ipynb) uses a different, monthly refit schedule and is not the main simulation.
 
@@ -36,7 +35,7 @@ The [quarterly agent notebook](ipca_quarterly_agent_comparison.ipynb) implements
 | Forward cumulative IPCA | Shared realized outcome over 1, 2, or 4 quarters | Same IBGE index |
 | Signed and absolute error | Each agent's forecast minus realized inflation, in percentage points | Derived on the matched origins |
 
-The local Focus snapshot is `20261029T204913Z`; the IBGE index ends in December 2025. The validated comparison has **73 quarterly origins**. Preliminary MAEs (Focus versus AR(1), in percentage points) are **0.396 versus 0.648** at 3 months, **0.866 versus 1.160** at 6 months, and **1.572 versus 1.821** at 12 months. The paired four-quarter-block bootstrap interval for Focus's 12-month MAE gain crosses zero, so that horizon does not show a clear advantage under this uncertainty check.
+The local Focus snapshot is `20261029T204913Z`; the IBGE index ends in December 2025. The validated comparison has **73 quarterly origins**. Preliminary MAEs (Focus versus AR(1), in percentage points) are **0.396 versus 0.648** at 3 months, **0.866 versus 1.160** at 6 months, and **1.572 versus 1.821** at 12 months. These are descriptive differences in this historical sample.
 
 Focus statistics are aggregates, not individual institution forecasts. The AR(1) agent's information set is narrower than that of Focus respondents. Historical data revisions, inflation-regime changes, the assumed publication lag, and overlapping outcomes limit interpretation. Local input CSVs and generated comparison data are ignored by Git; see [data rebuild instructions](data/README.md).
 
@@ -44,7 +43,7 @@ Focus statistics are aggregates, not individual institution forecasts. The AR(1)
 
 - A reproducible quarterly panel containing both agents' forecasts, fitted AR(1) coefficients, training end dates, realized IPCA, and errors.
 - Matched MAE, bias, and RMSE comparisons for 3-, 6-, and 12-month horizons, plus an accuracy figure.
-- Paired block-bootstrap intervals for each MAE difference and a discussion of the limits of this agent analogy.
+- A discussion of the limits of this agent analogy, including information differences and overlapping outcomes.
 - A separate annual forecast check and published 12-month Focus benchmark as supporting descriptive analyses.
 
 ## 6. Timeline: Weeks 13–15
@@ -52,7 +51,7 @@ Focus statistics are aggregates, not individual institution forecasts. The AR(1)
 | Week | Milestone |
 | --- | --- |
 | **13** | Validate the Focus panel, IBGE index, quarterly training dates, and common outcome windows. |
-| **14** | Run quarterly agents, compare errors, inspect distributions, and complete the paired bootstrap. |
+| **14** | Run quarterly agents, compare errors, and inspect distributions. |
 | **15** | Prepare the **6–8 slide, 10-minute presentation for December 14** and the **6–8 page article by December 18**, including the paper's methodological attribution, limitations, reproducible code, and AI-use statement. |
 
 The article follows the required structure in [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md).
