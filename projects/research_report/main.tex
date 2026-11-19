@@ -4,6 +4,7 @@
 \usepackage{url}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{amsmath}
 
 % Outline for the required 6--8 page final article.
 \title{Historical Accuracy of Rolling Focus IPCA Forecasts}
@@ -22,15 +23,16 @@
     \item How does a quarterly refitted AR(1) forecasting agent compare with an agent using Focus forecasts on matched dates?
   \end{itemize}
   \item Main finding: cumulative mean absolute error (MAE) is 0.434, 0.953, and 1.794 percentage points, respectively, across 279 matched forecast months.
-  \item On the 73 quarterly origins used for the agent simulation, Focus has lower MAE at all three horizons.
+  \item On the 73 matched quarterly origins, Focus has lower MAE at all three horizons. AR(1) has slightly lower root mean squared error (RMSE) at 12 months.
 \end{itemize}
 \end{abstract}
 
 \section{Introduction}
-\begin{itemize}
-  \item Motivate the comparison of past Focus expectations with realized Brazilian IPCA.
-  \item Introduce the quarterly AR(1) forecasting agent inspired by Poledna et al.~\cite{poledna2023}, and compare it with Focus on identical dates and horizons.
-\end{itemize}
+This study compares expectations from the Central Bank of Brazil's Focus survey with realized inflation measured by the national consumer price index (IPCA). It describes errors over rolling 3-, 6-, and 12-month cumulative windows through 2025, compares Focus with a quarterly refitted AR(1) on matched dates, and examines whether dispersion in the published 12-month survey forecast is associated with the size of subsequent errors.
+
+Previous comparisons reach different conclusions about the relative accuracy of survey and model forecasts. Carvalho and Minella~\cite{carvalho2012} find that survey inflation forecasts performed similarly to or better than autoregressive benchmarks and that common errors dominated respondent-specific errors. Gaglianone et al.~\cite{gaglianone2016} compound recursive monthly AR(1) forecasts to predict 12-month IPCA. Their out-of-sample comparison reports lower mean squared error for the Focus consensus than for AR(1). Duarte and Castelar~\cite{duarte2019} report in a conference abstract that naïve and ARMA benchmarks had lower RMSE than Focus at the same three horizons studied here. The abstract gives January 2005 through December 2017 as the model estimation period and provides limited detail on the forecast origins and target construction.
+
+Araujo and Gaglianone~\cite{araujo2010} account for serial correlation in tests of survey forecast bias across horizons. The results depend on the choice of sample. Our evaluation updates the historical record and compares the published 12-month Focus forecast with a cumulative forecast constructed from monthly medians. It also reports a calendar-year check based on a fixed December forecast checkpoint.
 
 \section{Methods}
 
@@ -38,7 +40,7 @@
 The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for following 3, 6 and 12 months. On the other hand, the Brazilian Institute for Statistcs (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use 279 forecast dates, one per month from November 2001 through January 2025.
 
 \subsection{Forecasts and error measures}
-The core measurement for this work will be the signed error for the inflation expectations ($\pi^e_y$), defined as the median forecast minus the realized inflation ($\pi_y$). From this, we will also relport absolute-error measures, including mean absolute errors (MAE), quantiles, and empirical cumulative distribution functions (ECDFs). We will also explore if the signed error is related to the standart deviation of the prediction. 
+We define the signed error as the forecast minus realized inflation, in percentage points. We summarize signed and absolute errors using means, quantiles, and empirical cumulative distribution functions (ECDFs). For the published 12-month forecast, we measure the association between the cross-respondent standard deviation of point forecasts and the subsequent absolute error using Spearman's rank correlation.
 
 \subsection{Forecast-error distributions over time}
 \begin{itemize}
@@ -48,15 +50,37 @@ The core measurement for this work will be the signed error for the inflation ex
   \item Track trailing 36-month median, 10th/90th percentiles, and SD across all 279 months. Overlapping windows make these comparisons descriptive.
 \end{itemize}
 
-\subsection{Annual target check: direction and closeness}
-We also analyse the closeness of the inflation forecasts, defined as $|\pi^e_y-\pi_y|/|\pi_y|$, where $\pi^e_y$ is forecast IPCA and $\pi_y$ is realized IPCA. Call a forecast ``90\% close'' when the error is at most 0.10 (within 90--110\% of the realized value), and ``95\% close'' when it is at most 0.05. This treats under- and overestimation symmetrically. We will calculate the signed-error distribution around zero and an ECDF of relative error with markers at 5\% and 10\%.
+\subsection{Calendar-year forecast check}
+For each target year, we select the last annual Focus median dated on or before December 31 of the preceding year and within seven calendar days of that cutoff. We compare it with the December-to-December IPCA change. Alongside errors in percentage points, we report the share of forecasts with an absolute relative error of at most 5\% or 10\%. The absolute relative error is $|\pi^e_y-\pi_y|/|\pi_y|$, where $\pi^e_y$ is the annual forecast and $\pi_y$ is realized annual IPCA.
 
 
-\subsection{Simulation}
-In the macroeconomic agent based model of Poledna et al.~\cite{poledna2023}, the agents use a fitted AR(1) rule for estimating the inflation for the next quarter. We will apply a similar rule in this study and compare it with the predictions from the focus report. The data will be 73 quarterly origins from January 2007 through January 2025.
+\subsection{Quarterly forecasting comparison}
+We adapt the autoregressive expectation rule of Poledna et al.~\cite{poledna2023} in a deterministic historical forecasting exercise. At 73 quarterly origins from January 2007 through January 2025, we refit an AR(1) to an expanding sample of quarterly log IPCA changes ending in the preceding quarter. We assume that the last IPCA release for that quarter was available at the forecast origin. We recursively predict one, two, and four quarters and convert the cumulative log changes to percentage inflation. Focus uses the compounded monthly medians, and both forecasts are evaluated against the same realized IPCA windows. Pinheiro et al.~\cite{pinheiro2026} provide a Brazilian example of an agent-based simulation of forecasting strategies under the Focus Top 5 ranking. Their model studies how ranking incentives shape strategy choice and disagreement.
 
 \section{Results}
 \subsection{Main finding and descriptive statistics}
+For forecast month $t$ and horizon $h\in\{3,6,12\}$ months, the signed
+forecast error is
+\[
+e_{t,h} = \pi^e_{t,h} - \pi_{t,h},
+\]
+where $\pi^e_{t,h}$ is the constructed Focus forecast and $\pi_{t,h}$ is
+the realized cumulative IPCA over the same horizon. The absolute error is
+$|e_{t,h}|$. Across $n=279$ matched forecast months per horizon, the table
+statistics are calculated as follows.
+\begin{align*}
+\text{MAE}_h
+  &= \frac{1}{n}\sum_{t=1}^{n}|e_{t,h}|, \\
+\text{Absolute-error SD}_h
+  &= \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}
+     \bigl(|e_{t,h}|-\text{MAE}_h\bigr)^2}, \\
+\text{Mean signed error}_h
+  &= \bar e_h = \frac{1}{n}\sum_{t=1}^{n} e_{t,h}, \\
+\text{Signed-error SD}_h
+  &= \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}
+     \bigl(e_{t,h}-\bar e_h\bigr)^2}.
+\end{align*}
+
 We find that on avarage the expected inflation is lower than the realized inflation, with a -1.033 p.p. avarage error and a 2.682 p.p. standart deviation. Also, the avarage absolute error decreases from 1.794 p.p. in the 12-month forecast to 0.434 p.p. in the 3-month forecast. The table bellow contain the absolute and signed error statistics for 12-, 6- and 3-month. 
 
 \begin{center}
@@ -71,11 +95,30 @@ Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error
 \hline
 \end{tabular}
 \end{center}
-\noindent\textit SD = standard deviation. All values are in percentage points.
+\noindent All values are in percentage points.
 
+\subsection{Quarterly Focus and AR(1) comparison}
+
+On the same 73 quarterly origins, the constructed Focus forecasts had lower MAE at all three horizons. At 12 months, AR(1) had slightly lower RMSE. RMSE gives greater weight to large errors, and the ranking at this horizon depends on the metric.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Horizon & Focus MAE & AR(1) MAE & Focus RMSE & AR(1) RMSE \\
+\hline
+3 months  & 0.396 & 0.648 & 0.527 & 0.834 \\
+6 months  & 0.866 & 1.160 & 1.147 & 1.512 \\
+12 months & 1.572 & 1.821 & 2.237 & 2.227 \\
+\hline
+\end{tabular}
+\end{center}
+\noindent All values are in percentage points.
 
 \subsection{Published 12-month benchmark and disagreement}
-We analysed analysed the 12-month expectation forecast error relation to the forecast's standart deviation, as a proxy for the uncertanty or disagreement fo the forescast. We found that the Spearman correlation between these two measures is $\rho=0.245$ indicating that there not a strong relation between the market disagreement on future inflation and it's realized error.  
+Across the 279 matched dates, the mean absolute gap between the constructed and published non-smoothed 12-month forecasts was 0.049 percentage points. The constructed and published series had MAEs of 1.794 and 1.809 percentage points, respectively.
+
+For the published forecast, the Spearman correlation between cross-respondent dispersion and subsequent absolute error was $\rho=0.245$, a modest positive association in this sample. Meurer and Lima~\cite{meurer2019} find a positive relationship between dispersion and changes in the median monthly Focus forecast. Here, we relate dispersion observed at the forecast date to the eventual size of the error. A forecast interval would require a separate calibration exercise.
 
 \begin{figure}[H]
 \centering
@@ -91,22 +134,21 @@ We analysed analysed the 12-month expectation forecast error relation to the for
   \item Rolling error centers and spreads shifted over time; spread rose after 2020. These patterns are descriptive.
 \end{itemize}
 
-\subsection{Annual target check: descriptive results}
-\begin{itemize}
-  \item Of 25 annual forecasts, 16 underestimated realized IPCA and 9 overestimated it; mean signed error was -0.984 p.p.
-  \item Seven forecasts (28\%) were within 10\% of realized inflation; one (4\%) was within 5\%. Show these counts on the relative-error ECDF.
-\end{itemize}
+\subsection{Calendar-year forecast accuracy}
+For target years 2001--2025, 16 of the 25 forecasts underestimated realized IPCA and nine overestimated it. The mean signed error was $-0.984$ percentage points, and the MAE was 1.616 percentage points. Seven forecasts (28\%) were within 10\% of realized inflation, and one (4\%) was within 5\%.
+
+Nasser and De-Losso~\cite{nasser2021} find that the Focus consensus underestimated calendar-year IPCA in roughly two-thirds of their cases at a 12-month lead. A descriptive analysis by Dado Bruto~\cite{dadobruto2026}, also using Focus and IBGE data, reports the same 16 underpredictions and nine overpredictions, with a December-checkpoint MAE of 1.62 percentage points.
 
 \section{Discussion}
 \begin{itemize}
   \item Interpret the 279-month Focus results while accounting for the different scales of cumulative 3-, 6-, and 12-month inflation.
-  \item Compare the two forecasting agents within each horizon. The quarterly AR(1) rule uses lagged realized IPCA; Focus uses professional expectations. This is not a model of agent interaction or causal effects on inflation.
-  \item Keep the annual 25-year check distinct from the 279-month rolling analysis. The 90\% and 95\% closeness thresholds are descriptive tolerances, not confidence levels.
+  \item Treat the quarterly ranking as a comparison of forecasting rules with different information sets. AR(1) uses lagged realized IPCA, while Focus draws on professional expectations. The benchmark definitions, samples, and loss measures matter when comparing the rankings reported here with earlier studies.
+  \item Interpret the 5\% and 10\% relative-error thresholds in the calendar-year check as descriptive tolerances. A given relative-error threshold allows a smaller miss in percentage points when realized inflation is low.
   \item Discuss overlapping windows, possible macroeconomic regime changes, aggregate Focus statistics, the assumed IPCA release lag, and historical data revisions.
   \item Identify questions for further analysis.
 \end{itemize}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{poledna2023}
 Poledna, S., Miess, M. G., Hommes, C., and Rabitsch, K. (2023).
 Economic forecasting with an agent-based model.
@@ -122,6 +164,54 @@ Portal de Dados Abertos.
 Instituto Brasileiro de Geografia e Estat\'istica.
 \emph{\'Indice Nacional de Pre\c{c}os ao Consumidor Amplo (IPCA)}, SIDRA table 1737.
 \url{https://sidra.ibge.gov.br/tabela/1737}.
+
+\bibitem{araujo2010}
+Araujo, C. H. V., and Gaglianone, W. P. (2010).
+Survey-based inflation expectations in Brazil.
+\emph{BIS Papers}, 49, 107--114.
+\url{https://www.bis.org/publ/bppdf/bispap49g.pdf}.
+
+\bibitem{carvalho2012}
+Carvalho, F. A., and Minella, A. (2012).
+Survey forecasts in Brazil: A prismatic assessment of epidemiology, performance, and determinants.
+\emph{Journal of International Money and Finance}, 31(6), 1371--1391.
+\url{https://doi.org/10.1016/j.jimonfin.2012.02.006}.
+
+\bibitem{dadobruto2026}
+Dado Bruto (2026, October 17).
+Em 25 anos, o mercado errou a infla\c{c}\~ao do ano seguinte em 1,6 ponto, em m\'edia.
+Data analysis DB-AN-0009.
+\url{https://dadobruto.com/analises/o-mercado-erra}.
+
+\bibitem{duarte2019}
+Duarte, J. R. L., and Castelar, L. I. M. (2019).
+Uma avalia\c{c}\~ao das previs\~oes da infla\c{c}\~ao do Relat\'orio Focus: compara\c{c}\~ao com modelos de s\'eries temporais.
+\emph{Encontros Universit\'arios da UFC}, 4(2), 2104. Conference abstract.
+\url{https://periodicos.ufc.br/eu/article/view/59863}.
+
+\bibitem{gaglianone2016}
+Gaglianone, W. P., Issler, J. V., and Matos, S. M. (2016).
+Applying a microfounded-forecasting approach to predict Brazilian inflation.
+Banco Central do Brasil Working Paper 436.
+\url{https://www.bcb.gov.br/pec/wps/ingl/wps436.pdf}.
+
+\bibitem{meurer2019}
+Meurer, R., and Lima, G. T. (2019).
+Heterogeneidade das expectativas de infla\c{c}\~ao mensal no Brasil: evid\^encias a partir de dados agregados da pesquisa Focus.
+\emph{Economia Aplicada}, 23(1), 113--136.
+\url{https://doi.org/10.11606/1980-5330/ea140932}.
+
+\bibitem{nasser2021}
+Nasser, H., and De-Losso, R. (2021).
+Vieses comportamentais em proje\c{c}\~oes macroecon\^omicas.
+\emph{Estudos Econ\^omicos}, 51(2), 285--310.\newline
+\url{https://doi.org/10.1590/0101-41615123hnrb}.
+
+\bibitem{pinheiro2026}
+Pinheiro, J. S., Silveira, J. J., and Almeida, H. J. F. (2026).
+Ranking Top 5 e a heterogeneidade das expectativas de infla\c{c}\~ao mensal da Pesquisa Focus: uma an\'alise computacional baseada em agentes.
+\emph{Estudos Econ\^omicos}, 56(2).
+\url{https://doi.org/10.1590/1980-53575623jjh}.
 
 \end{thebibliography}
 
