@@ -1,0 +1,53 @@
+{
+  "focus_snapshot": "20261029T204913Z",
+  "focus_validated_utc": "2026-10-29T20:50:01Z",
+  "focus_sqlite": "dados/focus-historico-20261029T204913Z.sqlite",
+  "ibge_download_date": "2026-11-02",
+  "ibge_download_date_basis": "Documented in notebooks/forecast_errors/ipca_12_month_forecast_error.ipynb; not independently logged by the downloader.",
+  "ibge_source": "SIDRA table 1737, national level n1/all, variable 2266, periods 200012-202512",
+  "ibge_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/200012-202512",
+  "release_calendar": {
+    "status": "Assumed information calendar, not a verified historical publication-date calendar.",
+    "monthly": "At each last Focus date within 7 days of month-end M, IPCA through M-1 is assumed available; outcomes use M through M+h-1.",
+    "quarterly": "At January, April, July, and October origins, previous quarter-end IPCA is assumed available by the selected month-end Focus date; AR(1) training ends at that quarter.",
+    "calendar_file": "projects/research_report/generated/assumed_release_calendar.csv"
+  },
+  "filters": {
+    "rolling_focus": "Indicador=IPCA; baseCalculo=0; latest Data in each forecast month 2001-11 through 2025-01; target months 0:11 complete; days_before_month_end 0:7.",
+    "rolling_published_12m": "Suavizada=N; same monthly origin dates; published median and DesvioPadrao.",
+    "realized": "100*(IBGE index at M+h-1 / index at M-1 - 1); horizons 3, 6, 12.",
+    "quarterly": "January/April/July/October 2007-01 through 2025-01; expanding AR(1) on quarterly log IPCA through previous quarter; 73 matched origins.",
+    "annual": "Indicador=IPCA; IndicadorDetalhe IS NULL; baseCalculo=0; latest Data on or before prior December 31 and within 7 days; target years 2001-2025."
+  },
+  "packages": {
+    "R": "4.6.1",
+    "renv": "1.3.1",
+    "DBI": "1.3.0",
+    "RSQLite": "3.53.3",
+    "jsonlite": "2.0.0",
+    "Python": "3.14.6",
+    "graphics": "4.6.1 (base R)",
+    "pdfTeX": "1.40.29 (TeX Live 2026)"
+  },
+  "build_tools": "Python standard library for validation and tables; base R graphics for figures; pdfTeX for PDF. Versions above reflect this build environment.",
+  "lineage": {
+    "rolling_panel": "Focus SQLite + IBGE monthly index -> notebooks/forecast_errors/ipca_rolling_horizon_comparison.ipynb -> projects/data/ipca_rolling_horizon_comparison_200111_202501.csv",
+    "quarterly_panel": "rolling panel + IBGE monthly index -> notebooks/model_comparisons/ipca_quarterly_agent_comparison.ipynb -> projects/data/ipca_quarterly_agent_comparison_200701_202501.csv",
+    "annual_series": "Focus SQLite + IBGE annual CSV -> annual checkpoint notebook / locked annual extract -> projects/data/ipca_annual_checkpoint_2001_2025.csv -> build_report.py -> annual_series.csv",
+    "report_tables": "rolling panel + quarterly panel + annual series -> projects/data/build_report.py -> generated/*.csv and generated/*.tex",
+    "report_figures": "Locked rolling panel -> generated/chart_series.csv (constructed 3/6/12 and published 12), chart_disagreement.csv, naive_inference.csv -> plot_report.R -> report PNGs and 3/6/12 naive histogram PNGs. Appendix 12-month plots use the published 12-month series; the naive inference histogram uses constructed 12-month errors.",
+    "report_pdf": "generated/*.tex + projects/figures/*.png -> projects/research_report/main.tex -> main.pdf"
+  },
+  "sha256": {
+    "dados/atual.json": "ee3a921685d20c91fc0dff7a130635f319cb294f0052da40df0124ee12d96fe6",
+    "dados/focus-historico-20261029T204913Z.sqlite": "4f7dfa9a3c83ed5909d913d2175cdef4cef3837cc782190382346a152db54472",
+    "projects/data/ibge_ipca_monthly_index_200110_202512.csv": "2dd85d16fe3bd84f0dd11a3677738aefd14b39b8de6ed78c6104cffab8a629e4",
+    "projects/data/ibge_ipca_annual_2001_2025.csv": "35968f25da7e5c9104f6e3cd790618e28328e48a0267d460b8f915b2914bed7c",
+    "projects/data/ipca_rolling_horizon_comparison_200111_202501.csv": "4465105882a085d010fddad0d7d934662e611db9625b68ad09ef27fbf74a4d99",
+    "projects/data/ipca_quarterly_agent_comparison_200701_202501.csv": "594eaf64cd1f26bcc21a798ad291aa9c4670ed1cfd63394549126de6041f9aa4",
+    "renv.lock": "07edde0398b5875043a5789c23efeb640e8b4d31fe5707256a8c0a97cb1c3b6d",
+    "projects/data/ipca_annual_checkpoint_2001_2025.csv": "0dcfe763793c8775264798340ec7f1a1c46788d7255e98ec577513341289dc50"
+  },
+  "annual_ibge_source": "IBGE IPCA-INPC December 2025 caderno, page 23; the annual CSV is also reproducible from SIDRA December index ratios.",
+  "annual_ibge_url": "https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202512caderno.pdf"
+}

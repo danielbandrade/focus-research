@@ -24,7 +24,7 @@ The AR(1) agent repeatedly estimates its rule and generates a forward path from 
 4. **Run the Focus agent.** Compound the published monthly Focus IPCA medians for the same 3, 6, and 12 months (`Indicador = 'IPCA'`, `baseCalculo = 0`). These constructed cumulative paths are not medians of institution-level cumulative forecasts. Keep the BCB's published 12-month series as a distinct descriptive benchmark.
 5. **Compare matched errors.** For each agent and horizon, compute forecast minus realized IPCA, bias, mean absolute error (MAE), RMSE, and the paired difference in absolute error. Compare agents within each horizon; longer cumulative windows have a different scale. Inspect distributions and changes over time.
 
-The [quarterly agent notebook](ipca_quarterly_agent_comparison.ipynb) implements the comparison in R and checks the outcome windows directly against the IBGE index. The [monthly Focus panel notebook](ipca_rolling_horizon_comparison.ipynb) constructs its input. The existing [monthly AR(1) comparison](ipca_focus_vs_ar1_comparison.ipynb) uses a different, monthly refit schedule and is not the main simulation.
+The [quarterly agent notebook](../notebooks/model_comparisons/ipca_quarterly_agent_comparison.ipynb) implements the comparison in R and checks the outcome windows directly against the IBGE index. The [monthly Focus panel notebook](../notebooks/forecast_errors/ipca_rolling_horizon_comparison.ipynb) constructs its input. The existing [monthly AR(1) comparison](../notebooks/model_comparisons/ipca_focus_vs_ar1_comparison.ipynb) uses a different, monthly refit schedule and is not the main simulation.
 
 ## 4. Data and initial result
 

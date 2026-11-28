@@ -5,6 +5,8 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{amsmath}
+\usepackage{xcolor}
+\input{generated/numbers.tex}
 
 % Outline for the required 6--8 page final article.
 \title{Historical Accuracy of Rolling Focus IPCA Forecasts}
@@ -22,32 +24,40 @@
     \item How is 12-month forecaster disagreement related to error?
     \item How does a quarterly refitted AR(1) forecasting agent compare with an agent using Focus forecasts on matched dates?
   \end{itemize}
-  \item Main finding: cumulative mean absolute error (MAE) is 0.434, 0.953, and 1.794 percentage points, respectively, across 279 matched forecast months.
-  \item On the 73 matched quarterly origins, Focus has lower MAE at all three horizons. AR(1) has slightly lower root mean squared error (RMSE) at 12 months.
+  \item Main finding: cumulative mean absolute error (MAE) is \ReportMaeThree{}, \ReportMaeSix{}, and \ReportMaeTwelve{} percentage points, respectively, across \ReportCount{} matched forecast months.
+  \item On the \ReportQuarterCount{} matched quarterly origins, Focus has lower MAE at all three horizons. AR(1) has slightly lower root mean squared error (RMSE) at 12 months.
 \end{itemize}
 \end{abstract}
 
 \section{Introduction}
-This study compares expectations from the Central Bank of Brazil's Focus survey with realized inflation measured by the national consumer price index (IPCA). It describes errors over rolling 3-, 6-, and 12-month cumulative windows through 2025, compares Focus with a quarterly refitted AR(1) on matched dates, and examines whether dispersion in the published 12-month survey forecast is associated with the size of subsequent errors.
-
-Previous comparisons reach different conclusions about the relative accuracy of survey and model forecasts. Carvalho and Minella~\cite{carvalho2012} find that survey inflation forecasts performed similarly to or better than autoregressive benchmarks and that common errors dominated respondent-specific errors. Gaglianone et al.~\cite{gaglianone2016} compound recursive monthly AR(1) forecasts to predict 12-month IPCA. Their out-of-sample comparison reports lower mean squared error for the Focus consensus than for AR(1). Duarte and Castelar~\cite{duarte2019} report in a conference abstract that naïve and ARMA benchmarks had lower RMSE than Focus at the same three horizons studied here. The abstract gives January 2005 through December 2017 as the model estimation period and provides limited detail on the forecast origins and target construction.
-
-Araujo and Gaglianone~\cite{araujo2010} account for serial correlation in tests of survey forecast bias across horizons. The results depend on the choice of sample. Our evaluation updates the historical record and compares the published 12-month Focus forecast with a cumulative forecast constructed from monthly medians. It also reports a calendar-year check based on a fixed December forecast checkpoint.
-
-\section{Methods}
+\begin{itemize}
+  \item Add a complex system view of the economy and of inflation and motivate the comparison of past Focus expectations with realized Brazilian IPCA.
+  \item Statistical analysis toolkit: descriptive statitics, naive statistical inference (iid. process), time series stationarity analysis and AR(1) process. 
+  \item Introduce the quarterly AR(1) forecasting agent inspired by Poledna et al.~\cite{poledna2023}, and compare it with Focus on identical dates and horizons.
+\end{itemize}
 
 \subsection{Data}
-The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for following 3, 6 and 12 months. On the other hand, the Brazilian Institute for Statistcs (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use 279 forecast dates, one per month from November 2001 through January 2025.
+The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for following 3, 6 and 12 months. On the other hand, the Brazilian Institute for Statistcs (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\hline
+Series & First & Last & Observations \\
+\hline
+\input{generated/coverage.tex}
+\end{tabular}
+\end{center}
 
 \subsection{Forecasts and error measures}
 We define the signed error as the forecast minus realized inflation, in percentage points. We summarize signed and absolute errors using means, quantiles, and empirical cumulative distribution functions (ECDFs). For the published 12-month forecast, we measure the association between the cross-respondent standard deviation of point forecasts and the subsequent absolute error using Spearman's rank correlation.
 
 \subsection{Forecast-error distributions over time}
 \begin{itemize}
-  \item Analyze constructed 3-, 6-, and 12-month signed errors (forecast minus realized IPCA) for 279 monthly origins, November 2001--January 2025. The constructed 12-month forecast differs from the published median.
+  \item Analyze constructed 3-, 6-, and 12-month signed errors (forecast minus realized IPCA) for \ReportCount{} monthly origins, November 2001--January 2025. The constructed 12-month forecast differs from the published median.
   \item Compare complete years 2002--2009 (96 months), 2010--2017 (96), and 2018--2024 (84) using mean, median, standard deviation (SD), MAE, 10th/90th percentiles, and underprediction share.
   \item Plot common-bin density histograms and ECDFs within each horizon; report pairwise maximum ECDF gaps descriptively.
-  \item Track trailing 36-month median, 10th/90th percentiles, and SD across all 279 months. Overlapping windows make these comparisons descriptive.
+  \item Track trailing 36-month median, 10th/90th percentiles, and SD across all \ReportCount{} months. Overlapping windows make these comparisons descriptive.
 \end{itemize}
 
 \subsection{Calendar-year forecast check}
@@ -55,10 +65,10 @@ For each target year, we select the last annual Focus median dated on or before 
 
 
 \subsection{Quarterly forecasting comparison}
-We adapt the autoregressive expectation rule of Poledna et al.~\cite{poledna2023} in a deterministic historical forecasting exercise. At 73 quarterly origins from January 2007 through January 2025, we refit an AR(1) to an expanding sample of quarterly log IPCA changes ending in the preceding quarter. We assume that the last IPCA release for that quarter was available at the forecast origin. We recursively predict one, two, and four quarters and convert the cumulative log changes to percentage inflation. Focus uses the compounded monthly medians, and both forecasts are evaluated against the same realized IPCA windows. Pinheiro et al.~\cite{pinheiro2026} provide a Brazilian example of an agent-based simulation of forecasting strategies under the Focus Top 5 ranking. Their model studies how ranking incentives shape strategy choice and disagreement.
+We adapt the autoregressive expectation rule of Poledna et al.~\cite{poledna2023} in a deterministic historical forecasting exercise. At \ReportQuarterCount{} quarterly origins from January 2007 through January 2025, we refit an AR(1) to an expanding sample of quarterly log IPCA changes ending in the preceding quarter. We assume that the last IPCA release for that quarter was available at the forecast origin. We recursively predict one, two, and four quarters and convert the cumulative log changes to percentage inflation. Focus uses the compounded monthly medians, and both forecasts are evaluated against the same realized IPCA windows. Pinheiro et al.~\cite{pinheiro2026} provide a Brazilian example of an agent-based simulation of forecasting strategies under the Focus Top 5 ranking. Their model studies how ranking incentives shape strategy choice and disagreement.
 
 \section{Results}
-\subsection{Main finding and descriptive statistics}
+\subsection{Descriptive statistics}
 For forecast month $t$ and horizon $h\in\{3,6,12\}$ months, the signed
 forecast error is
 \[
@@ -66,7 +76,7 @@ e_{t,h} = \pi^e_{t,h} - \pi_{t,h},
 \]
 where $\pi^e_{t,h}$ is the constructed Focus forecast and $\pi_{t,h}$ is
 the realized cumulative IPCA over the same horizon. The absolute error is
-$|e_{t,h}|$. Across $n=279$ matched forecast months per horizon, the table
+$|e_{t,h}|$. Across $n=\ReportCount{}$ matched forecast months per horizon, the table
 statistics are calculated as follows.
 \begin{align*}
 \text{MAE}_h
@@ -81,7 +91,7 @@ statistics are calculated as follows.
      \bigl(e_{t,h}-\bar e_h\bigr)^2}.
 \end{align*}
 
-We find that on avarage the expected inflation is lower than the realized inflation, with a -1.033 p.p. avarage error and a 2.682 p.p. standart deviation. Also, the avarage absolute error decreases from 1.794 p.p. in the 12-month forecast to 0.434 p.p. in the 3-month forecast. The table bellow contain the absolute and signed error statistics for 12-, 6- and 3-month. 
+We find that on avarage the expected inflation is lower than the realized inflation, with a \ReportMeanTwelve{} p.p. avarage error and a \ReportSdTwelve{} p.p. standart deviation, indicating that \textbf{Focus' forecasters usually underestimate the inflation rate}. Also, the avarage absolute error decreases from \ReportMaeTwelve{} p.p. in the 12-month forecast to \ReportMaeThree{} p.p. in the 3-month forecast, showing that indeed \textbf{the forecasting error decreases as the target date approaches}. The table bellow contain the absolute and signed error statistics for 12-, 6- and 3-month.
 
 \begin{center}
 \small
@@ -89,17 +99,48 @@ We find that on avarage the expected inflation is lower than the realized inflat
 \hline
 Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error SD \\
 \hline
-3 months  & 0.434 & 0.489 & -0.165 & 0.633 \\
-6 months  & 0.953 & 1.133 & -0.436 & 1.416 \\
-12 months & 1.794 & 2.243 & -1.033 & 2.682 \\
-\hline
+\input{generated/descriptive.tex}
 \end{tabular}
 \end{center}
 \noindent All values are in percentage points.
 
+\subsection{\textcolor{red}{Naive statistical inference on forecast errors}}
+{\color{red}
+\begin{itemize}
+  \item For each horizon $h$, suppose the \ReportCount{} signed errors $e_{t,h}$ are independent and identically distributed draws from a distribution with mean $\mu_h$ and finite variance $\sigma_h^2$. Under this assumption, the sample mean $\bar e_h$ estimates the population mean error $\mu_h$.
+  \item Estimate the standard error of $\bar e_h$ by $\widehat{\mathrm{SE}}(\bar e_h)=s_h/\sqrt{\ReportCount{}}$, where $s_h$ is the signed-error SD in the table above. This gives standard errors of $\ReportSeThree{}$, $\ReportSeSix{}$, and $\ReportSeTwelve{}$ percentage points for the 3-, 6-, and 12-month horizons, respectively.
+  \item Using the normal approximation $\bar e_h\pm1.96\widehat{\mathrm{SE}}(\bar e_h)$, the naive 95\% confidence intervals for mean signed error are $[\ReportCiLowThree{},\ReportCiHighThree{}]$, $[\ReportCiLowSix{},\ReportCiHighSix{}]$, and $[\ReportCiLowTwelve{},\ReportCiHighTwelve{}]$ percentage points. All three exclude zero, suggesting a negative mean error under the i.i.d. assumption.
+  \item Applying the same calculation to absolute errors gives estimated standard errors for MAE of $\ReportMaeSeThree{}$, $\ReportMaeSeSix{}$, and $\ReportMaeSeTwelve{}$ percentage points, respectively. These quantify sampling uncertainty in the estimated mean absolute error under the same assumption.
+  \item A confidence interval for the mean is not an interval for one forecast error. To assign probabilities to individual errors, additionally suppose that $e_{t,h}$ follows a normal distribution with mean and SD estimated from the \ReportCount{} observations. Under this fitted model, a fresh error has about a \ReportNormalOutsideMeanPct{}\% chance of falling outside the narrow 95\% confidence interval for the mean. The observed numbers outside are \ReportOutsideMeanThree{}, \ReportOutsideMeanSix{}, and \ReportOutsideMeanTwelve{} at 3, 6, and 12 months. Those observations are not unusual merely because they fall outside the mean confidence interval.
+  \item The fitted mean $\pm1.96$ SD gives a wider 95\% interval for an individual error. Under the normal model, a fresh error has a 5\% chance of falling outside it. The observed counts outside are \ReportOutsideIndividualThree{}, \ReportOutsideIndividualSix{}, and \ReportOutsideIndividualTwelve{} of \ReportCount{} at 3, 6, and 12 months, respectively. For 12 months, the interval is $[\ReportIndividualLowTwelveTwo{},\ReportIndividualHighTwelveTwo{}]$ percentage points, and \ReportOutsideIndividualTwelve{}/\ReportCount{} (\ReportOutsidePctTwelve{}\%) errors fall outside.
+  \item The 12-month histogram contrasts the narrow mean confidence interval (blue dashed lines) with the individual-error interval (red lines). Red marks below the axis identify errors outside the latter; the black curve is the fitted normal density. The pronounced negative tail is poorly represented by the normal curve.
+  \begin{center}
+    \includegraphics[width=0.88\textwidth,height=0.33\textheight,keepaspectratio]{../figures/ipca_naive_error_histogram_12m.png}
+  \end{center}
+  \item The table ranks the 20 largest absolute 12-month errors. Here $|z|=|e_{t,12}-\bar e_{12}|/s_{12}$ and $p=2\Phi(-|z|)$ is the fitted-normal chance that one fresh error is at least as far from the fitted mean in either direction. The reciprocal $1/p$ translates this to independent monthly draws under the model.
+  \begin{center}
+  {\small
+  \begin{tabular}{lrrrr}
+  \hline
+  Forecast month & Error (p.p.) & $|z|$ & Two-sided $p$ & One in $N$ draws \\
+  \hline
+  \input{generated/worst_20.tex}
+  \end{tabular}
+  }
+  \end{center}
+  \item Under the fitted normal model, a June 2002-sized miss corresponds to about one in \ReportWorstOdds{} independent monthly draws, or roughly \ReportWorstYears{} years at one draw per month. The 20 largest absolute errors are all underpredictions and exactly the 20 observations outside the fitted 95\% individual-error interval. Ten forecast months fall in January--October 2002; the other ten fall in September 2020--July 2021. Adjacent rolling 12-month outcomes share 11 months, and the histogram has a heavier negative tail than the normal curve. The ``one in $N$'' analogy, prompted by Detrick's post~\cite{detrick2026}, is not a real-world recurrence forecast. These are pointwise probabilities for selected observations, not a joint probability for the 20 errors. The i.i.d. mean intervals may understate uncertainty; a block bootstrap or autocorrelation-consistent standard errors would account for dependence.
+\end{itemize}
+}
+
+\subsection{Stationarity test}
+
+
+\subsection{ARIMA Fiting}
+
+
 \subsection{Quarterly Focus and AR(1) comparison}
 
-On the same 73 quarterly origins, the constructed Focus forecasts had lower MAE at all three horizons. At 12 months, AR(1) had slightly lower RMSE. RMSE gives greater weight to large errors, and the ranking at this horizon depends on the metric.
+On the same \ReportQuarterCount{} quarterly origins, the constructed Focus forecasts had lower MAE at all three horizons. At 12 months, AR(1) had slightly lower RMSE. RMSE gives greater weight to large errors, and the ranking at this horizon depends on the metric.
 
 \begin{center}
 \small
@@ -107,41 +148,38 @@ On the same 73 quarterly origins, the constructed Focus forecasts had lower MAE 
 \hline
 Horizon & Focus MAE & AR(1) MAE & Focus RMSE & AR(1) RMSE \\
 \hline
-3 months  & 0.396 & 0.648 & 0.527 & 0.834 \\
-6 months  & 0.866 & 1.160 & 1.147 & 1.512 \\
-12 months & 1.572 & 1.821 & 2.237 & 2.227 \\
-\hline
+\input{generated/quarterly.tex}
 \end{tabular}
 \end{center}
 \noindent All values are in percentage points.
 
 \subsection{Published 12-month benchmark and disagreement}
-Across the 279 matched dates, the mean absolute gap between the constructed and published non-smoothed 12-month forecasts was 0.049 percentage points. The constructed and published series had MAEs of 1.794 and 1.809 percentage points, respectively.
+Across the \ReportCount{} matched dates, the mean absolute gap between the constructed and published non-smoothed 12-month forecasts was \ReportConstructedPublishedGap{} percentage points. The constructed and published series had MAEs of \ReportMaeTwelve{} and \ReportPublishedMae{} percentage points, respectively.
 
-For the published forecast, the Spearman correlation between cross-respondent dispersion and subsequent absolute error was $\rho=0.245$, a modest positive association in this sample. Meurer and Lima~\cite{meurer2019} find a positive relationship between dispersion and changes in the median monthly Focus forecast. Here, we relate dispersion observed at the forecast date to the eventual size of the error. A forecast interval would require a separate calibration exercise.
+For the published forecast, the Spearman correlation between cross-respondent dispersion and subsequent absolute error was $\rho=\ReportDisagreementRho{}$, a modest positive association in this sample. Meurer and Lima~\cite{meurer2019} find a positive relationship between dispersion and changes in the median monthly Focus forecast. Here, we relate dispersion observed at the forecast date to the eventual size of the error. A forecast interval would require a separate calibration exercise.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../figures/ipca_disagreement_vs_error_12m.png}
-\caption{Published 12-month Focus forecast dispersion and subsequent absolute forecast error across 279 monthly forecast origins. Dispersion is the cross-respondent standard deviation reported by Focus.}
+\caption{Published 12-month Focus forecast dispersion and subsequent absolute forecast error across \ReportCount{} monthly forecast origins. Dispersion is the cross-respondent standard deviation reported by Focus.}
 \label{fig:disagreement-error-12m}
 \end{figure}
 
 \subsection{Forecast-error distributions over time}
 \begin{itemize}
-  \item Mean errors were negative, and underprediction exceeded 50\%, in all nine horizon-period groups. Bias was smallest in 2010--2017: $-0.087$, $-0.215$, and $-0.619$ p.p. at 3, 6, and 12 months.
-  \item Error SD was also lowest in 2010--2017: $0.392$, $0.842$, and $1.642$ p.p. at 3, 6, and 12 months.
+  \item Mean errors were negative, and underprediction exceeded 50\%, in all nine horizon-period groups. Bias was smallest in 2010--2017: $\ReportPeriodMeanThree{}$, $\ReportPeriodMeanSix{}$, and $\ReportPeriodMeanTwelve{}$ p.p. at 3, 6, and 12 months.
+  \item Error SD was also lowest in 2010--2017: $\ReportPeriodSdThree{}$, $\ReportPeriodSdSix{}$, and $\ReportPeriodSdTwelve{}$ p.p. at 3, 6, and 12 months.
   \item Rolling error centers and spreads shifted over time; spread rose after 2020. These patterns are descriptive.
 \end{itemize}
 
 \subsection{Calendar-year forecast accuracy}
-For target years 2001--2025, 16 of the 25 forecasts underestimated realized IPCA and nine overestimated it. The mean signed error was $-0.984$ percentage points, and the MAE was 1.616 percentage points. Seven forecasts (28\%) were within 10\% of realized inflation, and one (4\%) was within 5\%.
+For target years 2001--2025, \ReportAnnualUnder{} of the \ReportAnnualCount{} forecasts underestimated realized IPCA and nine overestimated it. The mean signed error was $\ReportAnnualMean{}$ percentage points, and the MAE was \ReportAnnualMae{} percentage points. Seven forecasts (\ReportAnnualWithinTenPct{}\%) were within 10\% of realized inflation, and one (\ReportAnnualWithinFivePct{}\%) was within 5\%.
 
 Nasser and De-Losso~\cite{nasser2021} find that the Focus consensus underestimated calendar-year IPCA in roughly two-thirds of their cases at a 12-month lead. A descriptive analysis by Dado Bruto~\cite{dadobruto2026}, also using Focus and IBGE data, reports the same 16 underpredictions and nine overpredictions, with a December-checkpoint MAE of 1.62 percentage points.
 
 \section{Discussion}
 \begin{itemize}
-  \item Interpret the 279-month Focus results while accounting for the different scales of cumulative 3-, 6-, and 12-month inflation.
+  \item Interpret the \ReportCount{}-month Focus results while accounting for the different scales of cumulative 3-, 6-, and 12-month inflation.
   \item Treat the quarterly ranking as a comparison of forecasting rules with different information sets. AR(1) uses lagged realized IPCA, while Focus draws on professional expectations. The benchmark definitions, samples, and loss measures matter when comparing the rankings reported here with earlier studies.
   \item Interpret the 5\% and 10\% relative-error thresholds in the calendar-year check as descriptive tolerances. A given relative-error threshold allows a smaller miss in percentage points when realized inflation is low.
   \item Discuss overlapping windows, possible macroeconomic regime changes, aggregate Focus statistics, the assumed IPCA release lag, and historical data revisions.
@@ -188,6 +226,10 @@ Duarte, J. R. L., and Castelar, L. I. M. (2019).
 Uma avalia\c{c}\~ao das previs\~oes da infla\c{c}\~ao do Relat\'orio Focus: compara\c{c}\~ao com modelos de s\'eries temporais.
 \emph{Encontros Universit\'arios da UFC}, 4(2), 2104. Conference abstract.
 \url{https://periodicos.ufc.br/eu/article/view/59863}.
+
+\bibitem{detrick2026}
+Detrick, R. (2026). X post.
+\url{https://x.com/RyanDetrick/status/2123941683666538997}.
 
 \bibitem{gaglianone2016}
 Gaglianone, W. P., Issler, J. V., and Matos, S. M. (2016).
@@ -252,7 +294,7 @@ The histograms show signed forecast errors (Focus expectation minus realized IPC
 \centering
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_error_histogram.png}\par\medskip
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_signed_error_ecdf.png}
-\caption{Signed rolling 3-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is 168/279, or 60.2\%.}
+\caption{Signed rolling 3-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderThree{}/\ReportCount{}, or \ReportUnderPctThree{}\%.}
 \label{fig:rolling-3m-signed-error-distribution}
 \end{figure}
 \clearpage
@@ -261,7 +303,7 @@ The histograms show signed forecast errors (Focus expectation minus realized IPC
 \centering
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_error_histogram.png}\par\medskip
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_signed_error_ecdf.png}
-\caption{Signed rolling 6-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is 175/279, or 62.7\%.}
+\caption{Signed rolling 6-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderSix{}/\ReportCount{}, or \ReportUnderPctSix{}\%.}
 \label{fig:rolling-6m-signed-error-distribution}
 \end{figure}
 \clearpage
@@ -270,7 +312,7 @@ The histograms show signed forecast errors (Focus expectation minus realized IPC
 \centering
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_error_histogram.png}\par\medskip
 \includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_signed_error_ecdf.png}
-\caption{Signed rolling 12-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is 180/279, or 64.5\%.}
+\caption{Signed rolling 12-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderTwelve{}/\ReportCount{}, or \ReportUnderPctTwelve{}\%.}
 \label{fig:rolling-12m-signed-error-distribution}
 \end{figure}
 \clearpage
@@ -284,7 +326,7 @@ The histograms show signed forecast errors (Focus expectation minus realized IPC
 \section{Implementation}
 \begin{itemize}
   \item Include key R code or point to the supplementary analysis notebooks.
-  \item Point to \texttt{ipca\_quarterly\_agent\_comparison.ipynb}; record the Focus snapshot, IBGE source, filters, package versions, and AR(1) training dates.
+  \item Point to \texttt{notebooks/model\_comparisons/ipca\_quarterly\_agent\_comparison.ipynb}; record the Focus snapshot, IBGE source, filters, package versions, and AR(1) training dates.
 \end{itemize}
 
 \end{document}

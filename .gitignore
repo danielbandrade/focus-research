@@ -1,4 +1,13 @@
-dados/
+/dados/*
+!/dados/atual.json
 /projects/data/*
 !/projects/data/README.md
+!/projects/data/build_report.py
+!/projects/data/plot_report.R
+!/projects/data/report_lock.json
+!/projects/data/ibge_ipca_monthly_index_200110_202512.csv
+!/projects/data/ibge_ipca_annual_2001_2025.csv
+!/projects/data/ipca_rolling_horizon_comparison_200111_202501.csv
+!/projects/data/ipca_quarterly_agent_comparison_200701_202501.csv
+!/projects/data/ipca_annual_checkpoint_2001_2025.csv
 .DS_Store
