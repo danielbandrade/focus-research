@@ -36,10 +36,12 @@ One of the most important emergent properties of the economy is the general pric
 
 As an adaptive system, it is not only important to consider the current price level but also what the economic agents consider will be the future price level and how this translates to present decision making. Indeed, both mainstream economics and complexity economics works incoporate inflation expectations as an important factor for firms and consumers decision making.
 
-In this work we will analyse how the forecast of price levels behave in Brazil against the realized inflation, using data from the Brazilian Central Bank and the Brazilian Institute for Statistcs (IBGE). We will first implement a naive statiscal view of the forecasting errors, that can be already be dismissed considering the complexity argument above, in the sequence we will focus on studing the more dynamical statistical properties of the error time series, then we will fit an ARMA model for this time series and will finish by comparing the error from the focus agents with the AR(1) model proposed by Poledna et al.~\cite{poledna2023} for the expectation of inflation.
+In this work we will analyse the statistical properties of the forecast error of price levels in Brazil, using data from the Brazilian Central Bank and the Brazilian Institute of Geography and Statistics ("IBGE"). We begin implementing a naive statisca view of the forecasting errors, that can be already be dismissed considering the complexity argument above. Next we focus on studing the more dynamical statistical properties of the error time series, then we will fit an ARMA model for this time series and finish by comparing the error from the focus agents with the AR(1) model proposed by Poledna et al.~\cite{poledna2023} for the expectation of inflation. With these analysis we pretend to unlock key insights for modeling the brazilian economy. 
 
 \subsection{Data}
-The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for the following 3, 6 and 12 months. On the other hand, the Brazilian Institute of Geography and Statistics (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
+the IBGE publishes the monthly realized value for the IPCA~\cite{ibgeipca}, that measures monthly changes in consumer prices for households earning 1 to 40 minimum wages in urban areas. Each month, IBGE collects prices for goods and services, calculates their price changes, and combines them using weights based on household spending patterns. 
+
+On the other hand,the Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the forecast for the consumer inflation rate of Brazil, the IPCA, for the following 3, 6 and 12 months. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
 
 \begin{center}
 \small
@@ -51,23 +53,6 @@ Series & First & Last & Observations \\
 \end{tabular}
 \end{center}
 
-\subsection{Forecasts and error measures}
-We define the signed error as the forecast minus realized inflation, in percentage points. We summarize signed and absolute errors using means, quantiles, and empirical cumulative distribution functions (ECDFs). For the published 12-month forecast, we measure the association between the cross-respondent standard deviation of point forecasts and the subsequent absolute error using Spearman's rank correlation.
-
-\subsection{Forecast-error distributions over time}
-\begin{itemize}
-  \item Analyze constructed 3-, 6-, and 12-month signed errors (forecast minus realized IPCA) for \ReportCount{} monthly origins, November 2001--January 2025. The constructed 12-month forecast differs from the published median.
-  \item Compare complete years 2002--2009 (96 months), 2010--2017 (96), and 2018--2024 (84) using mean, median, standard deviation (SD), MAE, 10th/90th percentiles, and underprediction share.
-  \item Plot common-bin density histograms and ECDFs within each horizon; report pairwise maximum ECDF gaps descriptively.
-  \item Track trailing 36-month median, 10th/90th percentiles, and SD across all \ReportCount{} months. Overlapping windows make these comparisons descriptive.
-\end{itemize}
-
-\subsection{Calendar-year forecast check}
-For each target year, we select the last annual Focus median dated on or before December 31 of the preceding year and within seven calendar days of that cutoff. We compare it with the December-to-December IPCA change. Alongside errors in percentage points, we report the share of forecasts with an absolute relative error of at most 5\% or 10\%. The absolute relative error is $|\pi^e_y-\pi_y|/|\pi_y|$, where $\pi^e_y$ is the annual forecast and $\pi_y$ is realized annual IPCA.
-
-
-\subsection{Quarterly forecasting comparison}
-We adapt the autoregressive expectation rule of Poledna et al.~\cite{poledna2023} in a deterministic historical forecasting exercise. At \ReportQuarterCount{} quarterly origins from January 2007 through January 2025, we refit an AR(1) to an expanding sample of quarterly log IPCA changes ending in the preceding quarter. We assume that the last IPCA release for that quarter was available at the forecast origin. We recursively predict one, two, and four quarters and convert the cumulative log changes to percentage inflation. Focus uses the compounded monthly medians, and both forecasts are evaluated against the same realized IPCA windows. Pinheiro et al.~\cite{pinheiro2026} provide a Brazilian example of an agent-based simulation of forecasting strategies under the Focus Top 5 ranking. Their model studies how ranking incentives shape strategy choice and disagreement.
 
 \section{Results}
 \subsection{Descriptive statistics}
@@ -106,33 +91,23 @@ Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error
 \end{center}
 \noindent All values are in percentage points.
 
-\subsection{\textcolor{red}{Naive statistical inference on forecast errors}}
-{\color{red}
-\begin{itemize}
-  \item For each horizon $h$, suppose the \ReportCount{} signed errors $e_{t,h}$ are independent and identically distributed draws from a distribution with mean $\mu_h$ and finite variance $\sigma_h^2$. Under this assumption, the sample mean $\bar e_h$ estimates the population mean error $\mu_h$.
-  \item Estimate the standard error of $\bar e_h$ by $\widehat{\mathrm{SE}}(\bar e_h)=s_h/\sqrt{\ReportCount{}}$, where $s_h$ is the signed-error SD in the table above. This gives standard errors of $\ReportSeThree{}$, $\ReportSeSix{}$, and $\ReportSeTwelve{}$ percentage points for the 3-, 6-, and 12-month horizons, respectively.
-  \item Using the normal approximation $\bar e_h\pm1.96\widehat{\mathrm{SE}}(\bar e_h)$, the naive 95\% confidence intervals for mean signed error are $[\ReportCiLowThree{},\ReportCiHighThree{}]$, $[\ReportCiLowSix{},\ReportCiHighSix{}]$, and $[\ReportCiLowTwelve{},\ReportCiHighTwelve{}]$ percentage points. All three exclude zero, suggesting a negative mean error under the i.i.d. assumption.
-  \item Applying the same calculation to absolute errors gives estimated standard errors for MAE of $\ReportMaeSeThree{}$, $\ReportMaeSeSix{}$, and $\ReportMaeSeTwelve{}$ percentage points, respectively. These quantify sampling uncertainty in the estimated mean absolute error under the same assumption.
-  \item A confidence interval for the mean is not an interval for one forecast error. To assign probabilities to individual errors, additionally suppose that $e_{t,h}$ follows a normal distribution with mean and SD estimated from the \ReportCount{} observations. Under this fitted model, a fresh error has about a \ReportNormalOutsideMeanPct{}\% chance of falling outside the narrow 95\% confidence interval for the mean. The observed numbers outside are \ReportOutsideMeanThree{}, \ReportOutsideMeanSix{}, and \ReportOutsideMeanTwelve{} at 3, 6, and 12 months. Those observations are not unusual merely because they fall outside the mean confidence interval.
-  \item The fitted mean $\pm1.96$ SD gives a wider 95\% interval for an individual error. Under the normal model, a fresh error has a 5\% chance of falling outside it. The observed counts outside are \ReportOutsideIndividualThree{}, \ReportOutsideIndividualSix{}, and \ReportOutsideIndividualTwelve{} of \ReportCount{} at 3, 6, and 12 months, respectively. For 12 months, the interval is $[\ReportIndividualLowTwelveTwo{},\ReportIndividualHighTwelveTwo{}]$ percentage points, and \ReportOutsideIndividualTwelve{}/\ReportCount{} (\ReportOutsidePctTwelve{}\%) errors fall outside.
-  \item The 12-month histogram contrasts the narrow mean confidence interval (blue dashed lines) with the individual-error interval (red lines). Red marks below the axis identify errors outside the latter; the black curve is the fitted normal density. The pronounced negative tail is poorly represented by the normal curve.
-  \begin{center}
-    \includegraphics[width=0.88\textwidth,height=0.33\textheight,keepaspectratio]{../figures/ipca_naive_error_histogram_12m.png}
-  \end{center}
-  \item The table ranks the 20 largest absolute 12-month errors. Here $|z|=|e_{t,12}-\bar e_{12}|/s_{12}$ and $p=2\Phi(-|z|)$ is the fitted-normal chance that one fresh error is at least as far from the fitted mean in either direction. The reciprocal $1/p$ translates this to independent monthly draws under the model.
-  \begin{center}
-  {\small
-  \begin{tabular}{lrrrr}
-  \hline
-  Forecast month & Error (p.p.) & $|z|$ & Two-sided $p$ & One in $N$ draws \\
-  \hline
-  \input{generated/worst_20.tex}
-  \end{tabular}
-  }
-  \end{center}
-  \item Under the fitted normal model, a June 2002-sized miss corresponds to about one in \ReportWorstOdds{} independent monthly draws, or roughly \ReportWorstYears{} years at one draw per month. The 20 largest absolute errors are all underpredictions and exactly the 20 observations outside the fitted 95\% individual-error interval. Ten forecast months fall in January--October 2002; the other ten fall in September 2020--July 2021. Adjacent rolling 12-month outcomes share 11 months, and the histogram has a heavier negative tail than the normal curve. The ``one in $N$'' analogy, prompted by Detrick's post~\cite{detrick2026}, is not a real-world recurrence forecast. These are pointwise probabilities for selected observations, not a joint probability for the 20 errors. The i.i.d. mean intervals may understate uncertainty; a block bootstrap or autocorrelation-consistent standard errors would account for dependence.
-\end{itemize}
-}
+\subsection{Naive statistical inference on forecast errors}
+A first approach for studing the forecast error is to assume that the errors measurements come from an independent and identically distributed sequence. This is certanly not the case, but we will explore this hypothesis and it's consequences in this section. Another simplifying assumption is to assume that this distribution has finite variance. 
+
+Under this hypothesis, the estimated standard error of the mean signed error at horizon $h$ is $\widehat{\mathrm{SE}}(\bar e_h)=s_h/\sqrt{\ReportCount{}}$. A large-sample normal approximation gives the naive 95\% confidence interval $\bar e_h\pm1.96\widehat{\mathrm{SE}}(\bar e_h)$. Figure~\ref{fig:naive-error-densities} shows the empirical error distributions and normal fits for individual errors, with the sample means and their 95\% confidence intervals marked.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{../figures/ipca_naive_error_histograms_3_6_12m.png}
+\caption{Empirical density histograms of signed errors at 3, 6, and 12 months (pale bars) with fitted normal densities for individual errors (black curves). Green lines and panel labels show the sample means; blue dashed lines and labels show their naive 95\% confidence intervals. Red lines show the fitted 95\% intervals for individual errors, and red marks below the axes identify errors outside those intervals.}
+\label{fig:naive-error-densities}
+\end{figure}
+
+
+In a qualitative overview, the 3 month horizon has much more precise and well behaved forecasting, with errors mean and confidence interval being closer to zero. As we analyze the 6- and 12 month horizon, the bias of the error increases and the confidence interval becomes wider and the normal flatter. Additionaly we see a number of data points that fall on the tail of the curve. 
+
+It is not uncommon to see internet analysis of financial data using this type of normal curve fitting. In such analysis, events that fall outside the confidence interval are views as 1 in a $t$ time event, e.g. 1 in a 180 million years \cite{detrick2026}. If we apply the same rationale for the most extreme data point error, we have a one in 5k years event for the june 2002 forecast. Rather than showing that 2002 was once in many life times event, this indicates that a normal parametric fitting is not adequade for modeling this time series. 
+
 
 \subsection{\textcolor{red}{Stationarity tests}}
 {\color{red}
