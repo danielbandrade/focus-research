@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  30 NOV 2026 12:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  30 NOV 2026 16:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -246,37 +246,37 @@ Package grfext Info: Graphics extension search list:
 (grfext)             \AppendGraphicsExtensions on input line 504.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
-)) (./generated/coverage.tex) [1
+)) [1
 
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [2] (./generated/descriptive.tex) [3]
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./generated/coverage.tex) [2] (./generated/descriptive.tex) [3]
 <../figures/ipca_naive_error_histogram_12m.png, id=27, 1204.5pt x 722.7pt>
 File: ../figures/ipca_naive_error_histogram_12m.png Graphic file (type png)
 <use ../figures/ipca_naive_error_histogram_12m.png>
-Package pdftex.def Info: ../figures/ipca_naive_error_histogram_12m.png  used on input line 118.
+Package pdftex.def Info: ../figures/ipca_naive_error_histogram_12m.png  used on input line 120.
 (pdftex.def)             Requested size: 386.53224pt x 231.91934pt.
  (./generated/worst_20.tex) [4 <../figures/ipca_naive_error_histogram_12m.png>]
-<../figures/ipca_forecast_error_stationarity_rolling.png, id=35, 1806.75pt x 1405.25pt>
+<../figures/ipca_forecast_error_stationarity_rolling.png, id=33, 1806.75pt x 1405.25pt>
 File: ../figures/ipca_forecast_error_stationarity_rolling.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_stationarity_rolling.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.png  used on input line 156.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.png  used on input line 158.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
  [5]
 <../figures/ipca_forecast_error_stationarity_acf_pacf.png, id=39, 1806.75pt x 1405.25pt>
 File: ../figures/ipca_forecast_error_stationarity_acf_pacf.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_stationarity_acf_pacf.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.png  used on input line 179.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.png  used on input line 181.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
  [6 <../figures/ipca_forecast_error_stationarity_rolling.png>] (./generated/quarterly.tex)
 <../figures/ipca_disagreement_vs_error_12m.png, id=44, 1104.125pt x 752.8125pt>
 File: ../figures/ipca_disagreement_vs_error_12m.png Graphic file (type png)
 <use ../figures/ipca_disagreement_vs_error_12m.png>
-Package pdftex.def Info: ../figures/ipca_disagreement_vs_error_12m.png  used on input line 212.
+Package pdftex.def Info: ../figures/ipca_disagreement_vs_error_12m.png  used on input line 214.
 (pdftex.def)             Requested size: 455.25502pt x 310.40114pt.
  [7 <../figures/ipca_forecast_error_stationarity_acf_pacf.png>] [8 <../figures/ipca_disagreement_vs_error_12m.png>] [9] [10]
 <../figures/ipca_rolling_3m_forecast_realized_error.png, id=62, 1204.5pt x 853.1875pt>
 File: ../figures/ipca_rolling_3m_forecast_realized_error.png Graphic file (type png)
 <use ../figures/ipca_rolling_3m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_forecast_realized_error.png  used on input line 329.
+Package pdftex.def Info: ../figures/ipca_rolling_3m_forecast_realized_error.png  used on input line 353.
 (pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
  [11
 
@@ -284,7 +284,7 @@ Package pdftex.def Info: ../figures/ipca_rolling_3m_forecast_realized_error.png 
 <../figures/ipca_rolling_6m_forecast_realized_error.png, id=67, 1204.5pt x 853.1875pt>
 File: ../figures/ipca_rolling_6m_forecast_realized_error.png Graphic file (type png)
 <use ../figures/ipca_rolling_6m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_forecast_realized_error.png  used on input line 337.
+Package pdftex.def Info: ../figures/ipca_rolling_6m_forecast_realized_error.png  used on input line 361.
 (pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
  [12
 
@@ -292,7 +292,7 @@ Package pdftex.def Info: ../figures/ipca_rolling_6m_forecast_realized_error.png 
 <../figures/ipca_rolling_12m_forecast_realized_error.png, id=72, 1204.5pt x 853.1875pt>
 File: ../figures/ipca_rolling_12m_forecast_realized_error.png Graphic file (type png)
 <use ../figures/ipca_rolling_12m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_forecast_realized_error.png  used on input line 345.
+Package pdftex.def Info: ../figures/ipca_rolling_12m_forecast_realized_error.png  used on input line 369.
 (pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
  [13
 
@@ -300,12 +300,12 @@ Package pdftex.def Info: ../figures/ipca_rolling_12m_forecast_realized_error.png
 <../figures/ipca_rolling_3m_error_histogram.png, id=78, 1104.125pt x 702.625pt>
 File: ../figures/ipca_rolling_3m_error_histogram.png Graphic file (type png)
 <use ../figures/ipca_rolling_3m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_error_histogram.png  used on input line 356.
+Package pdftex.def Info: ../figures/ipca_rolling_3m_error_histogram.png  used on input line 380.
 (pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
 <../figures/ipca_rolling_3m_signed_error_ecdf.png, id=79, 1154.3125pt x 722.7pt>
 File: ../figures/ipca_rolling_3m_signed_error_ecdf.png Graphic file (type png)
 <use ../figures/ipca_rolling_3m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_signed_error_ecdf.png  used on input line 357.
+Package pdftex.def Info: ../figures/ipca_rolling_3m_signed_error_ecdf.png  used on input line 381.
 (pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
  [14
 
@@ -313,12 +313,12 @@ Package pdftex.def Info: ../figures/ipca_rolling_3m_signed_error_ecdf.png  used 
 <../figures/ipca_rolling_6m_error_histogram.png, id=85, 1104.125pt x 702.625pt>
 File: ../figures/ipca_rolling_6m_error_histogram.png Graphic file (type png)
 <use ../figures/ipca_rolling_6m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_error_histogram.png  used on input line 365.
+Package pdftex.def Info: ../figures/ipca_rolling_6m_error_histogram.png  used on input line 389.
 (pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
 <../figures/ipca_rolling_6m_signed_error_ecdf.png, id=86, 1154.3125pt x 722.7pt>
 File: ../figures/ipca_rolling_6m_signed_error_ecdf.png Graphic file (type png)
 <use ../figures/ipca_rolling_6m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_signed_error_ecdf.png  used on input line 366.
+Package pdftex.def Info: ../figures/ipca_rolling_6m_signed_error_ecdf.png  used on input line 390.
 (pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
  [15
 
@@ -326,12 +326,12 @@ Package pdftex.def Info: ../figures/ipca_rolling_6m_signed_error_ecdf.png  used 
 <../figures/ipca_rolling_12m_error_histogram.png, id=92, 1104.125pt x 702.625pt>
 File: ../figures/ipca_rolling_12m_error_histogram.png Graphic file (type png)
 <use ../figures/ipca_rolling_12m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_error_histogram.png  used on input line 374.
+Package pdftex.def Info: ../figures/ipca_rolling_12m_error_histogram.png  used on input line 398.
 (pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
 <../figures/ipca_rolling_12m_signed_error_ecdf.png, id=93, 1154.3125pt x 722.7pt>
 File: ../figures/ipca_rolling_12m_signed_error_ecdf.png Graphic file (type png)
 <use ../figures/ipca_rolling_12m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_signed_error_ecdf.png  used on input line 375.
+Package pdftex.def Info: ../figures/ipca_rolling_12m_signed_error_ecdf.png  used on input line 399.
 (pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
  [16
 
@@ -344,15 +344,15 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4214 strings out of 467525
- 68405 string characters out of 5418983
- 489507 words of memory out of 5000000
- 33052 multiletter control sequences out of 15000+600000
+ 4218 strings out of 467525
+ 68466 string characters out of 5418983
+ 490524 words of memory out of 5000000
+ 33056 multiletter control sequences out of 15000+600000
  642876 words of font info for 73 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 59i,13n,67p,1062b,307s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 59i,13n,67p,1062b,330s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on main.pdf (17 pages, 1192747 bytes).
+Output written on main.pdf (17 pages, 1199211 bytes).
 PDF statistics:
  179 PDF objects out of 1000 (max. 8388607)
  97 compressed objects within 1 object stream

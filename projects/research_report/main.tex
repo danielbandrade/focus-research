@@ -9,7 +9,7 @@
 \input{generated/numbers.tex}
 
 % Outline for the required 6--8 page final article.
-\title{Historical Accuracy of Rolling Focus IPCA Forecasts}
+\title{Statistical explorations of Rolling Focus IPCA Forecasts}
 \author{}
 \date{}
 
@@ -30,14 +30,16 @@
 \end{abstract}
 
 \section{Introduction}
-\begin{itemize}
-  \item Add a complex system view of the economy and of inflation and motivate the comparison of past Focus expectations with realized Brazilian IPCA.
-  \item Statistical analysis toolkit: descriptive statitics, naive statistical inference (iid. process), time series stationarity analysis and AR(1) process. 
-  \item Introduce the quarterly AR(1) forecasting agent inspired by Poledna et al.~\cite{poledna2023}, and compare it with Focus on identical dates and horizons.
-\end{itemize}
+The brazilian economy is certanly an complex adaptative system. It has a population of $\approx 10^{8}$ people~\textcolor{red}{\cite{ibgecensus2022}} and $\approx10^{7}$ firms~\textcolor{red}{\cite{mempmap2025}} interacting through the production, sale and consumption of $\approx10^{8}$ diferent products~\textcolor{red}{\cite{inmetro2025}}. Many other instutions interact in this network of economic activities, such as banks, government and foreign actors. These participants do not only interact but also change their behaviour and adapt in time, resulting in intricate and complex emerging properties.
+
+One of the most important emergent properties of the economy is the general price level, wich indicates the avarage of prices in time, and it's increase, measured by inflation. Altough usually in an complexity economic view there is no equilibrium between supply and demand, the interaction between workers/consumers and firms certanly play an important role in the price level. Also, the introduction of new technologies is an important factor in reducing costs and increasing productivity, enabling lower prices for similar levels of output.
+
+As an adaptive system, it is not only important to consider the current price level but also what the economic agents consider will be the future price level and how this translates to present decision making. Indeed, both mainstream economics and complexity economics works incoporate inflation expectations as an important factor for firms and consumers decision making.
+
+In this work we will analyse how the forecast of price levels behave in Brazil against the realized inflation, using data from the Brazilian Central Bank and the Brazilian Institute for Statistcs (IBGE). We will first implement a naive statiscal view of the forecasting errors, that can be already be dismissed considering the complexity argument above, in the sequence we will focus on studing the more dynamical statistical properties of the error time series, then we will fit an ARMA model for this time series and will finish by comparing the error from the focus agents with the AR(1) model proposed by Poledna et al.~\cite{poledna2023} for the expectation of inflation.
 
 \subsection{Data}
-The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for following 3, 6 and 12 months. On the other hand, the Brazilian Institute for Statistcs (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
+The Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the estimate for the consumer inflation rate of Brazil, the IPCA, for the following 3, 6 and 12 months. On the other hand, the Brazilian Institute of Geography and Statistics (IBGE) publishes the monthly realized value for the IPCA~\cite{ibgeipca}. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
 
 \begin{center}
 \small
@@ -236,6 +238,28 @@ Nasser and De-Losso~\cite{nasser2021} find that the Focus consensus underestimat
 \end{itemize}
 
 \begin{thebibliography}{99}
+\bibitem{ibgecensus2022}
+{\color{red}\raggedright
+Instituto Brasileiro de Geografia e Estat\'istica (2023).
+\emph{Censo Demogr\'afico 2022: Popula\c{c}\~ao e domic\'ilios, primeiros resultados}.
+\url{https://biblioteca.ibge.gov.br/visualizacao/livros/liv102011.pdf}.\par
+}
+
+\bibitem{mempmap2025}
+{\color{red}\raggedright
+Minist\'erio do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte (2025, October 9).
+Abertura de empresas cresce 14,1\% no 2\textordmasculine{} quadrimestre de 2025 no Brasil.
+\url{https://www.gov.br/memp/pt-br/assuntos/noticias/abertura-de-empresas-cresce-14-1-no-2o-quadrimestre-de-2025-no-brasil}.\par
+}
+
+\bibitem{inmetro2025}
+{\color{red}\raggedright
+Instituto Nacional de Metrologia, Qualidade e Tecnologia (2025).
+Nota T\'ecnica n\textordmasculine{} 9/2025/Gabin Projetos/Gabin-Inmetro:
+Regulamenta\c{c}\~ao para Etiquetagem de Cal\c{c}ados, p.~9.
+\url{https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2025/etiquetagem-de-calcados/nt-air-etiquetagem-de-calcados.pdf}.\par
+}
+
 \bibitem{poledna2023}
 Poledna, S., Miess, M. G., Hommes, C., and Rabitsch, K. (2023).
 Economic forecasting with an agent-based model.
