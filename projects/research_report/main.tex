@@ -132,11 +132,60 @@ Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error
 \end{itemize}
 }
 
-\subsection{Stationarity test}
+\subsection{\textcolor{red}{Stationarity tests}}
+{\color{red}
+\begin{itemize}
+  \item \textbf{Sample:} \ReportCount{} signed errors at each horizon; 36-month
+  means and standard deviations shift around 2002 and 2021
+  (Figure~\ref{fig:error-stationarity-rolling}).
+  \item \textbf{ADF:} Intercept, no trend, 12 lags. Statistics for 3, 6, and
+  12 months: $-5.469$, $-4.887$, $-3.180$. All reject a unit root at 5\%
+  (critical value $\approx-2.87$)~\cite{dickeyfuller1979}.
+  \item \textbf{KPSS:} Level test, Bartlett bandwidth 12. Statistics:
+  $0.086$, $0.087$, $0.093$. None rejects stationarity at 5\%
+  (critical value $0.463$)~\cite{kpss1992}.
+  \item \textbf{Sensitivity:} Same decisions with ADF lags 6 and 18 and
+  KPSS bandwidths 6 and 24.
+  \item \textbf{Conclusion:} Historical errors are compatible with level
+  stationarity. The tests do not establish constant variance or stable regimes.
+\end{itemize}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.44\textheight,keepaspectratio]{../figures/ipca_forecast_error_stationarity_rolling.png}
+\caption{\textcolor{red}{Constructed signed forecast errors at 3, 6, and 12 months (left, grey), with trailing 36-month means (red) and full-sample means (blue dashed); trailing 36-month standard deviations appear at right. All errors are forecast minus realized IPCA, in percentage points.}}
+\label{fig:error-stationarity-rolling}
+\end{figure}
+
+\subsection{\textcolor{red}{Autocorrelation and partial autocorrelation}}
+{\color{red}
+\begin{itemize}
+  \item \textbf{Dependence:} Short-lag ACF rises with horizon
+  (Figure~\ref{fig:error-stationarity-acf-pacf}). At 12 months, lag-1 ACF is
+  $0.967$, lag-2 PACF is $-0.667$, and lag-12 ACF is $-0.115$.
+  \item \textbf{Overlap:} Independent, equal-variance monthly shocks imply
+  $\rho_h(k)=\max(1-k/h,0)$ for $k\geq0$. Red curves show this benchmark.
+  \item \textbf{Beyond overlap:} ACF beyond overlapping lags and the negative
+  12-month lag-2 PACF depart from the benchmark.
+  \item \textbf{Forecast use:} These patterns alone do not show usable signal.
+  With the assumed IPCA release calendar, the newest observed $h$-month error
+  at origin $t$ comes from origin $t-h$.
+\end{itemize}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.44\textheight,keepaspectratio]{../figures/ipca_forecast_error_stationarity_acf_pacf.png}
+\caption{\textcolor{red}{ACF (left) and PACF (right) of constructed 3-, 6-, and 12-month signed forecast errors. Red ACF curves show the overlap-only benchmark, not confidence bounds or a fitted model.}}
+\label{fig:error-stationarity-acf-pacf}
+\end{figure}
 
 
-\subsection{ARIMA Fiting}
-
+\subsection{ARMA Model}
+\begin{itemize}
+  \item fitting ARMA model.
+\end{itemize}
 
 \subsection{Quarterly Focus and AR(1) comparison}
 
@@ -202,6 +251,18 @@ Portal de Dados Abertos.
 Instituto Brasileiro de Geografia e Estat\'istica.
 \emph{\'Indice Nacional de Pre\c{c}os ao Consumidor Amplo (IPCA)}, SIDRA table 1737.
 \url{https://sidra.ibge.gov.br/tabela/1737}.
+
+\bibitem{dickeyfuller1979}
+Dickey, D. A., and Fuller, W. A. (1979).
+Distribution of the estimators for autoregressive time series with a unit root.
+\emph{Journal of the American Statistical Association}, 74(366a), 427--431.
+\url{https://doi.org/10.1080/01621459.1979.10482531}.
+
+\bibitem{kpss1992}
+Kwiatkowski, D., Phillips, P. C. B., Schmidt, P., and Shin, Y. (1992).
+Testing the null hypothesis of stationarity against the alternative of a unit root.
+\emph{Journal of Econometrics}, 54(1--3), 159--178.
+\url{https://doi.org/10.1016/0304-4076(92)90104-Y}.
 
 \bibitem{araujo2010}
 Araujo, C. H. V., and Gaglianone, W. P. (2010).
@@ -326,7 +387,8 @@ The histograms show signed forecast errors (Focus expectation minus realized IPC
 \section{Implementation}
 \begin{itemize}
   \item Include key R code or point to the supplementary analysis notebooks.
-  \item Point to \texttt{notebooks/model\_comparisons/ipca\_quarterly\_agent\_comparison.ipynb}; record the Focus snapshot, IBGE source, filters, package versions, and AR(1) training dates.
+  \item Record the Focus snapshot, IBGE source, filters, package versions, and AR(1) training dates; see the quarterly notebook:\newline
+  \path{notebooks/model_comparisons/ipca_quarterly_agent_comparison.ipynb}.
 \end{itemize}
 
 \end{document}

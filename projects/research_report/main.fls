@@ -134,6 +134,16 @@ INPUT ../figures/ipca_naive_error_histogram_12m.png
 INPUT ./generated/worst_20.tex
 INPUT ./generated/worst_20.tex
 INPUT generated/worst_20.tex
+INPUT ../figures/ipca_forecast_error_stationarity_rolling.png
+INPUT ../figures/ipca_forecast_error_stationarity_rolling.png
+INPUT ../figures/ipca_forecast_error_stationarity_rolling.png
+INPUT ../figures/ipca_forecast_error_stationarity_rolling.png
+INPUT ../figures/ipca_forecast_error_stationarity_rolling.png
+INPUT ../figures/ipca_forecast_error_stationarity_acf_pacf.png
+INPUT ../figures/ipca_forecast_error_stationarity_acf_pacf.png
+INPUT ../figures/ipca_forecast_error_stationarity_acf_pacf.png
+INPUT ../figures/ipca_forecast_error_stationarity_acf_pacf.png
+INPUT ../figures/ipca_forecast_error_stationarity_acf_pacf.png
 INPUT ./generated/quarterly.tex
 INPUT ./generated/quarterly.tex
 INPUT generated/quarterly.tex

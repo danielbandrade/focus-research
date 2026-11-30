@@ -1,6 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1795816666.17309 "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" "main.pdf" "main" 1795816666.99231 0
+["pdflatex"] 1796053086.5339 "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" "main.pdf" "main" 1796053087.68818 0
   "../figures/ipca_disagreement_vs_error_12m.png" 1795392939.203 86881 1e95e124a41afa9c0ec6a26c45792d02 ""
+  "../figures/ipca_forecast_error_stationarity_acf_pacf.png" 1796052204.1705 148847 c311834e680e6a18d01161f1e1cc4919 ""
+  "../figures/ipca_forecast_error_stationarity_rolling.png" 1796052204.14734 284457 23e3313866d5009dde73ea9f44236e4e ""
   "../figures/ipca_naive_error_histogram_12m.png" 1795392939.22908 72640 6b583a57b9131d72294eb131fdf770e9 ""
   "../figures/ipca_rolling_12m_error_histogram.png" 1795392939.18765 50988 ad0d48437568ac4b4b0803325b181c4c ""
   "../figures/ipca_rolling_12m_forecast_realized_error.png" 1795392939.18217 129544 43881a09d670f67d1132b045a46a4bcf ""
@@ -11,7 +13,7 @@
   "../figures/ipca_rolling_6m_error_histogram.png" 1795392939.16088 53767 04cdf65041d8282a047e71a1b0df7336 ""
   "../figures/ipca_rolling_6m_forecast_realized_error.png" 1795392939.15537 139279 e12d92dcd7bacc63bd1186eeeb4f9742 ""
   "../figures/ipca_rolling_6m_signed_error_ecdf.png" 1795392939.16982 67879 a09779381a23bba0ed7d9cf87aa58f1b ""
-  "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" 1795816665.9738 22989 e35507f0d0ded68d0234d2848509e721 ""
+  "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" 1796053086.10203 26235 ba2139ce69386490b82bde790a78404d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -103,8 +105,8 @@
   "generated/numbers.tex" 1795392938.96754 3280 407512a371eb1d086ab8429dfc8f8935 ""
   "generated/quarterly.tex" 1795392938.9677 199 67c441e4168c8235c837f30b888f3e8c ""
   "generated/worst_20.tex" 1795392938.96779 1276 223eae9e7ad0e1b93dda696ffe0581a6 ""
-  "main.aux" 1795816666.93366 5125 12cb03f3aed3b7284595ba4b5cb90f14 "pdflatex"
-  "main.tex" 1795816665.9738 22989 e35507f0d0ded68d0234d2848509e721 ""
+  "main.aux" 1796053087.62147 6214 7702f7703d54f72ea985b4f841c0604d "pdflatex"
+  "main.tex" 1796053086.10203 26235 ba2139ce69386490b82bde790a78404d ""
   (generated)
   "main.aux"
   "main.log"
