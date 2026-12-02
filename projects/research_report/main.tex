@@ -10,8 +10,8 @@
 
 % Outline for the required 6--8 page final article.
 \title{Statistical explorations of Rolling Focus IPCA Forecasts}
-\author{}
-\date{}
+\author{Daniel Andrade}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -92,7 +92,7 @@ Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error
 \noindent All values are in percentage points.
 
 \subsection{Naive statistical inference on forecast errors}
-A first approach for studing the forecast error is to assume that the errors measurements come from an independent and identically distributed sequence. This is certanly not the case, but we will explore this hypothesis and it's consequences in this section. Another simplifying assumption is to assume that this distribution has finite variance. 
+A first approach for studing the forecast error is to assume that the errors measurements come from an independent and identically distributed sequence, $e_{t,h} \overset{\mathrm{i.i.d.}}{\sim} F_h$. This is certanly not the case, but we will explore this hypothesis and it's consequences in this section. Another simplifying assumption is to assume that this distribution has finite variance. 
 
 Under this hypothesis, the estimated standard error of the mean signed error at horizon $h$ is $\widehat{\mathrm{SE}}(\bar e_h)=s_h/\sqrt{\ReportCount{}}$. A large-sample normal approximation gives the naive 95\% confidence interval $\bar e_h\pm1.96\widehat{\mathrm{SE}}(\bar e_h)$. Figure~\ref{fig:naive-error-densities} shows the empirical error distributions and normal fits for individual errors, with the sample means and their 95\% confidence intervals marked.
 
@@ -103,30 +103,12 @@ Under this hypothesis, the estimated standard error of the mean signed error at 
 \label{fig:naive-error-densities}
 \end{figure}
 
-
-In a qualitative overview, the 3 month horizon has much more precise and well behaved forecasting, with errors mean and confidence interval being closer to zero. As we analyze the 6- and 12 month horizon, the bias of the error increases and the confidence interval becomes wider and the normal flatter. Additionaly we see a number of data points that fall on the tail of the curve. 
+In a qualitative overview, the 3 month horizon has much more precise and well behaved forecasting, with errors mean and confidence interval being closer to zero. As we analyze the 6- and 12 month horizon, the bias of the error increases and the confidence interval becomes wider and the normal curve flatter. Additionaly we see a number of data points that fall on the tail of the curve. 
 
 It is not uncommon to see internet analysis of financial data using this type of normal curve fitting. In such analysis, events that fall outside the confidence interval are views as 1 in a $t$ time event, e.g. 1 in a 180 million years \cite{detrick2026}. If we apply the same rationale for the most extreme data point error, we have a one in 5k years event for the june 2002 forecast. Rather than showing that 2002 was once in many life times event, this indicates that a normal parametric fitting is not adequade for modeling this time series. 
 
-
-\subsection{\textcolor{red}{Stationarity tests}}
-{\color{red}
-\begin{itemize}
-  \item \textbf{Sample:} \ReportCount{} signed errors at each horizon; 36-month
-  means and standard deviations shift around 2002 and 2021
-  (Figure~\ref{fig:error-stationarity-rolling}).
-  \item \textbf{ADF:} Intercept, no trend, 12 lags. Statistics for 3, 6, and
-  12 months: $-5.469$, $-4.887$, $-3.180$. All reject a unit root at 5\%
-  (critical value $\approx-2.87$)~\cite{dickeyfuller1979}.
-  \item \textbf{KPSS:} Level test, Bartlett bandwidth 12. Statistics:
-  $0.086$, $0.087$, $0.093$. None rejects stationarity at 5\%
-  (critical value $0.463$)~\cite{kpss1992}.
-  \item \textbf{Sensitivity:} Same decisions with ADF lags 6 and 18 and
-  KPSS bandwidths 6 and 24.
-  \item \textbf{Conclusion:} Historical errors are compatible with level
-  stationarity. The tests do not establish constant variance or stable regimes.
-\end{itemize}
-}
+\subsection{Qualitative view of stationarity}
+Rather than assuming i.i.d events, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. For evaluating this qualitatively, we calculate a 36-month moving average of both the mean and the standart deviation of the signed error $\bar e_h$.
 
 \begin{figure}[H]
 \centering
@@ -135,21 +117,112 @@ It is not uncommon to see internet analysis of financial data using this type of
 \label{fig:error-stationarity-rolling}
 \end{figure}
 
+The charts indicate that the avarage error for the 3- and 6-month horizons are closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation both on the mean and on the standart deviation. This indicates that the 3- and 6-month error series are closer to being stationary.
+
 \subsection{\textcolor{red}{Autocorrelation and partial autocorrelation}}
-{\color{red}
-\begin{itemize}
-  \item \textbf{Dependence:} Short-lag ACF rises with horizon
-  (Figure~\ref{fig:error-stationarity-acf-pacf}). At 12 months, lag-1 ACF is
-  $0.967$, lag-2 PACF is $-0.667$, and lag-12 ACF is $-0.115$.
-  \item \textbf{Overlap:} Independent, equal-variance monthly shocks imply
-  $\rho_h(k)=\max(1-k/h,0)$ for $k\geq0$. Red curves show this benchmark.
-  \item \textbf{Beyond overlap:} ACF beyond overlapping lags and the negative
-  12-month lag-2 PACF depart from the benchmark.
-  \item \textbf{Forecast use:} These patterns alone do not show usable signal.
-  With the assumed IPCA release calendar, the newest observed $h$-month error
-  at origin $t$ comes from origin $t-h$.
-\end{itemize}
+
+A standard approach to time series modeling involves analyzing the Autocorrelation Function (ACF) and the Partial Autocorrelation Function (PACF). While the ACF measures the linear correlation between observations separated by a given time lag, the PACF measures this correlation after controlling for the linear effects of intermediate lags.
+
+The sample ACF for a lag $l$ is given by:
+
+\begin{align*}
+\hat{\rho}(l) =
+\frac{
+    \sum_{t=l+1}^{T}(x_t-\bar{x})(x_{t-l}-\bar{x})
+}{
+    \sum_{t=1}^{T}(x_t-\bar{x})^2
 }
+\end{align*}
+
+And the sample PACF for each lag $l$ is obtained by controling the effect of intermediate lags: 
+
+\begin{equation}
+\underbrace{
+\begin{pmatrix}
+1 & \hat{\rho}(1) & \cdots & \hat{\rho}(l-1) \\
+\hat{\rho}(1) & 1 & \cdots & \hat{\rho}(l-2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\hat{\rho}(l-1) & \hat{\rho}(l-2) & \cdots & 1
+\end{pmatrix}
+}_{\hat{\mathbf{R}}_l}
+\underbrace{
+\begin{pmatrix}
+\hat{\phi}_{l,1} \\
+\hat{\phi}_{l,2} \\
+\vdots \\
+\hat{\phi}_{l,l}
+\end{pmatrix}
+}_{\hat{\boldsymbol{\phi}}_l}
+=
+\underbrace{
+\begin{pmatrix}
+\hat{\rho}(1) \\
+\hat{\rho}(2) \\
+\vdots \\
+\hat{\rho}(l)
+\end{pmatrix}
+}_{\hat{\boldsymbol{\rho}}_l}
+\end{equation}
+
+\begin{equation}
+\hat{\boldsymbol{\phi}}_l =
+\hat{\mathbf{R}}_l^{-1}\hat{\boldsymbol{\rho}}_l
+\end{equation}
+
+\begin{equation}
+\widehat{\operatorname{PACF}}(l) = \hat{\phi}_{l,l}
+\end{equation}
+
+A white noise process with mean $\mu$ and finite variance $\sigma^2$ 
+has a theoretical ACF given by
+
+\begin{equation}
+\rho(l) =
+\begin{cases}
+1, & l = 0, \\
+0, & l \neq 0.
+\end{cases}
+\end{equation}
+
+For a sample of size $N$ drawn from an independent and identically 
+distributed (i.i.d.) white noise (WN) process, the sample ACF at any 
+fixed nonzero lag $l$ is asymptotically normally distributed, such that
+
+\begin{equation}
+\hat{\rho}(l) \approx \mathcal{N}
+\left(0,\frac{1}{N}\right).
+\end{equation}
+
+This indicates that we can use confidence bounds on the ACF data for verifying if a given series can be associated with white noise process. 
+
+Considering the white noise (WN) process described above, the 
+Autoregressive (AR) and Moving Average (MA) processes of orders 
+$p$ and $q$, respectively, are given by:
+
+\begin{equation}
+\text{AR}(p): \quad
+X_t = c + \sum_{i=1}^{p}\phi_i X_{t-i} + \epsilon_t
+\end{equation}
+
+\begin{equation}
+\text{MA}(q): \quad
+X_t = \mu + \epsilon_t + \sum_{j=1}^{q}\theta_j \epsilon_{t-j}
+\end{equation}
+
+where $\epsilon_t \sim \text{WN}(0,\sigma^2)$, $\phi_i$ and 
+$\theta_j$ are the autoregressive and moving average coefficients, 
+respectively, and $c$ is a constant.
+
+While the AR process models the current observation as a linear 
+combination of its past observations and a WN, 
+the MA process models it as a linear combination of current and 
+past lags.
+
+For a stationary AR(p) process, the ACF gradually decays while the PACF cuts off after lag \(p\). Conversely, for an MA(q) process, the ACF cuts off after lag \(q\) while the PACF gradually decays. 
+
+A typical approach to time series analysis is to plot the ACF and PACF and assess whether they exhibit patterns characteristic of AR(p) or MA(q) processes. The next step is to fit the corresponding models to the data and verify whether the residual series is consistent with a white noise process.
+
+With this background in mind we calculate both the ACF and PACF for the IPCA forescast error data for the 3-, 6- and 12 month horizons.  
 
 \begin{figure}[H]
 \centering
@@ -158,11 +231,62 @@ It is not uncommon to see internet analysis of financial data using this type of
 \label{fig:error-stationarity-acf-pacf}
 \end{figure}
 
+The charts indicate a greate similitute with the AR(p) process since there is a continual decay of the ACF values and the PACF cuts off after lag 2. Indeed, this is partly expected since two sequential 12 month error forescast share 11 months of realized inflation and the same logic is valid for the following lags. This analisys show that an AR(2) process might be adequate for modeling the time series and in the next section we will combine both AR(p) and MA(q) for modeling. 
+
 
 \subsection{ARMA Model}
+
+We now model the forecast-error time series at each horizon $h$ with an ARMA$(p,q)$ process:
+
+\begin{equation}
+e_{t,h}-\mu_h
+= \sum_{i=1}^{p}\phi_{i,h}(e_{t-i,h}-\mu_h)
+  + \varepsilon_{t,h}
+  + \sum_{j=1}^{q}\theta_{j,h}\varepsilon_{t-j,h},
+\qquad \varepsilon_{t,h}\sim\mathrm{WN}(0,\sigma_h^2).
+\end{equation}
+
+Here $\mu_h$ is the mean error, $\phi_{i,h}$ and $\theta_{j,h}$ are the autoregressive and moving-average coefficients, and $\varepsilon_{t,h}$ is a white-noise innovation. We fit the 3-, 6-, and 12-month error series separately. For fitting these model the go to method is the AIC (Akaike Information Criterion), that compares models by balancing fit against complexity:
+
+\[
+\mathrm{AIC}=-2\log(\hat L)+2k,
+\]
+
+where \(\hat L\) is the model’s maximized likelihood and \(k\) is its number of estimated parameters. Better fit lowers AIC, while extra parameters raise it. 
+
+In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the 3-, 6-, and 12-month errors. To qualitative visualize how these model behave, we can plot their ACF's residuals and compare it with the 95\% confidence interval of the White Noise process. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../figures/ipca_forecast_error_arma_best_residual_acf.png}
+\caption{\textcolor{red}{Residual ACFs for the full-sample AICc-selected ARMA models at 3, 6, and 12 months. Blue dashed lines mark approximate pointwise 95\% white-noise reference bounds for nonzero lags.}}
+\label{fig:arma-best-residual-acf}
+\end{figure}
+
+
+
+{\color{red}
 \begin{itemize}
-  \item fitting ARMA model.
+  \item \textbf{Order search:} With $0\leq p\leq6$ and $0\leq q\leq h-1$, full-sample AICc selects the orders in the table below. Their 24-lag residual Ljung--Box tests do not reject zero autocorrelation at 5\%.
+  \item \textbf{Bound sensitivity:} Raising $p_{\max}$ from 3 to 6 leaves these winners unchanged. Full-sample convergence is 21/21, 42/42, and 83/84 fits; newly shortlisted $p>3$ models do not lower walk-forward MAE.
+  \item \textbf{Walk-forward check:} On 208 common origins, ARMA(1,1) gives the lowest corrected MAE among complete-coverage candidates at 3 and 6 months, slightly below raw Focus.
+  \item \textbf{12-month limit:} No shortlisted complete-coverage correction improves raw Focus MAE. Some candidate orders fail to converge at later origins; the historical ranking needs a separate holdout to assess a selected order.
 \end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\hline
+Horizon & AICc order & AICc & Ljung--Box $p$ & Lowest-MAE order & MAE: raw $\to$ corrected \\
+\hline
+3 months & ARMA(3,2) & 200.59 & 0.580 & ARMA(1,1) & $0.400\to0.377$ \\
+6 months & ARMA(2,5) & 284.46 & 0.663 & ARMA(1,1) & $0.862\to0.842$ \\
+12 months & ARMA(2,11) & 362.00 & 0.069 & MA(11) & $1.543\to1.566$ \\
+\hline
+\end{tabular}
+\end{center}
+\noindent\small AICc and Ljung--Box results use \ReportCount{} errors per horizon and the $p\leq6$ grid; MAE uses 208 walk-forward origins and is in percentage points. The lowest-MAE order is selected among shortlisted models with predictions at every origin.
+}
 
 \subsection{Quarterly Focus and AR(1) comparison}
 
@@ -178,30 +302,6 @@ Horizon & Focus MAE & AR(1) MAE & Focus RMSE & AR(1) RMSE \\
 \end{tabular}
 \end{center}
 \noindent All values are in percentage points.
-
-\subsection{Published 12-month benchmark and disagreement}
-Across the \ReportCount{} matched dates, the mean absolute gap between the constructed and published non-smoothed 12-month forecasts was \ReportConstructedPublishedGap{} percentage points. The constructed and published series had MAEs of \ReportMaeTwelve{} and \ReportPublishedMae{} percentage points, respectively.
-
-For the published forecast, the Spearman correlation between cross-respondent dispersion and subsequent absolute error was $\rho=\ReportDisagreementRho{}$, a modest positive association in this sample. Meurer and Lima~\cite{meurer2019} find a positive relationship between dispersion and changes in the median monthly Focus forecast. Here, we relate dispersion observed at the forecast date to the eventual size of the error. A forecast interval would require a separate calibration exercise.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../figures/ipca_disagreement_vs_error_12m.png}
-\caption{Published 12-month Focus forecast dispersion and subsequent absolute forecast error across \ReportCount{} monthly forecast origins. Dispersion is the cross-respondent standard deviation reported by Focus.}
-\label{fig:disagreement-error-12m}
-\end{figure}
-
-\subsection{Forecast-error distributions over time}
-\begin{itemize}
-  \item Mean errors were negative, and underprediction exceeded 50\%, in all nine horizon-period groups. Bias was smallest in 2010--2017: $\ReportPeriodMeanThree{}$, $\ReportPeriodMeanSix{}$, and $\ReportPeriodMeanTwelve{}$ p.p. at 3, 6, and 12 months.
-  \item Error SD was also lowest in 2010--2017: $\ReportPeriodSdThree{}$, $\ReportPeriodSdSix{}$, and $\ReportPeriodSdTwelve{}$ p.p. at 3, 6, and 12 months.
-  \item Rolling error centers and spreads shifted over time; spread rose after 2020. These patterns are descriptive.
-\end{itemize}
-
-\subsection{Calendar-year forecast accuracy}
-For target years 2001--2025, \ReportAnnualUnder{} of the \ReportAnnualCount{} forecasts underestimated realized IPCA and nine overestimated it. The mean signed error was $\ReportAnnualMean{}$ percentage points, and the MAE was \ReportAnnualMae{} percentage points. Seven forecasts (\ReportAnnualWithinTenPct{}\%) were within 10\% of realized inflation, and one (\ReportAnnualWithinFivePct{}\%) was within 5\%.
-
-Nasser and De-Losso~\cite{nasser2021} find that the Focus consensus underestimated calendar-year IPCA in roughly two-thirds of their cases at a 12-month lead. A descriptive analysis by Dado Bruto~\cite{dadobruto2026}, also using Focus and IBGE data, reports the same 16 underpredictions and nine overpredictions, with a December-checkpoint MAE of 1.62 percentage points.
 
 \section{Discussion}
 \begin{itemize}
