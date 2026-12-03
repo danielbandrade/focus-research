@@ -6,7 +6,9 @@
 \usepackage{float}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage[normalem]{ulem}
 \input{generated/numbers.tex}
+\newcommand{\languagefix}[2]{\sout{#1}\space\textcolor{red}{#2}}
 
 % Outline for the required 6--8 page final article.
 \title{Statistical explorations of Rolling Focus IPCA Forecasts}
@@ -22,7 +24,7 @@
   \item Secondary questions: 
   \begin{itemize}
     \item How is 12-month forecaster disagreement related to error?
-    \item How does a quarterly refitted AR(1) forecasting agent compare with an agent using Focus forecasts on matched dates?
+    \item How does \languagefix{a quarterly refitted AR(1) forecasting agent}{an AR(1) forecasting agent refitted quarterly} compare with an agent using Focus forecasts on matched dates?
   \end{itemize}
   \item Main finding: cumulative mean absolute error (MAE) is \ReportMaeThree{}, \ReportMaeSix{}, and \ReportMaeTwelve{} percentage points, respectively, across \ReportCount{} matched forecast months.
   \item On the \ReportQuarterCount{} matched quarterly origins, Focus has lower MAE at all three horizons. AR(1) has slightly lower root mean squared error (RMSE) at 12 months.
@@ -30,18 +32,20 @@
 \end{abstract}
 
 \section{Introduction}
-The brazilian economy is certanly an complex adaptative system. It has a population of $\approx 10^{8}$ people~\textcolor{red}{\cite{ibgecensus2022}} and $\approx10^{7}$ firms~\textcolor{red}{\cite{mempmap2025}} interacting through the production, sale and consumption of $\approx10^{8}$ diferent products~\textcolor{red}{\cite{inmetro2025}}. Many other instutions interact in this network of economic activities, such as banks, government and foreign actors. These participants do not only interact but also change their behaviour and adapt in time, resulting in intricate and complex emerging properties.
+The \languagefix{brazilian}{Brazilian} economy is \languagefix{certanly an complex adaptative}{certainly a complex adaptive} system. It has a population of $\approx 10^{8}$ people~\textcolor{red}{\cite{ibgecensus2022}} and $\approx10^{7}$ firms~\textcolor{red}{\cite{mempmap2025}} interacting through the production, sale and consumption of $\approx10^{8}$ \languagefix{diferent}{different} products~\textcolor{red}{\cite{inmetro2025}}. Many other \languagefix{instutions}{institutions} interact in this network of economic activities, such as banks, government and foreign actors. These participants do not only interact but also change their behaviour and adapt in time, resulting in intricate and complex emerging properties.
 
-One of the most important emergent properties of the economy is the general price level, wich indicates the avarage of prices in time, and it's increase, measured by inflation. Altough usually in an complexity economic view there is no equilibrium between supply and demand, the interaction between workers/consumers and firms certanly play an important role in the price level. Also, the introduction of new technologies is an important factor in reducing costs and increasing productivity, enabling lower prices for similar levels of output.
+One of the most important emergent properties of the economy is the general price level, \languagefix{wich indicates the avarage of prices in time, and it's increase, measured by inflation}{which indicates average prices at a given time; inflation measures its rate of increase}. \languagefix{Altough usually in an complexity economic view there is no equilibrium between supply and demand}{Although a complexity economics perspective generally does not assume equilibrium between supply and demand}, the interaction between workers/consumers and firms \languagefix{certanly}{certainly} \languagefix{play}{plays} an important role in the price level. Also, the introduction of new technologies is an important factor in reducing costs and increasing productivity, enabling lower prices for similar levels of output.
 
-As an adaptive system, it is not only important to consider the current price level but also what the economic agents consider will be the future price level and how this translates to present decision making. Indeed, both mainstream economics and complexity economics works incoporate inflation expectations as an important factor for firms and consumers decision making.
+\languagefix{As an adaptive system, it is not only important to consider the current price level but also what the economic agents consider the future price level will be and how this translates to present decision making}{In an adaptive economy, both the current price level and agents' expectations of future prices matter for present decisions}. \languagefix{Indeed, both mainstream economics and complexity economics works incoporate inflation expectations as an important factor for firms and consumers decision making}{Indeed, work in both mainstream and complexity economics incorporates inflation expectations into models of firms' and consumers' decisions}.
 
-In this work we will analyse the statistical properties of the forecast error of price levels in Brazil, using data from the Brazilian Central Bank and the Brazilian Institute of Geography and Statistics ("IBGE"). We begin implementing a naive statisca view of the forecasting errors, that can be already be dismissed considering the complexity argument above. Next we focus on studing the more dynamical statistical properties of the error time series, then we will fit an ARMA model for this time series and finish by comparing the error from the focus agents with the AR(1) model proposed by Poledna et al.~\cite{poledna2023} for the expectation of inflation. With these analysis we pretend to unlock key insights for modeling the brazilian economy. 
+In this work we will analyse the statistical properties of the forecast error of price levels in Brazil, using data from the Brazilian Central Bank and the Brazilian Institute of Geography and Statistics ("IBGE"). \languagefix{We begin implementing a naive statisca view of the forecasting errors, that can be already be dismissed considering the complexity argument above}{We begin with a naive statistical view of forecast errors, although the complexity argument above already casts doubt on its assumptions}. \languagefix{Next we focus on studing the more dynamical statistical properties of the error time series, then we will fit an ARMA model for this time series and finish by comparing the error from the focus agents with the AR(1) model proposed by Poledna et al.}{Next, we study the dynamic properties of the error series, fit an ARMA model, and compare Focus forecasts with the AR(1) inflation-expectation model proposed by Poledna et al.}~\cite{poledna2023} \languagefix{for the expectation of inflation}{as a forecasting benchmark}. \languagefix{With these analysis we pretend to unlock key insights for modeling the brazilian economy}{These analyses aim to offer insights for modeling the Brazilian economy}.
 
 \subsection{Data}
-the IBGE publishes the monthly realized value for the IPCA~\cite{ibgeipca}, that measures monthly changes in consumer prices for households earning 1 to 40 minimum wages in urban areas. Each month, IBGE collects prices for goods and services, calculates their price changes, and combines them using weights based on household spending patterns. 
+\languagefix{the}{The} IBGE publishes the \languagefix{monthly realized value for the IPCA}{realized monthly IPCA rate}~\cite{ibgeipca}, \languagefix{that}{which} measures monthly changes in consumer prices for households earning 1 to 40 minimum wages in urban areas. Each month, IBGE collects prices for goods and services, calculates their price changes, and combines them using weights based on household spending patterns.
 
-On the other hand,the Central Bank of Brazil publishes a weekly suvey on the expectations of economic indicators from financial market players, called the Focus Report~\cite{bcbfocus}. From this survey, we can recorver the forecast for the consumer inflation rate of Brazil, the IPCA, for the following 3, 6 and 12 months. This study will use data from both of these sources to calculate statistics and produce simulations regarding the error between expected and realized value of inflation in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
+\begin{sloppypar}
+\languagefix{On the other hand,the}{The} Central Bank of Brazil publishes a weekly \languagefix{suvey on the expectations of economic indicators}{survey of expectations for economic indicators} \languagefix{from financial market players}{among financial market participants}, called the Focus Report~\cite{bcbfocus}. From this survey, we can \languagefix{recorver the forecast for the consumer inflation rate of Brazil}{obtain forecasts for Brazil's consumer inflation rate}, the IPCA, for the \languagefix{following}{next} 3, 6 and 12 months. This study will use data from both of these sources to calculate statistics and produce simulations regarding the \languagefix{error between expected and realized value of inflation}{difference between expected and realized inflation} in Brazil. We use \ReportCount{} forecast dates, one per month from November 2001 through January 2025.
+\end{sloppypar}
 
 \begin{center}
 \small
@@ -58,14 +62,14 @@ Series & First & Last & Observations \\
 \subsection{Descriptive statistics}
 For forecast month $t$ and horizon $h\in\{3,6,12\}$ months, the signed
 forecast error is
-\[
+\begin{equation}
 e_{t,h} = \pi^e_{t,h} - \pi_{t,h},
-\]
+\end{equation}
 where $\pi^e_{t,h}$ is the constructed Focus forecast and $\pi_{t,h}$ is
 the realized cumulative IPCA over the same horizon. The absolute error is
 $|e_{t,h}|$. Across $n=\ReportCount{}$ matched forecast months per horizon, the table
 statistics are calculated as follows.
-\begin{align*}
+\begin{align}
 \text{MAE}_h
   &= \frac{1}{n}\sum_{t=1}^{n}|e_{t,h}|, \\
 \text{Absolute-error SD}_h
@@ -76,9 +80,9 @@ statistics are calculated as follows.
 \text{Signed-error SD}_h
   &= \sqrt{\frac{1}{n-1}\sum_{t=1}^{n}
      \bigl(e_{t,h}-\bar e_h\bigr)^2}.
-\end{align*}
+\end{align}
 
-We find that on avarage the expected inflation is lower than the realized inflation, with a \ReportMeanTwelve{} p.p. avarage error and a \ReportSdTwelve{} p.p. standart deviation, indicating that \textbf{Focus' forecasters usually underestimate the inflation rate}. Also, the avarage absolute error decreases from \ReportMaeTwelve{} p.p. in the 12-month forecast to \ReportMaeThree{} p.p. in the 3-month forecast, showing that indeed \textbf{the forecasting error decreases as the target date approaches}. The table bellow contain the absolute and signed error statistics for 12-, 6- and 3-month.
+\languagefix{We find that on avarage the expected inflation is lower than the realized inflation, with a}{On average, expected inflation is below realized inflation, with a} \ReportMeanTwelve{} p.p. \languagefix{avarage}{mean} error and a \ReportSdTwelve{} p.p. \languagefix{standart}{standard} deviation, indicating that \textbf{Focus' forecasters usually underestimate the inflation rate}. \languagefix{Also, the avarage}{The mean} absolute error decreases from \ReportMaeTwelve{} p.p. in the 12-month forecast to \ReportMaeThree{} p.p. in the 3-month forecast, showing that indeed \textbf{the forecasting error decreases as the target date approaches}. The table \languagefix{bellow contain}{below contains} the absolute and signed error statistics for \languagefix{12-, 6- and 3-month}{the 12-, 6-, and 3-month horizons}.
 
 \begin{center}
 \small
@@ -92,7 +96,7 @@ Constructed horizon & MAE & Absolute-error SD & Mean signed error & Signed-error
 \noindent All values are in percentage points.
 
 \subsection{Naive statistical inference on forecast errors}
-A first approach for studing the forecast error is to assume that the errors measurements come from an independent and identically distributed sequence, $e_{t,h} \overset{\mathrm{i.i.d.}}{\sim} F_h$. This is certanly not the case, but we will explore this hypothesis and it's consequences in this section. Another simplifying assumption is to assume that this distribution has finite variance. 
+\languagefix{A first approach for studing the forecast error is to assume that the errors measurements come from an independent and identically distributed sequence}{A first approach to studying forecast errors assumes that the errors form an independent and identically distributed sequence}, $e_{t,h} \overset{\mathrm{i.i.d.}}{\sim} F_h$. \languagefix{This is certanly not the case, but we will explore this hypothesis and it's consequences in this section}{This assumption is unlikely to hold, but we examine its consequences in this section}. \languagefix{Another simplifying assumption is to assume}{We also assume} that this distribution has finite variance.
 
 Under this hypothesis, the estimated standard error of the mean signed error at horizon $h$ is $\widehat{\mathrm{SE}}(\bar e_h)=s_h/\sqrt{\ReportCount{}}$. A large-sample normal approximation gives the naive 95\% confidence interval $\bar e_h\pm1.96\widehat{\mathrm{SE}}(\bar e_h)$. Figure~\ref{fig:naive-error-densities} shows the empirical error distributions and normal fits for individual errors, with the sample means and their 95\% confidence intervals marked.
 
@@ -103,12 +107,12 @@ Under this hypothesis, the estimated standard error of the mean signed error at 
 \label{fig:naive-error-densities}
 \end{figure}
 
-In a qualitative overview, the 3 month horizon has much more precise and well behaved forecasting, with errors mean and confidence interval being closer to zero. As we analyze the 6- and 12 month horizon, the bias of the error increases and the confidence interval becomes wider and the normal curve flatter. Additionaly we see a number of data points that fall on the tail of the curve. 
+\languagefix{In a qualitative overview, the 3 month horizon has much more precise and well behaved forecasting, with errors mean and confidence interval being closer to zero}{Qualitatively, the 3-month forecasts have smaller errors, with a mean and confidence interval closer to zero}. \languagefix{As we analyze the 6- and 12 month horizon, the bias of the error increases and the confidence interval becomes wider and the normal curve flatter}{At 6 and 12 months, the bias increases, the confidence intervals widen, and the fitted normal curves flatten}. \languagefix{Additionaly}{Additionally}, we see a number of data points that fall on the tail of the curve.
 
-It is not uncommon to see internet analysis of financial data using this type of normal curve fitting. In such analysis, events that fall outside the confidence interval are views as 1 in a $t$ time event, e.g. 1 in a 180 million years \cite{detrick2026}. If we apply the same rationale for the most extreme data point error, we have a one in 5k years event for the june 2002 forecast. Rather than showing that 2002 was once in many life times event, this indicates that a normal parametric fitting is not adequade for modeling this time series. 
+It is not uncommon to see \languagefix{internet analysis}{online analyses} of financial data using this type of normal curve fitting. In such \languagefix{analysis}{analyses}, events that fall outside the confidence interval \languagefix{are views as 1 in a}{are viewed as occurring once in} $t$ \languagefix{time event}{years}, e.g. \languagefix{1 in a 180 million years}{once in 180 million years} \cite{detrick2026}. If we apply the same rationale for the most extreme data point error, we have \languagefix{a one in 5k years event}{an event expected once every 5,000 years} for the \languagefix{june}{June} 2002 forecast. Rather than showing that 2002 was \languagefix{once in many life times event}{a once-in-many-lifetimes event}, this indicates that \languagefix{a normal parametric fitting}{a normal parametric fit} is not \languagefix{adequade}{adequate} for modeling this time series.
 
 \subsection{Qualitative view of stationarity}
-Rather than assuming i.i.d events, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. For evaluating this qualitatively, we calculate a 36-month moving average of both the mean and the standart deviation of the signed error $\bar e_h$.
+Rather than assuming \languagefix{i.i.d events}{i.i.d. events}, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. \languagefix{For evaluating this qualitatively}{To evaluate this qualitatively}, we calculate a 36-month moving average of both the mean and the \languagefix{standart}{standard} deviation of the signed error $\bar e_h$.
 
 \begin{figure}[H]
 \centering
@@ -117,7 +121,7 @@ Rather than assuming i.i.d events, we can evaluate if the main statistical prope
 \label{fig:error-stationarity-rolling}
 \end{figure}
 
-The charts indicate that the avarage error for the 3- and 6-month horizons are closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation both on the mean and on the standart deviation. This indicates that the 3- and 6-month error series are closer to being stationary.
+The charts indicate that the \languagefix{avarage}{average} \languagefix{error for the 3- and 6-month horizons are}{errors at the 3- and 6-month horizons are} closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation \languagefix{both on the mean and on the standart deviation}{in both the mean and the standard deviation}. This indicates that the 3- and 6-month error series are closer to being stationary.
 
 \subsection{\textcolor{red}{Autocorrelation and partial autocorrelation}}
 
@@ -125,16 +129,16 @@ A standard approach to time series modeling involves analyzing the Autocorrelati
 
 The sample ACF for a lag $l$ is given by:
 
-\begin{align*}
+\begin{equation}
 \hat{\rho}(l) =
 \frac{
     \sum_{t=l+1}^{T}(x_t-\bar{x})(x_{t-l}-\bar{x})
 }{
     \sum_{t=1}^{T}(x_t-\bar{x})^2
 }
-\end{align*}
+\end{equation}
 
-And the sample PACF for each lag $l$ is obtained by controling the effect of intermediate lags: 
+\languagefix{And the sample PACF for each lag}{The sample PACF at lag} $l$ is obtained by \languagefix{controling}{controlling} the effect of intermediate lags:
 
 \begin{equation}
 \underbrace{
@@ -193,7 +197,7 @@ fixed nonzero lag $l$ is asymptotically normally distributed, such that
 \left(0,\frac{1}{N}\right).
 \end{equation}
 
-This indicates that we can use confidence bounds on the ACF data for verifying if a given series can be associated with white noise process. 
+\languagefix{This indicates that we can use confidence bounds on the ACF data for verifying if a given series can be associated with white noise process}{These bounds help assess whether a series is consistent with white noise}.
 
 Considering the white noise (WN) process described above, the 
 Autoregressive (AR) and Moving Average (MA) processes of orders 
@@ -214,7 +218,7 @@ $\theta_j$ are the autoregressive and moving average coefficients,
 respectively, and $c$ is a constant.
 
 While the AR process models the current observation as a linear 
-combination of its past observations and a WN, 
+combination of its past observations and \languagefix{a WN}{white noise},
 the MA process models it as a linear combination of current and 
 past lags.
 
@@ -222,7 +226,7 @@ For a stationary AR(p) process, the ACF gradually decays while the PACF cuts off
 
 A typical approach to time series analysis is to plot the ACF and PACF and assess whether they exhibit patterns characteristic of AR(p) or MA(q) processes. The next step is to fit the corresponding models to the data and verify whether the residual series is consistent with a white noise process.
 
-With this background in mind we calculate both the ACF and PACF for the IPCA forescast error data for the 3-, 6- and 12 month horizons.  
+\languagefix{With this background in mind we calculate both the ACF and PACF for the IPCA forescast error data for the 3-, 6- and 12 month horizons}{With this background in mind, we calculate the ACF and PACF of the IPCA forecast errors at the 3-, 6-, and 12-month horizons}.
 
 \begin{figure}[H]
 \centering
@@ -231,7 +235,7 @@ With this background in mind we calculate both the ACF and PACF for the IPCA for
 \label{fig:error-stationarity-acf-pacf}
 \end{figure}
 
-The charts indicate a greate similitute with the AR(p) process since there is a continual decay of the ACF values and the PACF cuts off after lag 2. Indeed, this is partly expected since two sequential 12 month error forescast share 11 months of realized inflation and the same logic is valid for the following lags. This analisys show that an AR(2) process might be adequate for modeling the time series and in the next section we will combine both AR(p) and MA(q) for modeling. 
+The charts indicate \languagefix{a greate similitute with the AR(p) process}{a strong resemblance to an AR(p) process} since there is a continual decay of the ACF values and the PACF cuts off after lag 2. Indeed, this is partly expected since \languagefix{two sequential 12 month error forescast}{two consecutive 12-month forecast errors} share 11 months of realized inflation and the same logic is valid for the following lags. \languagefix{This analisys show}{This analysis shows} that an AR(2) process might be adequate for modeling the time series \languagefix{and in the next section we will combine both AR(p) and MA(q) for modeling}{and the next section combines AR(p) and MA(q)}.
 
 
 \subsection{ARMA Model}
@@ -246,15 +250,15 @@ e_{t,h}-\mu_h
 \qquad \varepsilon_{t,h}\sim\mathrm{WN}(0,\sigma_h^2).
 \end{equation}
 
-Here $\mu_h$ is the mean error, $\phi_{i,h}$ and $\theta_{j,h}$ are the autoregressive and moving-average coefficients, and $\varepsilon_{t,h}$ is a white-noise innovation. We fit the 3-, 6-, and 12-month error series separately. For fitting these model the go to method is the AIC (Akaike Information Criterion), that compares models by balancing fit against complexity:
+Here $\mu_h$ is the mean error, $\phi_{i,h}$ and $\theta_{j,h}$ are the autoregressive and moving-average coefficients, and $\varepsilon_{t,h}$ is a white-noise innovation. We fit the 3-, 6-, and 12-month error series separately. \languagefix{For fitting these model the go to method is the AIC}{To fit these models, we use the AIC} (Akaike Information Criterion), \languagefix{that}{which} compares models by balancing fit against complexity:
 
-\[
+\begin{equation}
 \mathrm{AIC}=-2\log(\hat L)+2k,
-\]
+\end{equation}
 
 where \(\hat L\) is the model’s maximized likelihood and \(k\) is its number of estimated parameters. Better fit lowers AIC, while extra parameters raise it. 
 
-In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the 3-, 6-, and 12-month errors. To qualitative visualize how these model behave, we can plot their ACF's residuals and compare it with the 95\% confidence interval of the White Noise process. 
+In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the 3-, 6-, and 12-month errors. \languagefix{To qualitative visualize how these model behave}{To visualize how these models behave qualitatively}, we can plot \languagefix{their ACF's residuals and compare it}{the ACFs of their residuals and compare them} with the 95\% confidence interval of the White Noise process.
 
 \begin{figure}[H]
 \centering
@@ -263,54 +267,33 @@ In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) 
 \label{fig:arma-best-residual-acf}
 \end{figure}
 
+\languagefix{The plots indicates that the model's residuals indeed correlate strongly with white noise autocorrelations}{The plots suggest that the models' residual autocorrelations are broadly consistent with white noise}.
+
+\subsection{Focus and AR(1) comparison}
+
+\languagefix{As our last statistical exercise, we compare the inflation forecast of the Focus survey with}{As a final statistical exercise, we compare Focus inflation forecasts with} the AR(1) method proposed in \cite{poledna2023}, \languagefix{where agents fit an AR(1) rule each quarter using Ordinary Least Squares (OLS) for producing the expected inflation}{in which agents fit an AR(1) rule each quarter using ordinary least squares (OLS) to produce expected inflation}. Figure 5 shows the plotted results for the 3-month horizon.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{../figures/ipca_focus_vs_ar1_3m_timeseries.png}
+\caption{\textcolor{red}{Three-month cumulative IPCA on matched monthly forecast origins. The first two panels compare realized inflation (solid black) with AR(1) and Focus predictions (dashed); the third compares signed errors, defined as forecast minus realized inflation.}}
+\label{fig:focus-ar1-3m-time-series}
+\end{figure}
+
+The comparison \languagefix{show}{shows} that Focus has lower MAE at 3 months (0.385 vs. 0.589 p.p.), indicating that \languagefix{the forecasts produced by market}{market forecasts} outperform this simple fitted AR(1) rule. This suggests that a model similar to that proposed \languagefix{in}{by} \languagefix{Poledna et al adpted}{Poledna et al., adapted} \languagefix{for Brazil could}{for Brazil, could} incorporate the Focus forecasts with better results.
 
 
+
+\section{\textcolor{red}{Conclusion}}
 {\color{red}
 \begin{itemize}
-  \item \textbf{Order search:} With $0\leq p\leq6$ and $0\leq q\leq h-1$, full-sample AICc selects the orders in the table below. Their 24-lag residual Ljung--Box tests do not reject zero autocorrelation at 5\%.
-  \item \textbf{Bound sensitivity:} Raising $p_{\max}$ from 3 to 6 leaves these winners unchanged. Full-sample convergence is 21/21, 42/42, and 83/84 fits; newly shortlisted $p>3$ models do not lower walk-forward MAE.
-  \item \textbf{Walk-forward check:} On 208 common origins, ARMA(1,1) gives the lowest corrected MAE among complete-coverage candidates at 3 and 6 months, slightly below raw Focus.
-  \item \textbf{12-month limit:} No shortlisted complete-coverage correction improves raw Focus MAE. Some candidate orders fail to converge at later origins; the historical ranking needs a separate holdout to assess a selected order.
+  \item Across \ReportCount{} origins, Focus MAE rises from \ReportMaeThree{} p.p. (3 months) to \ReportMaeTwelve{} p.p. (12 months).
+  \item The 12-month mean signed error is \ReportMeanTwelve{} p.p.: inflation is underpredicted on average.
+  \item Overlapping windows and tail events undermine an i.i.d. normal error model.
+  \item ARMA residuals show weaker autocorrelation in sample; predictive value remains untested out of sample.
+  \item At 3 months, Focus beats AR(1) on 219 matched origins (MAE 0.385 vs. 0.589 p.p.), using a richer information set.
 \end{itemize}
-
-\begin{center}
-\small
-\begin{tabular}{lccccc}
-\hline
-Horizon & AICc order & AICc & Ljung--Box $p$ & Lowest-MAE order & MAE: raw $\to$ corrected \\
-\hline
-3 months & ARMA(3,2) & 200.59 & 0.580 & ARMA(1,1) & $0.400\to0.377$ \\
-6 months & ARMA(2,5) & 284.46 & 0.663 & ARMA(1,1) & $0.862\to0.842$ \\
-12 months & ARMA(2,11) & 362.00 & 0.069 & MA(11) & $1.543\to1.566$ \\
-\hline
-\end{tabular}
-\end{center}
-\noindent\small AICc and Ljung--Box results use \ReportCount{} errors per horizon and the $p\leq6$ grid; MAE uses 208 walk-forward origins and is in percentage points. The lowest-MAE order is selected among shortlisted models with predictions at every origin.
 }
-
-\subsection{Quarterly Focus and AR(1) comparison}
-
-On the same \ReportQuarterCount{} quarterly origins, the constructed Focus forecasts had lower MAE at all three horizons. At 12 months, AR(1) had slightly lower RMSE. RMSE gives greater weight to large errors, and the ranking at this horizon depends on the metric.
-
-\begin{center}
-\small
-\begin{tabular}{lrrrr}
-\hline
-Horizon & Focus MAE & AR(1) MAE & Focus RMSE & AR(1) RMSE \\
-\hline
-\input{generated/quarterly.tex}
-\end{tabular}
-\end{center}
-\noindent All values are in percentage points.
-
-\section{Discussion}
-\begin{itemize}
-  \item Interpret the \ReportCount{}-month Focus results while accounting for the different scales of cumulative 3-, 6-, and 12-month inflation.
-  \item Treat the quarterly ranking as a comparison of forecasting rules with different information sets. AR(1) uses lagged realized IPCA, while Focus draws on professional expectations. The benchmark definitions, samples, and loss measures matter when comparing the rankings reported here with earlier studies.
-  \item Interpret the 5\% and 10\% relative-error thresholds in the calendar-year check as descriptive tolerances. A given relative-error threshold allows a smaller miss in percentage points when realized inflation is low.
-  \item Discuss overlapping windows, possible macroeconomic regime changes, aggregate Focus statistics, the assumed IPCA release lag, and historical data revisions.
-  \item Identify questions for further analysis.
-\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{ibgecensus2022}

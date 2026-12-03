@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796226158.42281 "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" "main.pdf" "main" 1796226159.73242 0
+["pdflatex"] 1796230549.61185 "main.tex" "main.pdf" "main" 1796230551.08915 0
+  "../figures/ipca_focus_vs_ar1_3m_timeseries.png" 1796228637.44078 304419 e50e013ad4acbd49b1b4786c182cf4b4 ""
   "../figures/ipca_forecast_error_arma_best_residual_acf.png" 1796225080.83246 127400 40a74fa7fa962abb38df2ca3109852fc ""
   "../figures/ipca_forecast_error_stationarity_acf_pacf.png" 1796052204.1705 148847 c311834e680e6a18d01161f1e1cc4919 ""
   "../figures/ipca_forecast_error_stationarity_rolling.png" 1796052204.14734 284457 23e3313866d5009dde73ea9f44236e4e ""
@@ -13,7 +14,6 @@
   "../figures/ipca_rolling_6m_error_histogram.png" 1795392939.16088 53767 04cdf65041d8282a047e71a1b0df7336 ""
   "../figures/ipca_rolling_6m_forecast_realized_error.png" 1795392939.15537 139279 e12d92dcd7bacc63bd1186eeeb4f9742 ""
   "../figures/ipca_rolling_6m_signed_error_ecdf.png" 1795392939.16982 67879 a09779381a23bba0ed7d9cf87aa58f1b ""
-  "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" 1796226158.04961 27902 7e4395ad1f38bf7cacd4ffae72a6747e ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -40,9 +40,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib8.tfm" 1246382020 1528 dab402b9d3774ca98baa037071cee7ae ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm" 1136768653 1116 4e6ba9d7914baa6482fd69f67d126380 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm" 1136768653 1332 f817c21a1ba54560425663374f1b651a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm" 1136768653 1344 8a0be4fe4d376203000810ad4dc81558 ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm" 1136768653 1336 3125ccb448c1a09074e3aa4a9832f130 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm" 1136768653 1332 1fde11373e221473104d6cc5993f046e ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmex10.tfm" 1136768653 992 662f679a0b3d2d53c1b94050fdaa3f50 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm" 1136768653 1528 abec98dbc43e172678c11b3b9031252a ""
@@ -57,6 +55,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1136768653 1124 6c73e740cf17375f03eec0ee63599741 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/latex-fonts/lasy6.tfm" 1136768653 520 4889cce2180234b97cad636b6039c722 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb" 1248133631 32166 b0c356b15f19587482a9217ce1d8fa67 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
@@ -86,6 +85,7 @@
   "/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty" 1576878844 5412 d5a2436094cd7be85769db90f29250a6 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty" 1701727651 17865 1a9bd36b4f98178fa551aca822290953 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty" 1593379760 20089 80423eac55aa175305d35b49e04fe23b ""
+  "/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty" 1578692523 15682 94f55b803e160cf7fb6e4d77d07cfe1d ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty" 1748806692 2222 27db7d52163edae53881b71ff62e754e ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty" 1748806692 4173 1b3e76addfb8afcb47db4811d66e1dc6 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty" 1761946296 88471 b1bb09142edddebd46ba986341b867bd ""
@@ -119,9 +119,8 @@
   "generated/coverage.tex" 1795392938.96786 263 7ec9fa5c21b86b0b9f895875bc9ead14 ""
   "generated/descriptive.tex" 1795392938.96762 321 54cc2a5d66af6ed3b6ce2db8b387e9a2 ""
   "generated/numbers.tex" 1795392938.96754 3280 407512a371eb1d086ab8429dfc8f8935 ""
-  "generated/quarterly.tex" 1795392938.9677 199 67c441e4168c8235c837f30b888f3e8c ""
-  "main.aux" 1796226159.66051 5864 e818f7f468cd5994c6b3e9703331bf30 "pdflatex"
-  "main.tex" 1796226158.04961 27902 7e4395ad1f38bf7cacd4ffae72a6747e ""
+  "main.aux" 1796230551.00398 6330 8638217a0140ba3b549cbfc699787d2d "pdflatex"
+  "main.tex" 1796230536.41253 31096 5fd9773b878141280046fe82a104d6c2 ""
   (generated)
   "main.aux"
   "main.log"
