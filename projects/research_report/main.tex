@@ -26,11 +26,13 @@
 \begin{abstract}
 {\color{red}
 \begin{itemize}
-  \item We study signed errors in constructed Focus forecasts of cumulative Brazilian IPCA inflation at 3-, 6-, and 12-month horizons, using \ReportCount{} monthly forecast origins.
-  \item Under a naive i.i.d. Gaussian approximation, mean absolute errors are \ReportMaeThree{}, \ReportMaeSix{}, and \ReportMaeTwelve{} percentage points at the three horizons. The 12-month mean signed error is \ReportMeanTwelve{} percentage points, indicating underprediction on average.
-  \item Empirical tails, changing rolling moments, and autocorrelation challenge the naive approximation. Overlapping forecast windows contribute to the observed dependence.
-  \item We fit separate ARMA models to the error series. Their residual autocorrelations are broadly consistent with white-noise reference bounds in sample; predictive gains remain untested.
-  \item Finally, we compare Focus with an AR(1) expectation rule inspired by \textcite{poledna2023}. At 3 months, Focus has lower mean absolute error on 219 matched monthly origins (0.385 versus 0.589 percentage points).
+  \item We study signed errors in constructed Focus forecasts of cumulative IPCA at 3, 6, and 12 months over \ReportCount{} monthly origins.
+  \item MAE rises from \ReportMaeThree{} to \ReportMaeTwelve{} p.p.; the 12-month mean error is \ReportMeanTwelve{} p.p., indicating average underprediction.
+  \item Tails and overlapping windows challenge i.i.d. Gaussian inference. Block-bootstrap standard errors are 1.78--2.82 times the naive values; all three percentile intervals lie below zero.
+  \item ADF and level KPSS results are compatible with level stationarity, although rolling moments vary.
+  \item ARMA residuals show weaker in-sample autocorrelation; forecast skill of the reported fits remains untested here.
+  \item On 219 matched 3-month origins, Focus has lower MAE than the AR(1) rule inspired by \textcite{poledna2023} (0.385 versus 0.589 p.p.).
+  \item From one October 2025 origin, the October 2026 cumulative error is $-0.48$ p.p. for Focus and $+1.85$ p.p. for AR(1); this path is illustrative.
 \end{itemize}
 }
 \end{abstract}
@@ -119,9 +121,49 @@ Qualitatively, the 3-month forecasts have smaller errors, with a mean and confid
 
 It is not uncommon to see online analyses of financial data using this type of normal curve fitting. In such analyses, events that fall outside the confidence interval are viewed as occurring once in $t$ years, e.g. once in 180 million years \parencite{detrick2026}. If we apply the same rationale for the most extreme data point error, we have an event expected once every 5,000 years for the June 2002 forecast. Rather than showing that 2002 was a once-in-many-lifetimes event, this indicates that a normal parametric fit is not adequate for modeling this time series.
 
-\subsection{Qualitative view of stationarity}
+\subsection{\textcolor{red}{Block bootstrap statistical inference}}
+\subsubsection{\textcolor{red}{Method}}
+{\color{red}
+\begin{itemize}
+  \item Resample each signed-error series ($n=\ReportCount{}$) with $B=10{,}000$ circular block replicates.
+  \item Draw $\lceil n/L\rceil$ block starts with replacement; wrap at the sample end and truncate to $n$ errors.
+  \item Use $L=6,12,18$ months for the 3-, 6-, and 12-month horizons.
+  \item Check $L\in\{3,6,9\}$, $\{6,12,18\}$, and $\{12,18,24\}$, respectively.
+  \item Estimate $\widehat{\mathrm{SE}}_{\mathrm{boot}}=\operatorname{SD}(\bar e_h^*)$; compare naive, bootstrap-normal, and percentile 95\% intervals.
+  \item Repeat the primary lengths for origins from January 2004 onward.
+  \item Interpret the block intervals under approximate stationarity of each error series.
+\end{itemize}
+}
+
+\subsubsection{\textcolor{red}{Results and Discussion}}
+{\color{red}
+\begin{itemize}
+  \item Bootstrap-to-naive SE ratios rise from 1.78 to 2.30 to 2.82 across the three horizons.
+  \item The 3-month percentile interval is $[-0.306,-0.039]$ percentage points.
+  \item The 6-month percentile interval is $[-0.843,-0.083]$ percentage points.
+  \item The 12-month percentile interval is $[-1.990,-0.222]$ percentage points; none includes zero.
+  \item At 12 months, the bootstrap-normal interval $[-1.921,-0.146]$ differs from the percentile interval.
+  \item After 2003, all primary percentile intervals still exclude zero; the 12-month upper limit is $-0.041$ percentage points.
+  \item Circular endpoint checks pass; interval validity still depends on approximate stationarity.
+\end{itemize}
+}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{../figures/ipca_forecast_error_block_bootstrap_means.png}
+\caption{\textcolor{red}{Circular bootstrap means ($B=10{,}000$). Black marks sample means; blue, green, and red mark naive, bootstrap-normal, and percentile 95\% intervals. Green curves show the normal approximation; gray marks zero.}}
+\label{fig:block-bootstrap-means}
+\end{figure}
+
+\subsection{Stationarity test and qualitative view}
 \subsubsection{\textcolor{red}{Method}}
 Rather than assuming i.i.d. events, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. To evaluate this qualitatively, we calculate a 36-month moving average of both the mean and the standard deviation of the signed error $\bar e_h$.
+{\color{red}
+\begin{itemize}
+  \item Apply an intercept-only ADF test (unit-root null) with 12 lagged differences; check 6 and 18.
+  \item Apply a level KPSS test (constant-mean stationarity null) with Bartlett bandwidth 12; check 6 and 24.
+  \item Use approximate 5\% critical values of $-2.87$ (ADF) and $0.463$ (KPSS).
+\end{itemize}
+}
 
 \subsubsection{\textcolor{red}{Results and Discussion}}
 \begin{figure}[H]
@@ -132,61 +174,19 @@ Rather than assuming i.i.d. events, we can evaluate if the main statistical prop
 \end{figure}
 
 The charts indicate that the average errors at the 3- and 6-month horizons are closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation in both the mean and the standard deviation. This indicates that the 3- and 6-month error series are closer to being stationary.
+{\color{red}
+\begin{itemize}
+  \item ADF statistics are $-5.469$, $-4.887$, and $-3.180$ (3, 6, 12 months): all reject a unit root at 5\%.
+  \item KPSS statistics are $0.086$, $0.087$, and $0.093$: none rejects level stationarity at 5\%.
+  \item All lag and bandwidth sensitivity checks give the same decisions.
+  \item The tests are compatible with level stationarity; rolling changes and overlapping windows limit stronger claims.
+\end{itemize}
+}
 
 \subsection{Autocorrelation and partial autocorrelation}
 \subsubsection{\textcolor{red}{Method}}
 
 A standard approach to time series modeling involves analyzing the Autocorrelation Function (ACF) and the Partial Autocorrelation Function (PACF). While the ACF measures the linear correlation between observations separated by a given time lag, the PACF measures this correlation after controlling for the linear effects of intermediate lags.
-
-The sample ACF for a lag $l$ is given by:
-
-\begin{equation}
-\hat{\rho}(l) =
-\frac{
-    \sum_{t=l+1}^{T}(x_t-\bar{x})(x_{t-l}-\bar{x})
-}{
-    \sum_{t=1}^{T}(x_t-\bar{x})^2
-}
-\end{equation}
-
-The sample PACF at lag $l$ is obtained by controlling the effect of intermediate lags:
-
-\begin{equation}
-\underbrace{
-\begin{pmatrix}
-1 & \hat{\rho}(1) & \cdots & \hat{\rho}(l-1) \\
-\hat{\rho}(1) & 1 & \cdots & \hat{\rho}(l-2) \\
-\vdots & \vdots & \ddots & \vdots \\
-\hat{\rho}(l-1) & \hat{\rho}(l-2) & \cdots & 1
-\end{pmatrix}
-}_{\hat{\mathbf{R}}_l}
-\underbrace{
-\begin{pmatrix}
-\hat{\phi}_{l,1} \\
-\hat{\phi}_{l,2} \\
-\vdots \\
-\hat{\phi}_{l,l}
-\end{pmatrix}
-}_{\hat{\boldsymbol{\phi}}_l}
-=
-\underbrace{
-\begin{pmatrix}
-\hat{\rho}(1) \\
-\hat{\rho}(2) \\
-\vdots \\
-\hat{\rho}(l)
-\end{pmatrix}
-}_{\hat{\boldsymbol{\rho}}_l}
-\end{equation}
-
-\begin{equation}
-\hat{\boldsymbol{\phi}}_l =
-\hat{\mathbf{R}}_l^{-1}\hat{\boldsymbol{\rho}}_l
-\end{equation}
-
-\begin{equation}
-\widehat{\operatorname{PACF}}(l) = \hat{\phi}_{l,l}
-\end{equation}
 
 A white noise process with mean $\mu$ and finite variance $\sigma^2$ 
 has a theoretical ACF given by
@@ -250,10 +250,10 @@ With this background in mind, we calculate the ACF and PACF of the IPCA forecast
 The charts indicate a strong resemblance to an AR(p) process since there is a continual decay of the ACF values and the PACF cuts off after lag 2. Indeed, this is partly expected since two consecutive 12-month forecast errors share 11 months of realized inflation and the same logic is valid for the following lags. This analysis shows that an AR(2) process might be adequate for modeling the time series and the next section combines AR(p) and MA(q) for a more comprehensive model.
 
 
-\subsection{ARMA Model}
+\subsection{In sample ARMA Model}
 \subsubsection{\textcolor{red}{Method}}
 
-We now model the forecast-error time series at each horizon $h$ with an ARMA$(p,q)$ process:
+We now model the forecast-error time series at each horizon $h$ with an in-sample ARMA$(p,q)$ process:
 
 \begin{equation}
 e_{t,h}-\mu_h
@@ -287,9 +287,17 @@ In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) 
 \subsubsection{\textcolor{red}{Method}}
 
 \languagefix{As our last statistical exercise, we compare the inflation forecast of the Focus survey with}{As a final statistical exercise, we compare Focus inflation forecasts with} the AR(1) method proposed by \textcite{poledna2023}, \languagefix{where agents fit an AR(1) rule each quarter using Ordinary Least Squares (OLS) for producing the expected inflation}{in which agents fit an AR(1) rule each quarter using ordinary least squares (OLS) to produce expected inflation}.
+{\color{red}
+\begin{itemize}
+  \item Single-origin out-of-sample check: use the 31 October 2025 Focus survey for targets through October 2026.
+  \item Fit AR(1) by OLS to 287 realized monthly IPCA rates through September 2025; keep its coefficients fixed.
+  \item Recursively forecast 13 monthly rates and compound all paths from the September 2025 baseline.
+  \item Simulate 20,000 AR(1) paths for conditional 90\% prediction intervals.
+\end{itemize}
+}
 
 \subsubsection{\textcolor{red}{Results and Discussion}}
-Figure 5 shows the plotted results for the 3-month horizon.
+Figure~\ref{fig:focus-ar1-3m-time-series} shows the plotted results for the 3-month horizon.
 
 \begin{figure}[H]
 \centering
@@ -299,17 +307,36 @@ Figure 5 shows the plotted results for the 3-month horizon.
 \end{figure}
 
 The comparison \languagefix{show}{shows} that Focus has lower MAE at 3 months (0.385 vs. 0.589 p.p.), indicating that \languagefix{the forecasts produced by market}{market forecasts} outperform this simple fitted AR(1) rule. This suggests that a model similar to that proposed \languagefix{in}{by} \languagefix{Poledna et al adpted}{Poledna et al., adapted} \languagefix{for Brazil could}{for Brazil, could} incorporate the Focus forecasts with better results.
+{\color{red}
+\begin{itemize}
+  \item By October 2026, cumulative IPCA was 4.72\%; Focus forecast 4.25\% and AR(1) forecast 6.58\%.
+  \item Endpoint errors were $-0.48$ p.p. (Focus) and $+1.85$ p.p. (AR(1)).
+  \item Across the 13 monthly targets, MAE was 0.237 p.p. for Focus and 0.318 p.p. for AR(1).
+  \item The AR(1) 90\% interval for cumulative October 2026 IPCA was $[1.95,11.29]$\%; it is conditional on fixed coefficients.
+  \item This single forecast origin illustrates the paths; it does not rank average forecast performance.
+\end{itemize}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.67\textheight,keepaspectratio]{../figures/ipca_focus_ar1_realized_202510_202610.png}
+\caption{\textcolor{red}{Monthly (top) and cumulative (bottom) IPCA from October 2025 through October 2026, using September 2025 as the cumulative baseline. Black dashed lines show realizations; blue shows the 31 October 2025 Focus forecast; orange shows the AR(1) forecast fitted through September 2025. Orange shading is the conditional AR(1) 90\% prediction interval.}}
+\label{fig:focus-ar1-october-2025-path}
+\end{figure}
 
 
 
+\clearpage
 \section{\textcolor{red}{Conclusion}}
 {\color{red}
 \begin{itemize}
-  \item Across \ReportCount{} origins, Focus MAE rises from \ReportMaeThree{} p.p. (3 months) to \ReportMaeTwelve{} p.p. (12 months).
-  \item The 12-month mean signed error is \ReportMeanTwelve{} p.p.: inflation is underpredicted on average.
-  \item Overlapping windows and tail events undermine an i.i.d. normal error model.
-  \item ARMA residuals show weaker autocorrelation in sample; predictive value remains untested out of sample.
-  \item At 3 months, Focus beats AR(1) on 219 matched origins (MAE 0.385 vs. 0.589 p.p.), using a richer information set.
+  \item Focus error grows with horizon: MAE is \ReportMaeThree{}, \ReportMaeSix{}, and \ReportMaeTwelve{} p.p. at 3, 6, and 12 months.
+  \item The 12-month mean signed error is \ReportMeanTwelve{} p.p.; Focus underpredicts inflation on average.
+  \item Circular block bootstrap raises the mean-error SE at every horizon; all three percentile 95\% intervals remain below zero.
+  \item ADF and KPSS tests are compatible with level stationarity, while rolling changes and overlapping windows make an i.i.d. interpretation implausible.
+  \item ARMA residual ACFs weaken in sample; forecast skill of the reported fits remains untested here.
+  \item Focus has lower 3-month MAE than AR(1) on 219 matched origins (0.385 versus 0.589 p.p.).
+  \item At the October 2026 endpoint of one fixed-origin path, Focus is closer than AR(1); this does not establish average performance.
 \end{itemize}
 }
 
@@ -317,65 +344,6 @@ The comparison \languagefix{show}{shows} that Focus has lower MAE at 3 months (0
 \printbibliography[title={References}]
 
 \appendix
-\clearpage
-\section{Charts}
-\subsection{Rolling inflation, expectations, and forecast errors}
-Each panel uses the forecast month on the horizontal axis. The upper plot compares the Focus expectation with the subsequently realized cumulative IPCA over the same horizon. The lower plot shows the signed error, defined as expectation minus realized inflation; negative values indicate underprediction. The sample covers November 2001 through January 2025.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_3m_forecast_realized_error.png}
-\caption{Rolling 3-month IPCA: constructed Focus expectation, subsequent realized inflation, and signed forecast error.}
-\label{fig:rolling-3m-time-series}
-\end{figure}
-\clearpage
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_6m_forecast_realized_error.png}
-\caption{Rolling 6-month IPCA: constructed Focus expectation, subsequent realized inflation, and signed forecast error.}
-\label{fig:rolling-6m-time-series}
-\end{figure}
-\clearpage
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_12m_forecast_realized_error.png}
-\caption{Rolling 12-month IPCA: published Focus expectation, subsequent realized inflation, and signed forecast error.}
-\label{fig:rolling-12m-time-series}
-\end{figure}
-\clearpage
-
-\subsection{Signed forecast-error distributions}
-The histograms show signed forecast errors (Focus expectation minus realized IPCA), with the sample mean and one standard deviation on either side. The empirical cumulative distribution functions (CDFs) show the share of forecast months with error at or below each value. No error is exactly zero, so the CDF at zero equals the share of underpredictions. Adjacent outcome windows overlap, and these plots are descriptive.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_error_histogram.png}\par\medskip
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_signed_error_ecdf.png}
-\caption{Signed rolling 3-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderThree{}/\ReportCount{}, or \ReportUnderPctThree{}\%.}
-\label{fig:rolling-3m-signed-error-distribution}
-\end{figure}
-\clearpage
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_error_histogram.png}\par\medskip
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_signed_error_ecdf.png}
-\caption{Signed rolling 6-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderSix{}/\ReportCount{}, or \ReportUnderPctSix{}\%.}
-\label{fig:rolling-6m-signed-error-distribution}
-\end{figure}
-\clearpage
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_error_histogram.png}\par\medskip
-\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_signed_error_ecdf.png}
-\caption{Signed rolling 12-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderTwelve{}/\ReportCount{}, or \ReportUnderPctTwelve{}\%.}
-\label{fig:rolling-12m-signed-error-distribution}
-\end{figure}
-\clearpage
-
 \section{Additional Methods and AI Use}
 \begin{itemize}
   \item Add any detailed data checks and simulation diagnostics needed beyond the main article.

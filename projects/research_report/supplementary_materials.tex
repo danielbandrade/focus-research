@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\input{generated/numbers.tex}
+
+\title{Supplementary materials for Statistical explorations of Rolling Focus IPCA Forecasts}
+\author{Daniel Andrade}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Code index and reproduction instructions}
+\subsection{Code index}
+\begin{itemize}
+  \item Locked input checksums: \path{projects/data/report_lock.json}.
+  \item Source details and rebuild order: \path{projects/data/README.md}.
+  \item Locked-input checks, report tables, and base charts: \path{projects/data/build_report.py} and \path{projects/data/plot_report.R}.
+  \item Matched monthly Focus forecasts and realized IPCA: \path{notebooks/forecast_errors/ipca_rolling_horizon_comparison.ipynb}.
+  \item Error densities: \path{notebooks/forecast_errors/ipca_forecast_error_distribution_over_time.ipynb}.
+  \item Circular block bootstrap and its chart: \path{notebooks/forecast_errors/ipca_forecast_error_block_bootstrap.ipynb}.
+  \item Rolling moments and stationarity checks: \path{notebooks/forecast_errors/ipca_forecast_error_stationarity.ipynb}.
+  \item ARMA order search and residual checks: \path{notebooks/forecast_errors/ipca_forecast_error_arma_fitting.ipynb}.
+  \item Focus versus AR(1) comparison: \path{notebooks/model_comparisons/ipca_focus_vs_ar1_comparison.ipynb}.
+  \item October 2025 fixed-origin comparison: \path{notebooks/model_comparisons/ipca_focus_october_2025_observed_vs_forecast.ipynb}.
+  \item Full notebook index: \path{notebooks/README.md}.
+\end{itemize}
+
+\subsection{Reproduction instructions}
+\begin{enumerate}
+  \item Work from the repository root with the pinned CSV extracts and Focus snapshot recorded in \path{projects/data/report_lock.json}. A fresh download may contain revised values.
+  \item Restore the R packages, then run the indexed R-kernel notebooks to regenerate their figures. The rolling-horizon notebook supplies the matched panel used by the others.
+  \item To rebuild locked extracts from source, follow \path{projects/data/README.md}: rolling-horizon, quarterly-agent, and annual-checkpoint notebooks. Run the builder with \texttt{--verify-source} to check the archived Focus database.
+  \item For the October 2025 fixed-origin figure, use the archived Focus database and the extended IPCA index through October 2026, then run its indexed notebook.
+  \item Run the builder to check the pinned extracts and regenerate report tables and base charts. Then compile both documents:
+\end{enumerate}
+\begin{verbatim}
+Rscript -e 'renv::restore(prompt = FALSE)'
+python3 projects/data/build_report.py
+cd projects/research_report
+latexmk -pdf main.tex
+latexmk -pdf supplementary_materials.tex
+\end{verbatim}
+
+\section{Formulae}
+\subsection{Cumulative inflation and forecast errors}
+Let $t$ denote the forecast-origin month, $h\in\{3,6,12\}$ the horizon in months, $P_m$ the realized IPCA index, and $f_{t,j}$ the Focus median forecast for monthly inflation in month $t+j$. The constructed forecast and matched realization are
+\begin{align}
+\pi^e_{t,h} &= 100\left[\prod_{j=0}^{h-1}\left(1+\frac{f_{t,j}}{100}\right)-1\right], \\
+\pi_{t,h} &= 100\left(\frac{P_{t+h-1}}{P_{t-1}}-1\right), \\
+e_{t,h} &= \pi^e_{t,h}-\pi_{t,h}.
+\end{align}
+Thus, a negative signed error is an underprediction. For $n$ matched origins,
+\begin{align}
+\bar e_h &= \frac{1}{n}\sum_{t=1}^{n}e_{t,h}, \\
+s_h^2 &= \frac{1}{n-1}\sum_{t=1}^{n}(e_{t,h}-\bar e_h)^2, \\
+\mathrm{MAE}_h &= \frac{1}{n}\sum_{t=1}^{n}|e_{t,h}|.
+\end{align}
+
+\subsection{Intervals for the mean error}
+The naive independent-error interval uses
+\begin{equation}
+\widehat{\mathrm{SE}}_{\mathrm{iid}}(\bar e_h)=\frac{s_h}{\sqrt n},
+\qquad
+\mathrm{CI}_{\mathrm{iid},95\%}=\bar e_h\pm1.96\widehat{\mathrm{SE}}_{\mathrm{iid}}(\bar e_h).
+\end{equation}
+For circular block bootstrap replicate $b$, draw $K=\lceil n/L\rceil$ independent starts $S_{b,k}$ uniformly from $\{1,\ldots,n\}$. Block $k$ contains indices
+\begin{equation}
+I_{b,k,j}=1+\bigl[(S_{b,k}+j-2)\bmod n\bigr],
+\qquad j=1,\ldots,L.
+\end{equation}
+Concatenate the blocks and keep the first $n$ errors. Denote their mean by $\bar e_h^{*(b)}$. Across $B$ replicates,
+\begin{align}
+\widehat{\mathrm{SE}}_{\mathrm{boot}} &= \operatorname{SD}\bigl(\bar e_h^{*(1)},\ldots,\bar e_h^{*(B)}\bigr), \\
+\mathrm{CI}_{\mathrm{boot\text{-}normal},95\%} &= \bar e_h\pm1.96\widehat{\mathrm{SE}}_{\mathrm{boot}}, \\
+\mathrm{CI}_{\mathrm{percentile},95\%} &=
+\left[Q_{0.025}(\bar e_h^*),Q_{0.975}(\bar e_h^*)\right].
+\end{align}
+
+\subsection{Autocorrelation and partial autocorrelation}
+The sample ACF for a lag $l$ is given by:
+
+\begin{equation}
+\hat{\rho}(l) =
+\frac{
+    \sum_{t=l+1}^{T}(x_t-\bar{x})(x_{t-l}-\bar{x})
+}{
+    \sum_{t=1}^{T}(x_t-\bar{x})^2
+}
+\end{equation}
+
+The sample PACF at lag $l$ is obtained by controlling the effect of intermediate lags:
+
+\begin{equation}
+\underbrace{
+\begin{pmatrix}
+1 & \hat{\rho}(1) & \cdots & \hat{\rho}(l-1) \\
+\hat{\rho}(1) & 1 & \cdots & \hat{\rho}(l-2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\hat{\rho}(l-1) & \hat{\rho}(l-2) & \cdots & 1
+\end{pmatrix}
+}_{\hat{\mathbf{R}}_l}
+\underbrace{
+\begin{pmatrix}
+\hat{\phi}_{l,1} \\
+\hat{\phi}_{l,2} \\
+\vdots \\
+\hat{\phi}_{l,l}
+\end{pmatrix}
+}_{\hat{\boldsymbol{\phi}}_l}
+=
+\underbrace{
+\begin{pmatrix}
+\hat{\rho}(1) \\
+\hat{\rho}(2) \\
+\vdots \\
+\hat{\rho}(l)
+\end{pmatrix}
+}_{\hat{\boldsymbol{\rho}}_l}
+\end{equation}
+
+\begin{equation}
+\hat{\boldsymbol{\phi}}_l =
+\hat{\mathbf{R}}_l^{-1}\hat{\boldsymbol{\rho}}_l
+\end{equation}
+
+\begin{equation}
+\widehat{\operatorname{PACF}}(l) = \hat{\phi}_{l,l}
+\end{equation}
+
+\subsection{Time-series models}
+The in-sample ARMA model for horizon $h$ is
+\begin{equation}
+e_{t,h}-\mu_h
+=\sum_{i=1}^{p}\phi_{i,h}(e_{t-i,h}-\mu_h)
++\varepsilon_{t,h}+\sum_{j=1}^{q}\theta_{j,h}\varepsilon_{t-j,h},
+\qquad \varepsilon_{t,h}\sim\mathrm{WN}(0,\sigma_h^2).
+\end{equation}
+For a converged fit with maximized log likelihood $\hat\ell$, $k$ estimated parameters, and $n$ observations, the order search uses
+\begin{equation}
+\mathrm{AIC}=-2\hat\ell+2k,
+\qquad
+\mathrm{AICc}=\mathrm{AIC}+\frac{2k(k+1)}{n-k-1}.
+\end{equation}
+The AR(1) benchmark fits monthly realized inflation $r_m$ using only earlier observations. Its recursive monthly predictions are compounded to the same horizon:
+\begin{align}
+r_m &= \alpha+\phi r_{m-1}+u_m, \\
+\hat r_{t+j\mid t-1} &= \hat\alpha_t+\hat\phi_t\hat r_{t+j-1\mid t-1},
+\qquad \hat r_{t-1\mid t-1}=r_{t-1}, \\
+\hat\pi^{\mathrm{AR(1)}}_{t,h}
+&=100\left[\prod_{j=0}^{h-1}\left(1+\frac{\hat r_{t+j\mid t-1}}{100}\right)-1\right].
+\end{align}
+
+\clearpage
+\section{Additional charts}
+\subsection{Rolling inflation, expectations, and forecast errors}
+Each panel uses the forecast month on the horizontal axis. The upper plot compares the Focus expectation with the subsequently realized cumulative IPCA over the same horizon. The lower plot shows the signed error, defined as expectation minus realized inflation; negative values indicate underprediction. The sample covers November 2001 through January 2025.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_3m_forecast_realized_error.png}
+\caption{Rolling 3-month IPCA: constructed Focus expectation, subsequent realized inflation, and signed forecast error.}
+\label{fig:rolling-3m-time-series}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_6m_forecast_realized_error.png}
+\caption{Rolling 6-month IPCA: constructed Focus expectation, subsequent realized inflation, and signed forecast error.}
+\label{fig:rolling-6m-time-series}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../figures/ipca_rolling_12m_forecast_realized_error.png}
+\caption{Rolling 12-month IPCA: published Focus expectation, subsequent realized inflation, and signed forecast error.}
+\label{fig:rolling-12m-time-series}
+\end{figure}
+\clearpage
+
+\subsection{Signed forecast-error distributions}
+The histograms show signed forecast errors (Focus expectation minus realized IPCA), with the sample mean and one standard deviation on either side. The empirical cumulative distribution functions (CDFs) show the share of forecast months with error at or below each value. No error is exactly zero, so the CDF at zero equals the share of underpredictions. Adjacent outcome windows overlap, and these plots are descriptive.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_error_histogram.png}\par\medskip
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_3m_signed_error_ecdf.png}
+\caption{Signed rolling 3-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderThree{}/\ReportCount{}, or \ReportUnderPctThree{}\%.}
+\label{fig:rolling-3m-signed-error-distribution}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_error_histogram.png}\par\medskip
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_6m_signed_error_ecdf.png}
+\caption{Signed rolling 6-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderSix{}/\ReportCount{}, or \ReportUnderPctSix{}\%.}
+\label{fig:rolling-6m-signed-error-distribution}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_error_histogram.png}\par\medskip
+\includegraphics[width=0.9\textwidth,height=0.36\textheight,keepaspectratio]{../figures/ipca_rolling_12m_signed_error_ecdf.png}
+\caption{Signed rolling 12-month forecast errors: histogram (top) and empirical CDF (bottom). The CDF at zero is \ReportUnderTwelve{}/\ReportCount{}, or \ReportUnderPctTwelve{}\%.}
+\label{fig:rolling-12m-signed-error-distribution}
+\end{figure}
+
+\end{document}

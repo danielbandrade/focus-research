@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  9 DEC 2026 18:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  9 DEC 2026 20:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex
-(/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex
+**main.tex
+(./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
@@ -23,14 +23,18 @@ File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
 \Gm@cnth=\count283
@@ -45,48 +49,60 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layouthoffset=\dimen155
 \Gm@layoutvoffset=\dimen156
 \Gm@dimlist=\toks18
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen157
 \Gin@req@width=\dimen158
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count286
 \float@exts=\toks19
 \float@box=\box53
 \@float@everytoks=\toks20
 \@floatcapt=\box54
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
- (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks21
 \ex@=\dimen159
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen160
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count287
@@ -136,13 +152,16 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks25
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -152,7 +171,8 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box57
 \UL@hyphenbox=\box58
 \UL@skip=\skip54
@@ -163,27 +183,39 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 \ULC@box=\box59
 Package: ulem 2019/11/18
 \ULdepth=\dimen170
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2026/03/08 v26.4 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/03/08 v26.4 The multilingual framework for LuaLaTeX, pdfLaT
+eX and XeLaTeX
 \babel@savecnt=\count300
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2078.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2080.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2082.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2083.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2084.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2086.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2111.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2111.
 \U@D=\dimen171
 \l@unhyphenated=\language91
- (/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count301
- (/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-american.tex)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-american.
+tex)
 Package babel Info: Importing font and identification data for american
 (babel)             from babel-en-US.ini. Reported on input line 4330.
  (/usr/local/texlive/2026/texmf-dist/tex/generic/babel-english/american.ldf
 Language: american 2017/06/06 v3.3r English support from the babel system
- (/usr/local/texlive/2026/texmf-dist/tex/generic/babel-english/english.ldf
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel-english/english.ldf
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
 (babel)             (\language0). Reported on input line 102.
@@ -191,9 +223,11 @@ Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
 (babel)             (\language22). Reported on input line 105.
 Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 (babel)             (\language22). Reported on input line 108.
-))) (/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.sty
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.sty
 Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count302
 )
@@ -204,35 +238,47 @@ Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \csq@maxlvl=\count307
 \csq@tshold=\count308
 \csq@ltx@everypar=\toks27
- (/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.def
 File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
 )
 Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
 Package csquotes Info: ... configuration file loaded successfully.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.cfg
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/csquotes/csquotes.cfg
 File: csquotes.cfg 
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.sty
 Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/logreq/logreq.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
 \lrq@indent=\count309
- (/usr/local/texlive/2026/texmf-dist/tex/latex/logreq/logreq.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \c@tabx@nest=\count310
@@ -294,12 +340,14 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 \c@mincompwidth=\count355
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-dm.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-dm.def
 File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'apa.dbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.dbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.dbx
 File: apa.dbx 2025/08/27 v9.20 APA biblatex style data model
 )
 Package biblatex Info: Trying to load biblatex custom data model...
@@ -398,12 +446,14 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \localshorteditorwidth=\skip76
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-compat.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-compat.def
 File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 \c@textcitecount=\count434
 \c@textcitetotal=\count435
@@ -421,26 +471,35 @@ File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load bibliography style 'apa'...
 Package biblatex Info: ... file 'apa.bbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.bbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.bbx
 File: apa.bbx 2025/08/27 v9.20 APA biblatex references style
 Package biblatex Info: Trying to load bibliography style 'standard'...
 Package biblatex Info: ... file 'standard.bbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
 File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
 \c@bbx:relatedcount=\count443
 \c@bbx:relatedtotal=\count444
 )
-Package biblatex Info: Delimiter 'nameyeardelim' in context 'bib' already defined, overwriting.
-Package biblatex Info: Delimiter 'nameyeardelim' in context 'biblist' already defined, overwriting.
-Package biblatex Info: Delimiter 'nonameyeardelim' in context 'bib' already defined, overwriting.
-Package biblatex Info: Delimiter 'nonameyeardelim' in context 'biblist' already defined, overwriting.
+Package biblatex Info: Delimiter 'nameyeardelim' in context 'bib' already defin
+ed, overwriting.
+Package biblatex Info: Delimiter 'nameyeardelim' in context 'biblist' already d
+efined, overwriting.
+Package biblatex Info: Delimiter 'nonameyeardelim' in context 'bib' already def
+ined, overwriting.
+Package biblatex Info: Delimiter 'nonameyeardelim' in context 'biblist' already
+ defined, overwriting.
 )
 Package biblatex Info: Trying to load citation style 'apa'...
 Package biblatex Info: ... file 'apa.cbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.cbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/apa.cbx
 File: apa.cbx 2025/08/27 v9.20 APA biblatex citation style
-Package biblatex Info: Delimiter 'nameyeardelim' in context '' already defined, overwriting.
-Package biblatex Info: Delimiter 'andothersdelim' in context '' already defined, overwriting.
+Package biblatex Info: Delimiter 'nameyeardelim' in context '' already defined,
+ overwriting.
+Package biblatex Info: Delimiter 'andothersdelim' in context '' already defined
+, overwriting.
 Package biblatex Info: Redefining '\fullcite'.
 Package biblatex Info: Redefining '\citeauthor'.
 Package biblatex Info: Redefining '\citeyear'.
@@ -459,14 +518,17 @@ Package biblatex Info: Redefining '\textcites'.
 )
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.cfg
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Document encoding is UTF8 ....
- (/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2026-01-19 L3 programming layer (loader) 
- (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count445
 ))
@@ -474,11 +536,14 @@ Package biblatex Info: ... and expl3
 (biblatex)             2026-01-19 L3 programming layer (loader) 
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
 Package: xparse 2025-10-09 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
-)) (./generated/numbers.tex)
+))
+(./generated/numbers.tex)
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
@@ -550,42 +615,53 @@ LaTeX Font Info:    ... okay on input line 23.
 \everyMPtoPDFconversion=\toks29
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
 ))
 Package biblatex Info: Trying to load language 'american' -> 'american-apa'...
 Package biblatex Info: ... file 'american-apa.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/american-apa.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/american-apa.lbx
 File: american-apa.lbx 2025/08/27 v9.20 APA biblatex localisation
 Package biblatex Info: Trying to load language 'american'...
 Package biblatex Info: ... file 'american.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
 File: american.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 Package biblatex Info: Trying to load language 'english' -> 'english-apa'...
 Package biblatex Info: ... file 'english-apa.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/english-apa.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/english-apa.lbx
 File: english-apa.lbx 2025/08/27 v9.20 APA biblatex localisation
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/english.lbx
 File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )))
 Package biblatex Info: Trying to load language 'american'...
 Package biblatex Info: ... file 'american.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
 File: american.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 Package biblatex Info: Trying to load language 'english' -> 'english-apa'...
 Package biblatex Info: ... file 'english-apa.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/english-apa.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex-apa/english-apa.lbx
 File: english-apa.lbx 2025/08/27 v9.20 APA biblatex localisation
 Package biblatex Info: Trying to load language 'american'...
 Package biblatex Info: ... file 'american.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/american.lbx
 File: american.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/english.lbx
 File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )))))
 Package biblatex Info: Input encoding 'utf8' detected.
@@ -595,107 +671,82 @@ Package biblatex Info: Automatic encoding selection.
 
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
- (./main.bbl)
+
+(./main.bbl)
 Package biblatex Info: Reference section=0 on input line 23.
 Package biblatex Info: Reference segment=0 on input line 23.
  [1
 
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./generated/coverage.tex) (./generated/descriptive.tex) [2]
-<../figures/ipca_naive_error_histograms_3_6_12m.png, id=24, 1806.75pt x 1907.125pt>
-File: ../figures/ipca_naive_error_histograms_3_6_12m.png Graphic file (type png)
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
+al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local
+/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./generat
+ed/coverage.tex) [2] (./generated/descriptive.tex)
+<../figures/ipca_naive_error_histograms_3_6_12m.png, id=24, 1806.75pt x 1907.12
+5pt>
+File: ../figures/ipca_naive_error_histograms_3_6_12m.png Graphic file (type png
+)
 <use ../figures/ipca_naive_error_histograms_3_6_12m.png>
-Package pdftex.def Info: ../figures/ipca_naive_error_histograms_3_6_12m.png  used on input line 113.
+Package pdftex.def Info: ../figures/ipca_naive_error_histograms_3_6_12m.png  us
+ed on input line 115.
 (pdftex.def)             Requested size: 455.24277pt x 480.53403pt.
  [3] [4 <../figures/ipca_naive_error_histograms_3_6_12m.png>]
-<../figures/ipca_forecast_error_stationarity_rolling.png, id=33, 1806.75pt x 1405.25pt>
-File: ../figures/ipca_forecast_error_stationarity_rolling.png Graphic file (type png)
+<../figures/ipca_forecast_error_block_bootstrap_means.png, id=33, 1706.375pt x 
+1706.375pt>
+File: ../figures/ipca_forecast_error_block_bootstrap_means.png Graphic file (ty
+pe png)
+<use ../figures/ipca_forecast_error_block_bootstrap_means.png>
+Package pdftex.def Info: ../figures/ipca_forecast_error_block_bootstrap_means.p
+ng  used on input line 152.
+(pdftex.def)             Requested size: 393.55156pt x 393.55156pt.
+ [5]
+<../figures/ipca_forecast_error_stationarity_rolling.png, id=39, 1806.75pt x 14
+05.25pt>
+File: ../figures/ipca_forecast_error_stationarity_rolling.png Graphic file (typ
+e png)
 <use ../figures/ipca_forecast_error_stationarity_rolling.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.png  used on input line 129.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.pn
+g  used on input line 171.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
- [5 <../figures/ipca_forecast_error_stationarity_rolling.png>] [6]
-<../figures/ipca_forecast_error_stationarity_acf_pacf.png, id=47, 1806.75pt x 1405.25pt>
-File: ../figures/ipca_forecast_error_stationarity_acf_pacf.png Graphic file (type png)
+ [6 <../figures/ipca_forecast_error_block_bootstrap_means.png>] [7 <../figures/
+ipca_forecast_error_stationarity_rolling.png>]
+<../figures/ipca_forecast_error_stationarity_acf_pacf.png, id=49, 1806.75pt x 1
+405.25pt>
+File: ../figures/ipca_forecast_error_stationarity_acf_pacf.png Graphic file (ty
+pe png)
 <use ../figures/ipca_forecast_error_stationarity_acf_pacf.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.png  used on input line 245.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.p
+ng  used on input line 245.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
- [7 <../figures/ipca_forecast_error_stationarity_acf_pacf.png>]
-<../figures/ipca_forecast_error_arma_best_residual_acf.png, id=53, 1806.75pt x 1505.625pt>
-File: ../figures/ipca_forecast_error_arma_best_residual_acf.png Graphic file (type png)
+ [8] [9 <../figures/ipca_forecast_error_stationarity_acf_pacf.png>]
+<../figures/ipca_forecast_error_arma_best_residual_acf.png, id=57, 1806.75pt x 
+1505.625pt>
+File: ../figures/ipca_forecast_error_arma_best_residual_acf.png Graphic file (t
+ype png)
 <use ../figures/ipca_forecast_error_arma_best_residual_acf.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_arma_best_residual_acf.png  used on input line 279.
+Package pdftex.def Info: ../figures/ipca_forecast_error_arma_best_residual_acf.
+png  used on input line 279.
 (pdftex.def)             Requested size: 455.24277pt x 379.36897pt.
- [8 <../figures/ipca_forecast_error_arma_best_residual_acf.png>]
-<../figures/ipca_focus_vs_ar1_3m_timeseries.png, id=58, 1405.25pt x 1254.6875pt>
+ [10 <../figures/ipca_forecast_error_arma_best_residual_acf.png>]
+<../figures/ipca_focus_vs_ar1_3m_timeseries.png, id=62, 1405.25pt x 1254.6875pt
+>
 File: ../figures/ipca_focus_vs_ar1_3m_timeseries.png Graphic file (type png)
 <use ../figures/ipca_focus_vs_ar1_3m_timeseries.png>
-Package pdftex.def Info: ../figures/ipca_focus_vs_ar1_3m_timeseries.png  used on input line 296.
+Package pdftex.def Info: ../figures/ipca_focus_vs_ar1_3m_timeseries.png  used o
+n input line 304.
 (pdftex.def)             Requested size: 455.24277pt x 406.46675pt.
- [9 <../figures/ipca_focus_vs_ar1_3m_timeseries.png>] [10] [11]
-<../figures/ipca_rolling_3m_forecast_realized_error.png, id=72, 1204.5pt x 853.1875pt>
-File: ../figures/ipca_rolling_3m_forecast_realized_error.png Graphic file (type png)
-<use ../figures/ipca_rolling_3m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_forecast_realized_error.png  used on input line 327.
-(pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
- [12
 
- <../figures/ipca_rolling_3m_forecast_realized_error.png>]
-<../figures/ipca_rolling_6m_forecast_realized_error.png, id=77, 1204.5pt x 853.1875pt>
-File: ../figures/ipca_rolling_6m_forecast_realized_error.png Graphic file (type png)
-<use ../figures/ipca_rolling_6m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_forecast_realized_error.png  used on input line 335.
-(pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
- [13
+[11 <../figures/ipca_focus_vs_ar1_3m_timeseries.png>]
+<../figures/ipca_focus_ar1_realized_202510_202610.png, id=67, 1806.75pt x 1304.
+875pt>
+File: ../figures/ipca_focus_ar1_realized_202510_202610.png Graphic file (type p
+ng)
+<use ../figures/ipca_focus_ar1_realized_202510_202610.png>
+Package pdftex.def Info: ../figures/ipca_focus_ar1_realized_202510_202610.png  
+used on input line 322.
+(pdftex.def)             Requested size: 455.24277pt x 328.78644pt.
+ [12 <../figures/ipca_focus_ar1_realized_202510_202610.png>] [13
 
- <../figures/ipca_rolling_6m_forecast_realized_error.png>]
-<../figures/ipca_rolling_12m_forecast_realized_error.png, id=83, 1204.5pt x 853.1875pt>
-File: ../figures/ipca_rolling_12m_forecast_realized_error.png Graphic file (type png)
-<use ../figures/ipca_rolling_12m_forecast_realized_error.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_forecast_realized_error.png  used on input line 343.
-(pdftex.def)             Requested size: 455.25195pt x 322.47012pt.
- [14
-
- <../figures/ipca_rolling_12m_forecast_realized_error.png>]
-<../figures/ipca_rolling_3m_error_histogram.png, id=88, 1104.125pt x 702.625pt>
-File: ../figures/ipca_rolling_3m_error_histogram.png Graphic file (type png)
-<use ../figures/ipca_rolling_3m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_error_histogram.png  used on input line 354.
-(pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
-<../figures/ipca_rolling_3m_signed_error_ecdf.png, id=89, 1154.3125pt x 722.7pt>
-File: ../figures/ipca_rolling_3m_signed_error_ecdf.png Graphic file (type png)
-<use ../figures/ipca_rolling_3m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_3m_signed_error_ecdf.png  used on input line 355.
-(pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
- [15
-
- <../figures/ipca_rolling_3m_error_histogram.png> <../figures/ipca_rolling_3m_signed_error_ecdf.png>]
-<../figures/ipca_rolling_6m_error_histogram.png, id=95, 1104.125pt x 702.625pt>
-File: ../figures/ipca_rolling_6m_error_histogram.png Graphic file (type png)
-<use ../figures/ipca_rolling_6m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_error_histogram.png  used on input line 363.
-(pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
-<../figures/ipca_rolling_6m_signed_error_ecdf.png, id=96, 1154.3125pt x 722.7pt>
-File: ../figures/ipca_rolling_6m_signed_error_ecdf.png Graphic file (type png)
-<use ../figures/ipca_rolling_6m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_6m_signed_error_ecdf.png  used on input line 364.
-(pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
- [16
-
- <../figures/ipca_rolling_6m_error_histogram.png> <../figures/ipca_rolling_6m_signed_error_ecdf.png>]
-<../figures/ipca_rolling_12m_error_histogram.png, id=102, 1104.125pt x 702.625pt>
-File: ../figures/ipca_rolling_12m_error_histogram.png Graphic file (type png)
-<use ../figures/ipca_rolling_12m_error_histogram.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_error_histogram.png  used on input line 372.
-(pdftex.def)             Requested size: 397.56894pt x 252.99841pt.
-<../figures/ipca_rolling_12m_signed_error_ecdf.png, id=103, 1154.3125pt x 722.7pt>
-File: ../figures/ipca_rolling_12m_signed_error_ecdf.png Graphic file (type png)
-<use ../figures/ipca_rolling_12m_signed_error_ecdf.png>
-Package pdftex.def Info: ../figures/ipca_rolling_12m_signed_error_ecdf.png  used on input line 373.
-(pdftex.def)             Requested size: 404.1035pt x 253.00392pt.
- [17
-
- <../figures/ipca_rolling_12m_error_histogram.png> <../figures/ipca_rolling_12m_signed_error_ecdf.png>] [18
-
-] (./main.aux)
+] [14] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -705,18 +756,34 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 14437 strings out of 467525
- 270855 string characters out of 5418983
- 1247024 words of memory out of 5000000
- 43170 multiletter control sequences out of 15000+600000
- 646133 words of font info for 84 fonts, out of 8000000 for 9000
+ 14363 strings out of 467525
+ 267497 string characters out of 5418983
+ 1244930 words of memory out of 5000000
+ 43106 multiletter control sequences out of 15000+600000
+ 643363 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 63i,16n,74p,792b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on main.pdf (18 pages, 1634423 bytes).
+ 63i,13n,74p,709b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/loca
+l/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/
+texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/te
+xlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texl
+ive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texliv
+e/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/
+2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/20
+26/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026
+/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on main.pdf (14 pages, 1424230 bytes).
 PDF statistics:
- 213 PDF objects out of 1000 (max. 8388607)
- 116 compressed objects within 2 object streams
+ 161 PDF objects out of 1000 (max. 8388607)
+ 93 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 71 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

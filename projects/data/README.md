@@ -21,6 +21,8 @@ Run `notebooks/model_comparisons/ipca_focus_vs_ar1_comparison.ipynb` after that 
 
 Run `notebooks/model_comparisons/ipca_quarterly_agent_comparison.ipynb` after the rolling Focus panel notebook to recreate `ipca_quarterly_agent_comparison_200701_202501.csv`. It refits an AR(1) rule once per quarter and compares 73 matched quarterly origins with Focus at 3, 6, and 12 months.
 
+Run `notebooks/forecast_errors/ipca_forecast_error_block_bootstrap.ipynb` after the rolling Focus panel notebook to recreate `ipca_forecast_error_block_bootstrap_summary.csv`. It reports circular block bootstrap inference for the mean 3-, 6-, and 12-month signed errors, with full-sample block-length sensitivity and a post-2003 check.
+
 The data are public, but a fresh download may reflect revisions to the official series. The results currently shown in the notebooks use the Focus snapshot `20261029T204913Z` and IBGE data downloaded in November 2026.
 
 ## Separate 2026 validation
