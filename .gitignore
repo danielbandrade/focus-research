@@ -11,3 +11,7 @@
 !/projects/data/ipca_quarterly_agent_comparison_200701_202501.csv
 !/projects/data/ipca_annual_checkpoint_2001_2025.csv
 .DS_Store
+/projects/research_report/*.bbl
+/projects/research_report/*.bcf
+/projects/research_report/*.blg
+/projects/research_report/*.run.xml

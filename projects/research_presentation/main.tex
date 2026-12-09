@@ -1,0 +1,151 @@
+% !TEX TS-program = xelatex
+% !TeX program = xelatex
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Visual style follows modelo_RBC_basico.tex (CambridgeUS, serif type, red accents).
+\usetheme{CambridgeUS}
+\usefonttheme{serif}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Menlo}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\graphicspath{{figures/}{../figures/}}
+
+\definecolor{SeminarRed}{HTML}{CC0100}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=SeminarRed}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{title}{fg=SeminarRed,bg=white}
+\setbeamercolor{palette primary}{fg=white,bg=SeminarRed}
+\setbeamercolor{palette secondary}{fg=white,bg=black}
+\setbeamercolor{palette tertiary}{fg=white,bg=SeminarRed}
+\setbeamercolor{palette quaternary}{fg=white,bg=black}
+\setbeamercolor{block title}{fg=white,bg=SeminarRed}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{itemize item}{fg=SeminarRed}
+\setbeamercolor{enumerate item}{fg=SeminarRed}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamercolor{page number in head/foot}{fg=black,bg=white}
+\setbeamertemplate{frametitle continuation}{}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+
+\title{Simulation of Complex Systems I}
+
+\newcommand{\figurebullets}[3]{%
+  \begin{frame}{#1}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.62\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]{#2}
+      \end{column}
+      \begin{column}{0.35\textwidth}
+        \begin{itemize}
+          \setlength{\itemsep}{0.9em}
+          #3
+        \end{itemize}
+      \end{column}
+    \end{columns}
+  \end{frame}%
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vfill
+  {\Large\color{SeminarRed}\inserttitle\par}
+  \vspace{1em}
+  {\Huge\bfseries Focus IPCA forecast errors\par}
+  \vspace{1em}
+  \begin{itemize}
+    \item Daniel Andrade
+    \item From Gaussian inference to ARMA and an AR(1) comparison
+  \end{itemize}
+  \vfill
+\end{frame}
+
+\begin{frame}{Motivation: inflation in a complex economy}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \vspace{0.8cm}
+      \centering
+      \begin{tikzpicture}[>=Stealth]
+        \tikzset{actor/.style={ellipse,draw=SeminarRed,line width=1.2pt,
+          minimum width=2.8cm,minimum height=1.1cm,align=center,font=\small}}
+        \node[actor] (households) at (-2.7,1.4) {Households};
+        \node[actor] (firms) at (2.7,1.4) {Firms};
+        \node[actor] (expectations) at (-2.7,-1.4) {Inflation\\expectations};
+        \node[actor] (inflation) at (2.7,-1.4) {Prices and\\inflation};
+        \draw[<->,SeminarRed,thick] (households.east) -- (firms.west);
+        \draw[->,SeminarRed,thick] (firms.south) -- (inflation.north);
+        \draw[->,SeminarRed,thick] (inflation.west) -- (expectations.east);
+        \draw[->,SeminarRed,thick] (expectations.north) -- (households.south);
+        \draw[->,SeminarRed,dashed,thick]
+          (expectations.north east) -- (firms.south west);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{0.9em}
+        \item Households and firms interact and adapt
+        \item Inflation reflects changes in prices across the economy
+        \item Expected inflation shapes spending and pricing today
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\figurebullets{Forecast error: Focus minus realized IPCA}
+  {ipca_rolling_12m_forecast_realized_error.png}{
+    \item 279 monthly origins, November 2001 to January 2025
+    \item Negative errors mean underprediction
+    \item Mean signed error at 12 months: $-1.033$ percentage points
+  }
+
+\figurebullets{The normal fit misses extreme errors}
+  {ipca_naive_error_histogram_12m.png}{
+    \item We first fit a normal curve to individual forecast errors
+    \item Mean absolute error rises from $0.434$ to $1.794$ percentage points between 3 and 12 months
+    \item Extreme negative errors fall outside the fitted interval
+  }
+
+\figurebullets{Error moments change over time}
+  {ipca_forecast_error_stationarity_rolling.png}{
+    \item Rolling means and standard deviations vary across periods
+    \item The 12-month series varies more than the shorter horizons
+    \item Rolling plots describe variation; they do not establish stationarity
+  }
+
+\figurebullets{Overlapping outcomes create persistence}
+  {constructed_12m_acf.png}{
+    \item The 12-month signed error remains correlated across lags
+    \item Adjacent 12-month outcomes share 11 realized months
+    \item This dependence motivates ARMA fitting
+  }
+
+\figurebullets{ARMA captures much of the linear dependence}
+  {ipca_forecast_error_arma_best_residual_acf.png}{
+    \item AICc selects ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the three horizons
+    \item Residual ACFs are broadly within white-noise reference bounds
+    \item These are in-sample diagnostics; forecast gains remain untested
+  }
+
+\figurebullets{Focus and an AR(1) forecasting rule}
+  {ipca_focus_vs_ar1_3m_timeseries.png}{
+    \item The AR(1) rule is adapted from the expectations mechanism in Poledna et al. (2023)
+    \item Both forecasts use the same 219 monthly origins
+    \item Focus tracks the realized three-month IPCA more closely in this sample
+  }
+
+\figurebullets{Focus has lower mean absolute error}
+  {ipca_focus_vs_ar1_mae.png}{
+    \item At three months: Focus $0.385$ versus AR(1) $0.589$ percentage points
+    \item Focus has lower MAE at all three horizons on the matched sample
+    \item At 12 months, the 95\% block-bootstrap interval includes zero
+  }
+
+\end{document}

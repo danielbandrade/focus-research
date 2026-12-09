@@ -23,6 +23,14 @@ Run `notebooks/model_comparisons/ipca_quarterly_agent_comparison.ipynb` after th
 
 The data are public, but a fresh download may reflect revisions to the official series. The results currently shown in the notebooks use the Focus snapshot `20261029T204913Z` and IBGE data downloaded in November 2026.
 
+## Separate 2026 validation
+
+The [2026 validation notebook](../../notebooks/model_comparisons/ipca_focus_arma_ar1_2026_validation.ipynb) uses the same archived Focus snapshot and the national IPCA index from [SIDRA table 1737, variable 2266](https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/200110-202610), downloaded on 9 December 2026. Its local `ibge_ipca_monthly_index_200110_202610.csv` extends the locked index through October 2026 and is checked against all 291 locked months. If absent, the notebook downloads that fixed range. It writes `ipca_focus_arma_ar1_2026_validation.csv` and a figure under `projects/figures/`.
+
+The validation compares completed outcomes ending January–October 2026. The 12-month forecasts in this comparison were issued in 2025; none issued in 2026 is fully realized yet. These inputs and outputs are separate from the locked report build below.
+
+The [rolling comparison and single-origin path notebook](../../notebooks/model_comparisons/ipca_focus_arma_ar1_origin_to_horizon_202511.ipynb) uses the archived Focus survey of 28 November 2025 for an illustrative 3-, 6-, and 12-month path through October 2026. It then compares ten completed 2026 outcomes per horizon, refitting AR(1) and the preselected ARMA error model at each origin. It writes `ipca_focus_best_arma_ar1_rolling_2026.csv` and two figures under `projects/figures/`. The orange shading in both figures is an AR(1) 90% prediction interval. The selected ARMA orders are 3,2; 2,5; and 2,11 for the 3-, 6-, and 12-month errors, respectively; they are selected using only errors observable before the first evaluated origin at each horizon.
+
 ## Locked report build
 
 The report uses the pinned extracts in this directory and the [report lock](report_lock.json). The lock records SHA-256 checksums, the Focus snapshot ID and validation time, the IBGE download date (`2026-11-02`, documented in the 12-month notebook), source URLs, filters, package versions, and the path from each forecast series to the report tables and figures. The annual IBGE CSV also agrees with December-to-December ratios from the monthly index. The 1 GB Focus SQLite file remains outside Git; its expected checksum is in the lock. `dados/atual.json` is included in the Git ignore exceptions so the snapshot pointer can be preserved.
