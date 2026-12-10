@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1796680953.30874 "main.bcf" "main.bbl" "main" 1796859680.34003 0
-  "main.bcf" 1796859680.25985 134804 4be7d6739692454d738e05bbfb7a2634 "pdflatex"
+["biber main"] 1796912751.98395 "main.bcf" "main.bbl" "main" 1796914718.19819 0
+  "main.bcf" 1796914718.12537 134804 4be7d6739692454d738e05bbfb7a2634 "pdflatex"
   "references.bib" 1796423544.22252 5883 57d4e4c6df5e4c936f810dc14ae99ad0 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796859678.43039 "main.tex" "main.pdf" "main" 1796859680.34029 0
+["pdflatex"] 1796914716.38196 "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" "main.pdf" "main" 1796914718.19842 0
   "../figures/ipca_focus_ar1_realized_202510_202610.png" 1796852957.58415 235010 e02bbeea902cbbce3d014d49c8a75d24 ""
   "../figures/ipca_focus_vs_ar1_3m_timeseries.png" 1796228637.44078 304419 e50e013ad4acbd49b1b4786c182cf4b4 ""
   "../figures/ipca_forecast_error_arma_best_residual_acf.png" 1796225080.83246 127400 40a74fa7fa962abb38df2ca3109852fc ""
@@ -14,6 +14,7 @@
   "../figures/ipca_forecast_error_stationarity_acf_pacf.png" 1796857799.81575 148847 c311834e680e6a18d01161f1e1cc4919 ""
   "../figures/ipca_forecast_error_stationarity_rolling.png" 1796857799.76382 284457 23e3313866d5009dde73ea9f44236e4e ""
   "../figures/ipca_naive_error_histograms_3_6_12m.png" 1796075301.30606 276697 4d9355936189fc70c40913bd6faafbab ""
+  "/Users/danielbandrade/Documents/programing/focus-research/projects/research_report/main.tex" 1796914716.17208 24727 6f1b5f5eefb3b9a1df3f54ab1b121469 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -50,6 +51,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/latex-fonts/lasy6.tfm" 1136768653 520 4889cce2180234b97cad636b6039c722 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
@@ -133,10 +135,10 @@
   "generated/coverage.tex" 1795392938.96786 263 7ec9fa5c21b86b0b9f895875bc9ead14 ""
   "generated/descriptive.tex" 1795392938.96762 321 54cc2a5d66af6ed3b6ce2db8b387e9a2 ""
   "generated/numbers.tex" 1795392938.96754 3280 407512a371eb1d086ab8429dfc8f8935 ""
-  "main.aux" 1796859680.25777 9854 5adc41e7424e61f2362ffad1e77a40ad "pdflatex"
-  "main.bbl" 1796680954.73961 59880 da63f1d91427a1e926baa4748c5639f2 "biber main"
-  "main.run.xml" 1796859680.26032 2427 1cb2222298133837dc7949fc0988b415 "pdflatex"
-  "main.tex" 1796859671.97089 23763 bad0375a994a707fe658fb34f1a7a3c7 ""
+  "main.aux" 1796914718.1234 10180 e9289ecd7dc611296286281bc68e2b04 "pdflatex"
+  "main.bbl" 1796912753.30621 59880 da63f1d91427a1e926baa4748c5639f2 "biber main"
+  "main.run.xml" 1796914718.12599 2427 1cb2222298133837dc7949fc0988b415 "pdflatex"
+  "main.tex" 1796914716.17208 24727 6f1b5f5eefb3b9a1df3f54ab1b121469 ""
   (generated)
   "main.aux"
   "main.bcf"

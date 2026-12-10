@@ -123,30 +123,35 @@ It is not uncommon to see online analyses of financial data using this type of n
 
 \subsection{\textcolor{red}{Block bootstrap statistical inference}}
 \subsubsection{\textcolor{red}{Method}}
-{\color{red}
-\begin{itemize}
-  \item Resample each signed-error series ($n=\ReportCount{}$) with $B=10{,}000$ circular block replicates.
-  \item Draw $\lceil n/L\rceil$ block starts with replacement; wrap at the sample end and truncate to $n$ errors.
-  \item Use $L=6,12,18$ months for the 3-, 6-, and 12-month horizons.
-  \item Check $L\in\{3,6,9\}$, $\{6,12,18\}$, and $\{12,18,24\}$, respectively.
-  \item Estimate $\widehat{\mathrm{SE}}_{\mathrm{boot}}=\operatorname{SD}(\bar e_h^*)$; compare naive, bootstrap-normal, and percentile 95\% intervals.
-  \item Repeat the primary lengths for origins from January 2004 onward.
-  \item Interpret the block intervals under approximate stationarity of each error series.
-\end{itemize}
-}
+A more appropriate method for estimating the sampling distribution of the mean forecast error is the block bootstrap. At each horizon, adjacent errors \(e_{t,h}\) and \(e_{t+1,h}\) share \(h-1\) realized monthly inflation observations. This overlap can correlate neighboring errors and cause the standard error of the sample mean to be underestimated. Instead of considering each observations i.i.d , the block bootstrap considers the $L$ blocks roughly i.i.d wich accounts for adjacent correlations.
+
+We generate \(B=10{,}000\) bootstrap replicates using circular blocks of length \(L=6\), \(12\), and \(18\) months for the 3-, 6-, and 12-month horizons, respectively. Sampling consecutive errors in blocks preserves their short-run correlation. In our data, this produces a more reliable estimate of the sampling distribution and larger estimated standard errors.
 
 \subsubsection{\textcolor{red}{Results and Discussion}}
-{\color{red}
-\begin{itemize}
-  \item Bootstrap-to-naive SE ratios rise from 1.78 to 2.30 to 2.82 across the three horizons.
-  \item The 3-month percentile interval is $[-0.306,-0.039]$ percentage points.
-  \item The 6-month percentile interval is $[-0.843,-0.083]$ percentage points.
-  \item The 12-month percentile interval is $[-1.990,-0.222]$ percentage points; none includes zero.
-  \item At 12 months, the bootstrap-normal interval $[-1.921,-0.146]$ differs from the percentile interval.
-  \item After 2003, all primary percentile intervals still exclude zero; the 12-month upper limit is $-0.041$ percentage points.
-  \item Circular endpoint checks pass; interval validity still depends on approximate stationarity.
-\end{itemize}
-}
+Compared with naive inference block bootstrap yields larger standard error of the mean at all three horizons, indicating that it was being underestimated by the previous method.
+Table ~\ref{tab:block-bootstrap-results} summarizes the results, and Figure~\ref{fig:block-bootstrap-means} shows the distributions of the bootstrap means. We compare percentile 95\% confidence intervals with bootstrap-normal intervals based on the bootstrap standard errors.
+
+The bootstrap results confirm three results from the naive inference: forecasters underestimate inflation, the estimation error decreases as the horizon decreases and the 95\% CI interval does not contain zero, reforcing the evidence of understimation. 
+
+\begin{table}[htbp]
+\centering
+\begingroup\color{red}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrll}
+\hline
+$h$ & $L$ & $\bar e_h,boot$ & Naive SE & Block SE & SE ratio & Bootstrap-normal 95\% CI & Percentile 95\% CI \\
+\hline
+3 & 6 & $-0.165$ & $0.038$ & $0.068$ & $1.78$ & $[-0.297,-0.032]$ & $[-0.306,-0.039]$ \\
+6 & 12 & $-0.436$ & $0.085$ & $0.195$ & $2.30$ & $[-0.818,-0.053]$ & $[-0.843,-0.083]$ \\
+12 & 18 & $-1.033$ & $0.161$ & $0.453$ & $2.82$ & $[-1.921,-0.146]$ & $[-1.990,-0.222]$ \\
+\hline
+\end{tabular}
+\caption{Circular block bootstrap results for the full sample ($n=279$) at the primary block lengths. Means, standard errors, and confidence limits are in percentage points.}
+\label{tab:block-bootstrap-results}
+\endgroup
+\end{table}
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{../figures/ipca_forecast_error_block_bootstrap_means.png}
@@ -154,9 +159,12 @@ It is not uncommon to see online analyses of financial data using this type of n
 \label{fig:block-bootstrap-means}
 \end{figure}
 
+
 \subsection{Stationarity test and qualitative view}
 \subsubsection{\textcolor{red}{Method}}
 Rather than assuming i.i.d. events, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. To evaluate this qualitatively, we calculate a 36-month moving average of both the mean and the standard deviation of the signed error $\bar e_h$.
+
+Additionally we can use standard test for stationarity, such as the ADF test and the KPSS.
 {\color{red}
 \begin{itemize}
   \item Apply an intercept-only ADF test (unit-root null) with 12 lagged differences; check 6 and 18.
