@@ -68,35 +68,10 @@
   \vfill
 \end{frame}
 
-\begin{frame}{Motivation: inflation in a complex economy}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.62\textwidth}
-      \vspace{0.8cm}
-      \centering
-      \begin{tikzpicture}[>=Stealth]
-        \tikzset{actor/.style={ellipse,draw=SeminarRed,line width=1.2pt,
-          minimum width=2.8cm,minimum height=1.1cm,align=center,font=\small}}
-        \node[actor] (households) at (-2.7,1.4) {Households};
-        \node[actor] (firms) at (2.7,1.4) {Firms};
-        \node[actor] (expectations) at (-2.7,-1.4) {Inflation\\expectations};
-        \node[actor] (inflation) at (2.7,-1.4) {Prices and\\inflation};
-        \draw[<->,SeminarRed,thick] (households.east) -- (firms.west);
-        \draw[->,SeminarRed,thick] (firms.south) -- (inflation.north);
-        \draw[->,SeminarRed,thick] (inflation.west) -- (expectations.east);
-        \draw[->,SeminarRed,thick] (expectations.north) -- (households.south);
-        \draw[->,SeminarRed,dashed,thick]
-          (expectations.north east) -- (firms.south west);
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.35\textwidth}
-      \begin{itemize}
-        \setlength{\itemsep}{0.9em}
-        \item Households and firms interact and adapt
-        \item Inflation reflects changes in prices across the economy
-        \item Expected inflation shapes spending and pricing today
-      \end{itemize}
-    \end{column}
-  \end{columns}
+\begin{frame}{The economy and inflation as a complex system}
+  \centering
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]
+    {complex_system_infographic_slide.pdf}
 \end{frame}
 
 \figurebullets{Forecast error: Focus minus realized IPCA}
@@ -106,25 +81,66 @@
     \item Mean signed error at 12 months: $-1.033$ percentage points
   }
 
-\figurebullets{The normal fit misses extreme errors}
-  {ipca_naive_error_histogram_12m.png}{
-    \item We first fit a normal curve to individual forecast errors
-    \item Mean absolute error rises from $0.434$ to $1.794$ percentage points between 3 and 12 months
-    \item Extreme negative errors fall outside the fitted interval
-  }
+\begin{frame}{Block bootstrap confirms underprediction}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
+        {ipca_bootstrap_three_horizons.png}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \vspace{1.45cm}
+      \centering
+      {\scriptsize
+      \setlength{\tabcolsep}{2pt}
+      \renewcommand{\arraystretch}{1.5}
+      \begin{tabular}{@{}r r r l@{}}
+        \hline
+        $h$ & Mean & SE & 95\% CI \\
+        \hline
+        3m  & $-0.165$ & $0.068$ & $[-0.306,-0.039]$ \\
+        6m  & $-0.436$ & $0.195$ & $[-0.843,-0.083]$ \\
+        12m & $-1.033$ & $0.453$ & $[-1.990,-0.222]$ \\
+        \hline
+      \end{tabular}\par}
+      \vspace{0.35cm}
+      {\scriptsize Sample mean and bootstrap SE in p.p.\\
+       Percentile 95\% CI in p.p.\\
+       $B=10{,}000$ circular resamples.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Time-series statistics crash course}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.3em}
+    \item \textbf{Lags and overlap.} Adjacent $h$-month errors share $h-1$ realized months, a source of serial dependence
+    \item \textbf{Strong stationarity.} Every joint distribution is unchanged by a time shift:
+      $(e_{t_1},\ldots,e_{t_m})\overset{d}{=}(e_{t_1+k},\ldots,e_{t_m+k})$
+    \item \textbf{Weak stationarity.} Mean, variance, and lag covariance are stable:
+      $\mathbb{E}[e_t]=\mu,\ \operatorname{Var}(e_t)=\sigma^2,\ \operatorname{Cov}(e_t,e_{t-k})=\gamma(k)$
+    \item \textbf{ACF and PACF.} $\rho(k)=\gamma(k)/\gamma(0)$ measures lag correlation. PACF removes shorter-lag effects
+    \item \textbf{White-noise shocks.} $\varepsilon_t\sim\mathrm{WN}(0,\sigma_\varepsilon^2)$ means zero mean, constant variance, and no correlation across nonzero lags
+    \item \textbf{ARMA.} $e_t=c+\sum_{i=1}^{p}\phi_i e_{t-i}+\varepsilon_t+
+      \sum_{j=1}^{q}\theta_j\varepsilon_{t-j}$. Residual ACF checks for serial correlation
+    \item \textbf{Block bootstrap.} Resample consecutive blocks
+      $\mathbf B_s=(e_s,\ldots,e_{s+L-1})$ to preserve dependence
+  \end{itemize}
+\end{frame}
 
 \figurebullets{Error moments change over time}
   {ipca_forecast_error_stationarity_rolling.png}{
-    \item Rolling means and standard deviations vary across periods
-    \item The 12-month series varies more than the shorter horizons
-    \item Rolling plots describe variation; they do not establish stationarity
+    \item Weak stationarity requires a constant mean and variance, with autocovariance depending only on the time lag
+    \item Mean: The 3- and 6-month rolling means stay closer to zero, while the 12-month mean varies more
+    \item SD: Rolling standard deviations vary over time at all horizons, especially at 12 months
   }
 
-\figurebullets{Overlapping outcomes create persistence}
-  {constructed_12m_acf.png}{
-    \item The 12-month signed error remains correlated across lags
-    \item Adjacent 12-month outcomes share 11 realized months
-    \item This dependence motivates ARMA fitting
+\figurebullets{ACF and PACF reveal dependence beyond overlap}
+  {ipca_forecast_error_stationarity_acf_pacf.png}{
+    \item ACFs decay over roughly $h$ lags, consistent with overlapping realized inflation
+    \item PACFs are strongest at lags 1 and 2, suggesting AR terms
+    \item The ACFs depart from the red overlap-only benchmark, so overlap does not fully explain serial dependence
   }
 
 \figurebullets{ARMA captures much of the linear dependence}
@@ -134,18 +150,53 @@
     \item These are in-sample diagnostics; forecast gains remain untested
   }
 
-\figurebullets{Focus and an AR(1) forecasting rule}
-  {ipca_focus_vs_ar1_3m_timeseries.png}{
-    \item The AR(1) rule is adapted from the expectations mechanism in Poledna et al. (2023)
-    \item Both forecasts use the same 219 monthly origins
-    \item Focus tracks the realized three-month IPCA more closely in this sample
+\begin{frame}{Focus and an AR(1) forecasting rule}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
+        {ipca_focus_vs_ar1_3m_timeseries.png}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{itemize}
+        \item The AR(1) rule is adapted from Poledna et al. (2023) and compared with Focus on 219 matched monthly origins
+      \end{itemize}
+      \vspace{0.35cm}
+      \centering
+      {\scriptsize
+      \setlength{\tabcolsep}{2pt}
+      \renewcommand{\arraystretch}{1.5}
+      \begin{tabular}{@{}r r r l@{}}
+        \hline
+        $h$ & Focus & AR(1) & 95\% gain CI \\
+        \hline
+        3m  & $0.385$ & $0.589$ & $[0.136,0.271]$ \\
+        6m  & $0.835$ & $1.121$ & $[0.092,0.454]$ \\
+        12m & $1.532$ & $1.790$ & $[-0.204,0.681]$ \\
+        \hline
+      \end{tabular}\par}
+      \vspace{0.25cm}
+      {\scriptsize MAE in p.p. Gain is AR(1) minus Focus.\\
+       The 12-month CI includes zero.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\figurebullets{A single out-of-sample forecast path}
+  {ipca_focus_arma_ar1_realized_202510_202609.png}{
+    \item At the 31 October 2025 origin, ARMA uses only completed forecast errors
+    \item At 12 months: realized $4.58\%$, Focus $3.90\%$, Focus + ARMA $5.08\%$, AR(1) $6.05\%$
+    \item The outcome is inside the AR(1) 90\% prediction interval. One origin is illustrative
   }
 
-\figurebullets{Focus has lower mean absolute error}
-  {ipca_focus_vs_ar1_mae.png}{
-    \item At three months: Focus $0.385$ versus AR(1) $0.589$ percentage points
-    \item Focus has lower MAE at all three horizons on the matched sample
-    \item At 12 months, the 95\% block-bootstrap interval includes zero
-  }
+\begin{frame}{Conclusions}
+  \begin{itemize}
+    \setlength{\itemsep}{0.8em}
+    \item Focus tends to underpredict IPCA at 3, 6, and 12 months. The block-bootstrap intervals for mean signed error all lie below zero
+    \item Forecast errors show serial dependence beyond what overlapping outcomes alone explain. The rolling standard deviation also changes substantially over time
+    \item ARMA fits reduce in-sample residual autocorrelation. Focus + ARMA was closest to realized 12-month IPCA at one origin, so broader gains need multi-origin tests
+    \item Focus has lower MAE than the simple AR(1) rule at all three horizons. The 12-month gain remains uncertain because its bootstrap interval includes zero
+  \end{itemize}
+\end{frame}
 
 \end{document}

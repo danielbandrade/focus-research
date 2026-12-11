@@ -1,0 +1,80 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{SeminarRed}{HTML}{CC0100}
+\definecolor{ink}{HTML}{171717}
+\definecolor{softgray}{HTML}{D8D8D8}
+\definecolor{redwash}{HTML}{FFF5F5}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  every node/.style={align=center,text=ink,font=\rmfamily},
+  arrow/.style={draw=SeminarRed,line width=1.1pt,-{Stealth[length=2.5mm]}}]
+  \path[use as bounding box] (0,0) rectangle (16,7.35);
+
+  \draw[softgray,line width=0.7pt] (0.2,0.2) rectangle (7.75,7.15);
+  \draw[softgray,line width=0.7pt] (8.25,0.2) rectangle (15.8,7.15);
+  \node[anchor=west,font=\rmfamily\bfseries\fontsize{15}{17}\selectfont]
+    at (0.57,6.64) {The economy};
+  \node[anchor=west,font=\rmfamily\bfseries\fontsize{15}{17}\selectfont]
+    at (8.62,6.64) {The feedback loop};
+  \draw[SeminarRed,line width=1.6pt] (0.57,6.27) -- (7.38,6.27);
+  \draw[SeminarRed,line width=1.6pt] (8.62,6.27) -- (15.43,6.27);
+
+  % Micro interactions among workers, firms, and products.
+  \node[circle,draw=SeminarRed,line width=1pt,fill=white,minimum size=1.75cm]
+    (workers) at (1.68,4.78) {};
+  \node[circle,draw=SeminarRed,line width=1pt,fill=white,minimum size=1.75cm]
+    (firms) at (6.27,4.78) {};
+  \node[circle,draw=SeminarRed,line width=1pt,fill=white,minimum size=1.9cm]
+    (products) at (3.98,3.11) {};
+  \draw[draw=SeminarRed,line width=1pt,{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}]
+    (workers.east) -- (firms.west);
+  \node[fill=white,inner sep=3pt,font=\rmfamily\fontsize{9.5}{11}\selectfont]
+    at (3.98,5.35) {Labor and wages};
+  \draw[draw=SeminarRed,line width=1pt,{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}]
+    (workers.south east) -- (products.north west);
+  \draw[draw=SeminarRed,line width=1pt,{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}]
+    (firms.south west) -- (products.north east);
+  \node[font=\rmfamily\bfseries\fontsize{9.5}{11}\selectfont]
+    at (1.68,4.96) {Workers};
+  \node[font=\rmfamily\fontsize{9.5}{11}\selectfont]
+    at (1.68,4.61) {$\approx 10^8$};
+  \node[font=\rmfamily\bfseries\fontsize{9.5}{11}\selectfont]
+    at (6.27,4.96) {Firms};
+  \node[font=\rmfamily\fontsize{9.5}{11}\selectfont]
+    at (6.27,4.61) {$\approx 10^7$};
+  \node[font=\rmfamily\bfseries\fontsize{8.8}{10.5}\selectfont]
+    at (3.98,3.34) {Products and\\services};
+  \node[font=\rmfamily\fontsize{9.5}{11}\selectfont]
+    at (3.98,2.72) {$\approx 10^8$};
+  \node[draw=softgray,fill=white,minimum width=6.55cm,minimum height=0.47cm,
+        font=\rmfamily\fontsize{10.5}{12}\selectfont]
+    at (3.98,1.88) {Millions of micro-interactions};
+  \draw[draw=SeminarRed,line width=1pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}]
+    (3.98,1.60) -- (3.98,1.02);
+  \node[draw=SeminarRed,line width=1pt,fill=redwash,
+        minimum width=6.55cm,minimum height=0.53cm,
+        font=\rmfamily\bfseries\fontsize{10.5}{12}\selectfont]
+    at (3.98,0.68) {Emergent macro phenomenon: inflation};
+
+  % Observed and expected inflation reinforce one another.
+  \node[circle,draw=SeminarRed,line width=1.1pt,fill=SeminarRed,
+        minimum size=2.2cm] (inflation) at (9.7,3.3) {};
+  \node[circle,draw=SeminarRed,line width=1.1pt,fill=white,
+        minimum size=2.2cm] (expected) at (14.31,3.3) {};
+  \draw[arrow] (10.45,4.11) .. controls (11.25,4.75) and (12.77,4.75) .. (13.57,4.11);
+  \draw[arrow] (13.57,2.49) .. controls (12.77,1.85) and (11.25,1.85) .. (10.45,2.49);
+  \node[text=white,font=\rmfamily\bfseries\fontsize{10.5}{12}\selectfont]
+    at (9.7,3.52) {Inflation};
+  \node[text=white,font=\rmfamily\fontsize{9}{10.5}\selectfont]
+    at (9.7,3.05) {IPCA};
+  \node[font=\rmfamily\bfseries\fontsize{10}{11.5}\selectfont]
+    at (14.31,3.55) {Expected\\inflation};
+  \node[font=\rmfamily\fontsize{9}{10.5}\selectfont]
+    at (14.31,2.78) {Focus};
+\end{tikzpicture}
+\end{document}
