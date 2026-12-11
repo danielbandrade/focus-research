@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  10 DEC 2026 11:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.8)  10 DEC 2026 20:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -610,41 +610,41 @@ Package pdftex.def Info: ../figures/ipca_naive_error_histograms_3_6_12m.png  use
 <../figures/ipca_forecast_error_block_bootstrap_means.png, id=33, 1706.375pt x 1706.375pt>
 File: ../figures/ipca_forecast_error_block_bootstrap_means.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_block_bootstrap_means.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_block_bootstrap_means.png  used on input line 157.
+Package pdftex.def Info: ../figures/ipca_forecast_error_block_bootstrap_means.png  used on input line 155.
 (pdftex.def)             Requested size: 393.55156pt x 393.55156pt.
  [5]
 <../figures/ipca_forecast_error_stationarity_rolling.png, id=38, 1806.75pt x 1405.25pt>
 File: ../figures/ipca_forecast_error_stationarity_rolling.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_stationarity_rolling.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.png  used on input line 179.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_rolling.png  used on input line 170.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
  [6 <../figures/ipca_forecast_error_block_bootstrap_means.png>] [7 <../figures/ipca_forecast_error_stationarity_rolling.png>]
-<../figures/ipca_forecast_error_stationarity_acf_pacf.png, id=49, 1806.75pt x 1405.25pt>
+<../figures/ipca_forecast_error_stationarity_acf_pacf.png, id=48, 1806.75pt x 1405.25pt>
 File: ../figures/ipca_forecast_error_stationarity_acf_pacf.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_stationarity_acf_pacf.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.png  used on input line 253.
+Package pdftex.def Info: ../figures/ipca_forecast_error_stationarity_acf_pacf.png  used on input line 239.
 (pdftex.def)             Requested size: 397.56894pt x 309.22028pt.
  [8] [9 <../figures/ipca_forecast_error_stationarity_acf_pacf.png>]
-<../figures/ipca_forecast_error_arma_best_residual_acf.png, id=58, 1806.75pt x 1505.625pt>
+<../figures/ipca_forecast_error_arma_best_residual_acf.png, id=57, 1806.75pt x 1505.625pt>
 File: ../figures/ipca_forecast_error_arma_best_residual_acf.png Graphic file (type png)
 <use ../figures/ipca_forecast_error_arma_best_residual_acf.png>
-Package pdftex.def Info: ../figures/ipca_forecast_error_arma_best_residual_acf.png  used on input line 287.
+Package pdftex.def Info: ../figures/ipca_forecast_error_arma_best_residual_acf.png  used on input line 301.
 (pdftex.def)             Requested size: 455.24277pt x 379.36897pt.
- [10 <../figures/ipca_forecast_error_arma_best_residual_acf.png>]
-<../figures/ipca_focus_vs_ar1_3m_timeseries.png, id=63, 1405.25pt x 1254.6875pt>
+ [10]
+<../figures/ipca_focus_vs_ar1_3m_timeseries.png, id=65, 1405.25pt x 1254.6875pt>
 File: ../figures/ipca_focus_vs_ar1_3m_timeseries.png Graphic file (type png)
 <use ../figures/ipca_focus_vs_ar1_3m_timeseries.png>
-Package pdftex.def Info: ../figures/ipca_focus_vs_ar1_3m_timeseries.png  used on input line 312.
+Package pdftex.def Info: ../figures/ipca_focus_vs_ar1_3m_timeseries.png  used on input line 320.
 (pdftex.def)             Requested size: 455.24277pt x 406.46675pt.
- [11 <../figures/ipca_focus_vs_ar1_3m_timeseries.png>]
-<../figures/ipca_focus_ar1_realized_202510_202610.png, id=68, 1806.75pt x 1304.875pt>
+ [11 <../figures/ipca_forecast_error_arma_best_residual_acf.png>]
+<../figures/ipca_focus_ar1_realized_202510_202610.png, id=70, 1806.75pt x 1304.875pt>
 File: ../figures/ipca_focus_ar1_realized_202510_202610.png Graphic file (type png)
 <use ../figures/ipca_focus_ar1_realized_202510_202610.png>
-Package pdftex.def Info: ../figures/ipca_focus_ar1_realized_202510_202610.png  used on input line 330.
+Package pdftex.def Info: ../figures/ipca_focus_ar1_realized_202510_202610.png  used on input line 331.
 (pdftex.def)             Requested size: 455.24277pt x 328.78644pt.
- [12 <../figures/ipca_focus_ar1_realized_202510_202610.png>] [13
+ [12 <../figures/ipca_focus_vs_ar1_3m_timeseries.png>] [13 <../figures/ipca_focus_ar1_realized_202510_202610.png>] [14
 
-] [14] (./main.aux)
+] [15] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -654,18 +654,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 14368 strings out of 467525
- 267841 string characters out of 5418983
- 1244951 words of memory out of 5000000
- 43110 multiletter control sequences out of 15000+600000
- 643363 words of font info for 75 fonts, out of 8000000 for 9000
+ 14378 strings out of 467525
+ 267935 string characters out of 5418983
+ 1243958 words of memory out of 5000000
+ 43115 multiletter control sequences out of 15000+600000
+ 645265 words of font info for 80 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  63i,13n,74p,792b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on main.pdf (14 pages, 1432998 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on main.pdf (15 pages, 1476324 bytes).
 PDF statistics:
- 166 PDF objects out of 1000 (max. 8388607)
- 96 compressed objects within 1 object stream
+ 190 PDF objects out of 1000 (max. 8388607)
+ 110 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

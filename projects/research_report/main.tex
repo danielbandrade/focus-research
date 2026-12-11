@@ -16,7 +16,7 @@
 \newcommand{\languagefix}[2]{\sout{#1}\space\textcolor{red}{#2}}
 
 % Outline for the required 6--8 page final article.
-\title{Statistical explorations of Rolling Focus IPCA Forecasts}
+\title{Statistical explorations of Rolling Focus IPCA Forecasts Errors}
 \author{Daniel Andrade}
 \date{December 2026}
 
@@ -32,7 +32,7 @@
   \item ADF and level KPSS results are compatible with level stationarity, although rolling moments vary.
   \item ARMA residuals show weaker in-sample autocorrelation; forecast skill of the reported fits remains untested here.
   \item On 219 matched 3-month origins, Focus has lower MAE than the AR(1) rule inspired by \textcite{poledna2023} (0.385 versus 0.589 p.p.).
-  \item From one October 2025 origin, the October 2026 cumulative error is $-0.48$ p.p. for Focus and $+1.85$ p.p. for AR(1); this path is illustrative.
+  \item From one October 2025 origin, the September 2026 cumulative errors are $-0.67$ p.p. for Focus, $+0.50$ p.p. for Focus + ARMA, and $+1.48$ p.p. for AR(1). This path is illustrative.
 \end{itemize}
 }
 \end{abstract}
@@ -135,7 +135,6 @@ The bootstrap results confirm three results from the naive inference: forecaster
 
 \begin{table}[htbp]
 \centering
-\begingroup\color{red}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{rrrrrrll}
@@ -149,7 +148,6 @@ $h$ & $L$ & $\bar e_h,boot$ & Naive SE & Block SE & SE ratio & Bootstrap-normal 
 \end{tabular}
 \caption{Circular block bootstrap results for the full sample ($n=279$) at the primary block lengths. Means, standard errors, and confidence limits are in percentage points.}
 \label{tab:block-bootstrap-results}
-\endgroup
 \end{table}
 
 \begin{figure}[H]
@@ -160,18 +158,11 @@ $h$ & $L$ & $\bar e_h,boot$ & Naive SE & Block SE & SE ratio & Bootstrap-normal 
 \end{figure}
 
 
-\subsection{Stationarity test and qualitative view}
+\subsection{Qualitative view of stationarity}
 \subsubsection{\textcolor{red}{Method}}
-Rather than assuming i.i.d. events, we can evaluate if the main statistical properties of these time series remain constant over time. That is, if these series are stationary. To evaluate this qualitatively, we calculate a 36-month moving average of both the mean and the standard deviation of the signed error $\bar e_h$.
+Rather than assuming i.i.d. events or blocks, we can evaluate weather the main statistical properties of these time series remain constant over time. That is, if these series are stationary. 
 
-Additionally we can use standard test for stationarity, such as the ADF test and the KPSS.
-{\color{red}
-\begin{itemize}
-  \item Apply an intercept-only ADF test (unit-root null) with 12 lagged differences; check 6 and 18.
-  \item Apply a level KPSS test (constant-mean stationarity null) with Bartlett bandwidth 12; check 6 and 24.
-  \item Use approximate 5\% critical values of $-2.87$ (ADF) and $0.463$ (KPSS).
-\end{itemize}
-}
+To evaluate this qualitatively, we calculate a 36-month moving average of both the mean and the standard deviation of the signed error $\bar e_h$. 
 
 \subsubsection{\textcolor{red}{Results and Discussion}}
 \begin{figure}[H]
@@ -181,15 +172,10 @@ Additionally we can use standard test for stationarity, such as the ADF test and
 \label{fig:error-stationarity-rolling}
 \end{figure}
 
-The charts indicate that the average errors at the 3- and 6-month horizons are closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation in both the mean and the standard deviation. This indicates that the 3- and 6-month error series are closer to being stationary.
-{\color{red}
-\begin{itemize}
-  \item ADF statistics are $-5.469$, $-4.887$, and $-3.180$ (3, 6, 12 months): all reject a unit root at 5\%.
-  \item KPSS statistics are $0.086$, $0.087$, and $0.093$: none rejects level stationarity at 5\%.
-  \item All lag and bandwidth sensitivity checks give the same decisions.
-  \item The tests are compatible with level stationarity; rolling changes and overlapping windows limit stronger claims.
-\end{itemize}
-}
+The charts indicate that the average errors at the 3- and 6-month horizons are closer to zero and are more stable over time. There are periods of greater deviation, notably the years of 2002, 2019, and 2021 to 2023. On the other hand, the 12-month forecast has greater deviation in both the mean and the standard deviation. This indicates that the mean of 3- and 6-month error series are closer to being stationary.
+
+On the other hand, the trailing standard deviation has a greater deviation across all horizons. Indicating regime change in its distributions over time.  
+
 
 \subsection{Autocorrelation and partial autocorrelation}
 \subsubsection{\textcolor{red}{Method}}
@@ -247,7 +233,7 @@ A typical approach to time series analysis is to plot the ACF and PACF and asses
 
 With this background in mind, we calculate the ACF and PACF of the IPCA forecast errors at the 3-, 6-, and 12-month horizons.
 
-\subsubsection{\textcolor{red}{Results and Discussion}}
+\subsubsection{Results and Discussion}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.44\textheight,keepaspectratio]{../figures/ipca_forecast_error_stationarity_acf_pacf.png}
@@ -255,7 +241,35 @@ With this background in mind, we calculate the ACF and PACF of the IPCA forecast
 \label{fig:error-stationarity-acf-pacf}
 \end{figure}
 
-The charts indicate a strong resemblance to an AR(p) process since there is a continual decay of the ACF values and the PACF cuts off after lag 2. Indeed, this is partly expected since two consecutive 12-month forecast errors share 11 months of realized inflation and the same logic is valid for the following lags. This analysis shows that an AR(2) process might be adequate for modeling the time series and the next section combines AR(p) and MA(q) for a more comprehensive model.
+The charts suggest a resemblance to an MA($h-1$) process, since the ACF values generally decline until lag $h$. Indeed, this is partly expected because two consecutive 12-month forecast errors share 11 months of realized inflation, and the same logic applies at subsequent lags. The PACF is also strongest at the first two lags, suggesting that an AR(2) process may be worth considering, and the next section combines AR($p$) and MA($q$) terms in a more comprehensive model.
+
+However, it is important to note that the observed ACFs differ from the overlap-only benchmark shown in red. At the 3-month horizon, autocorrelation remains elevated beyond lag 3. At the 12-month horizon, it is weaker than the benchmark between lags 6 and 12 but persists after the benchmark reaches zero. These differences from the MA($h-1$) benchmark suggest that overlap alone does not fully explain the error process and may reflect changes in the underlying distribution over time.
+
+\subsection{Level stationarity tests}
+\subsubsection{Method}
+We also asses mean level stationarity using the augmented Dickey-Fuller (ADF) and KPSS tests. The ADF test has a AR(1) unit root ($\phi = 1$) as its null hypothesis, while the level KPSS test has stationarity around a constant mean as its null hypothesis. Using both provides complementary insights about whether the forecast-error series have drifiting means. 
+
+However, these do not inform about the standard deviation variance over time (heteroskedastic). This is important because the level qualitative view of the variance show wild changes over time. 
+
+\subsubsection{Results and Discussion}
+
+The ADF test rejects a unit root for the 3-, 6-, and 12-month forecast-error series, while the KPSS test does not reject level stationarity for any horizon. Together, these results are consistent with stationary errors over the sample, although the overlapping forecast windows can produce substantial autocorrelation.
+
+\begin{table}[ht]
+\centering
+\caption{Stationarity tests for cumulative IPCA forecast errors}
+\begin{tabular}{c r c r c}
+\hline
+Horizon & ADF statistic & Reject unit root? & KPSS statistic & Reject stationarity? \\
+\hline
+3 months  & -5.469 & Yes & 0.086 & No \\
+6 months  & -4.887 & Yes & 0.087 & No \\
+12 months & -3.180 & Yes & 0.093 & No \\
+\hline
+\end{tabular}
+\par\smallskip
+\footnotesize 5\% critical values: ADF = $-2.87$; KPSS = $0.463$.
+\end{table}
 
 
 \subsection{In sample ARMA Model}
@@ -279,8 +293,8 @@ Here $\mu_h$ is the mean error, $\phi_{i,h}$ and $\theta_{j,h}$ are the autoregr
 
 where \(\hat L\) is the model’s maximized likelihood and \(k\) is its number of estimated parameters. Better fit lowers AIC, while extra parameters raise it. 
 
-\subsubsection{\textcolor{red}{Results and Discussion}}
-In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the 3-, 6-, and 12-month errors. \languagefix{To qualitative visualize how these model behave}{To visualize how these models behave qualitatively}, we can plot \languagefix{their ACF's residuals and compare it}{the ACFs of their residuals and compare them} with the 95\% confidence interval of the White Noise process.
+\subsubsection{Results and Discussion}
+In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the 3-, 6-, and 12-month errors. To visualize how these models behave qualitatively, we can plot the ACFs of their residuals and compare them with the 95\% confidence interval of the White Noise process.
 
 \begin{figure}[H]
 \centering
@@ -289,20 +303,14 @@ In our case, the models with best fit were ARMA(3,2), ARMA(2,5), and ARMA(2,11) 
 \label{fig:arma-best-residual-acf}
 \end{figure}
 
-\languagefix{The plots indicates that the model's residuals indeed correlate strongly with white noise autocorrelations}{The plots suggest that the models' residual autocorrelations are broadly consistent with white noise}.
+The plots suggest that the models' residual autocorrelations are broadly consistent with white noise.
 
-\subsection{Focus and AR(1) comparison}
-\subsubsection{\textcolor{red}{Method}}
+\subsection{Focus, ARMA, and AR(1) comparison}
+\subsubsection{Method}
 
-\languagefix{As our last statistical exercise, we compare the inflation forecast of the Focus survey with}{As a final statistical exercise, we compare Focus inflation forecasts with} the AR(1) method proposed by \textcite{poledna2023}, \languagefix{where agents fit an AR(1) rule each quarter using Ordinary Least Squares (OLS) for producing the expected inflation}{in which agents fit an AR(1) rule each quarter using ordinary least squares (OLS) to produce expected inflation}.
-{\color{red}
-\begin{itemize}
-  \item Single-origin out-of-sample check: use the 31 October 2025 Focus survey for targets through October 2026.
-  \item Fit AR(1) by OLS to 287 realized monthly IPCA rates through September 2025; keep its coefficients fixed.
-  \item Recursively forecast 13 monthly rates and compound all paths from the September 2025 baseline.
-  \item Simulate 20,000 AR(1) paths for conditional 90\% prediction intervals.
-\end{itemize}
-}
+As a final statistical exercise, we compare Focus inflation forecasts with the AR(1) method proposed by \textcite{poledna2023}, in which agents fit an AR(1) rule each quarter using ordinary least squares (OLS) to produce expected inflation.
+
+We then conduct a single-origin, out-of-sample prediction exercise using the 31 October 2025 Focus survey for October 2025 through September 2026. The AR(1) was fit by OLS to 287 realized monthly IPCA rates through September 2025. The ARMA corrections use only completed 3-, 6-, and 12-month forecast errors available at that origin.
 
 \subsubsection{\textcolor{red}{Results and Discussion}}
 Figure~\ref{fig:focus-ar1-3m-time-series} shows the plotted results for the 3-month horizon.
@@ -310,43 +318,36 @@ Figure~\ref{fig:focus-ar1-3m-time-series} shows the plotted results for the 3-mo
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{../figures/ipca_focus_vs_ar1_3m_timeseries.png}
-\caption{\textcolor{red}{Three-month cumulative IPCA on matched monthly forecast origins. The first two panels compare realized inflation (solid black) with AR(1) and Focus predictions (dashed); the third compares signed errors, defined as forecast minus realized inflation.}}
+\caption{Three-month cumulative IPCA on matched monthly forecast origins. The first two panels compare realized inflation (solid black) with AR(1) and Focus predictions (dashed). The third compares signed errors, defined as forecast minus realized inflation.}
 \label{fig:focus-ar1-3m-time-series}
 \end{figure}
 
-The comparison \languagefix{show}{shows} that Focus has lower MAE at 3 months (0.385 vs. 0.589 p.p.), indicating that \languagefix{the forecasts produced by market}{market forecasts} outperform this simple fitted AR(1) rule. This suggests that a model similar to that proposed \languagefix{in}{by} \languagefix{Poledna et al adpted}{Poledna et al., adapted} \languagefix{for Brazil could}{for Brazil, could} incorporate the Focus forecasts with better results.
-{\color{red}
-\begin{itemize}
-  \item By October 2026, cumulative IPCA was 4.72\%; Focus forecast 4.25\% and AR(1) forecast 6.58\%.
-  \item Endpoint errors were $-0.48$ p.p. (Focus) and $+1.85$ p.p. (AR(1)).
-  \item Across the 13 monthly targets, MAE was 0.237 p.p. for Focus and 0.318 p.p. for AR(1).
-  \item The AR(1) 90\% interval for cumulative October 2026 IPCA was $[1.95,11.29]$\%; it is conditional on fixed coefficients.
-  \item This single forecast origin illustrates the paths; it does not rank average forecast performance.
-\end{itemize}
-}
+The comparison shows that Focus has lower MAE at 3 months (0.385 vs. 0.589 p.p.), indicating that market forecasts outperform this simple fitted AR(1) rule. This suggests that a model similar to that proposed by Poledna et al., adapted for Brazil, could incorporate the Focus forecasts for forescasted inflation with better results.
+
+Figure~\ref{fig:focus-ar1-october-2025-path} compares the 31 October 2025 Focus forecast, its ARMA-corrected endpoints, and the AR(1) forecast with realized IPCA. By September 2026, cumulative inflation since September 2025 was 4.58\%, compared with forecasts of 3.90\% from Focus, 5.08\% from Focus + ARMA, and 6.05\% from AR(1). The red markers also show the ARMA-corrected 3- and 6-month forecasts. The realized 12-month outcome lies within the AR(1) 90\% prediction interval.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.67\textheight,keepaspectratio]{../figures/ipca_focus_ar1_realized_202510_202610.png}
-\caption{\textcolor{red}{Monthly (top) and cumulative (bottom) IPCA from October 2025 through October 2026, using September 2025 as the cumulative baseline. Black dashed lines show realizations; blue shows the 31 October 2025 Focus forecast; orange shows the AR(1) forecast fitted through September 2025. Orange shading is the conditional AR(1) 90\% prediction interval.}}
+\includegraphics[width=\textwidth,height=0.67\textheight,keepaspectratio]{../figures/ipca_focus_arma_ar1_realized_202510_202609.png}
+\caption{Monthly (top) and cumulative (bottom) IPCA from October 2025 through September 2026, using September 2025 as the cumulative baseline. Black dashed lines show realizations, blue shows the 31 October 2025 Focus forecast, and orange shows the AR(1) forecast fitted through September 2025. Red markers show the Focus + ARMA cumulative forecasts at 3, 6, and 12 months. Orange shading is the conditional AR(1) 90\% prediction interval.}
 \label{fig:focus-ar1-october-2025-path}
 \end{figure}
 
-
-
 \clearpage
 \section{\textcolor{red}{Conclusion}}
-{\color{red}
-\begin{itemize}
-  \item Focus error grows with horizon: MAE is \ReportMaeThree{}, \ReportMaeSix{}, and \ReportMaeTwelve{} p.p. at 3, 6, and 12 months.
-  \item The 12-month mean signed error is \ReportMeanTwelve{} p.p.; Focus underpredicts inflation on average.
-  \item Circular block bootstrap raises the mean-error SE at every horizon; all three percentile 95\% intervals remain below zero.
-  \item ADF and KPSS tests are compatible with level stationarity, while rolling changes and overlapping windows make an i.i.d. interpretation implausible.
-  \item ARMA residual ACFs weaken in sample; forecast skill of the reported fits remains untested here.
-  \item Focus has lower 3-month MAE than AR(1) on 219 matched origins (0.385 versus 0.589 p.p.).
-  \item At the October 2026 endpoint of one fixed-origin path, Focus is closer than AR(1); this does not establish average performance.
-\end{itemize}
-}
+
+Inflation and inflation expectations are important aspects of the Brazilian economy from both mainstream and complexity economics perspectives. We use a range of statistical techniques to examine how Focus forecast errors behave over time.
+
+We use both naive normal inference and block bootstrap inference to find that Focus forecasts tend to underestimate realized inflation and that forecast errors are generally smaller at shorter horizons.
+
+A trailing-window analysis shows that the mean and standard deviation of forecast errors vary over time. The mean stays closer to zero, especially at the 3- and 6-month horizons, while the standard deviation varies more substantially. This suggests that the mean is more stable over the sample than the variance.
+
+We plot the ACF and PACF and find features resembling the MA($h-1$) overlap benchmark and an AR(2) process, alongside important differences. We then fit ARMA($p,q$) models to the errors and find reduced residual autocorrelation.
+
+We then compare Focus forecasts with an AR(1) rule inspired by Poledna et al. and find that Focus has lower mean absolute error at the 3-month horizon, suggesting that Focus expectations could eventually be incorporated into a macroeconomic agent-based model.
+
+Finally, we compare Focus, ARMA-corrected Focus, and AR(1) forecasts at one out-of-sample origin. At the September 2026 endpoint, the ARMA-corrected forecast is closest to realized cumulative inflation, while Focus and the realization both lie within the AR(1) 90\% prediction interval.
+
 
 \nocite{*}
 \printbibliography[title={References}]
