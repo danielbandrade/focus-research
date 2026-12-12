@@ -74,12 +74,38 @@
     {complex_system_infographic_slide.pdf}
 \end{frame}
 
-\figurebullets{Forecast error: Focus minus realized IPCA}
-  {ipca_rolling_12m_forecast_realized_error.png}{
-    \item 279 monthly origins, November 2001 to January 2025
-    \item Negative errors mean underprediction
-    \item Mean signed error at 12 months: $-1.033$ percentage points
-  }
+\begin{frame}{Forecast error: Focus minus realized IPCA}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.59\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
+        {ipca_rolling_12m_forecast_realized_error.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item 279 monthly origins, November 2001 to January 2025
+      \end{itemize}
+      \vspace{0.45cm}
+      \centering
+      {\footnotesize\bfseries Descriptive statistics (p.p.)\par}
+      \vspace{0.12cm}
+      {\scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \renewcommand{\arraystretch}{1.5}
+      \begin{tabular}{@{}r r r r r@{}}
+        \hline
+        $h$ & $\bar e$ & SD$(e)$ & MAE & SD$(|e|)$ \\
+        \hline
+        3m  & $-0.165$ & $0.633$ & $0.434$ & $0.489$ \\
+        6m  & $-0.436$ & $1.416$ & $0.953$ & $1.133$ \\
+        12m & $-1.033$ & $2.682$ & $1.794$ & $2.243$ \\
+        \hline
+      \end{tabular}\par}
+      \vspace{0.2cm}
+      {\scriptsize Negative $\bar e$ indicates underprediction.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
 
 \begin{frame}{Block bootstrap confirms underprediction}
   \begin{columns}[T,onlytextwidth]
