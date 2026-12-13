@@ -59,12 +59,9 @@
   \vfill
   {\Large\color{SeminarRed}\inserttitle\par}
   \vspace{1em}
-  {\Huge\bfseries Focus IPCA forecast errors\par}
+  {\Huge\bfseries Statistical explorations of\\Focus IPCA Forecasts Errors\par}
   \vspace{1em}
-  \begin{itemize}
-    \item Daniel Andrade
-    \item From Gaussian inference to ARMA and an AR(1) comparison
-  \end{itemize}
+  {\large Daniel Andrade\par}
   \vfill
 \end{frame}
 
@@ -79,7 +76,7 @@
     \begin{column}{0.59\textwidth}
       \centering
       \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
-        {ipca_rolling_12m_forecast_realized_error.png}
+        {ipca_signed_errors_three_horizons.png}
     \end{column}
     \begin{column}{0.40\textwidth}
       \begin{itemize}
@@ -137,24 +134,6 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Time-series statistics crash course}
-  \small
-  \begin{itemize}
-    \setlength{\itemsep}{0.3em}
-    \item \textbf{Lags and overlap.} Adjacent $h$-month errors share $h-1$ realized months, a source of serial dependence
-    \item \textbf{Strong stationarity.} Every joint distribution is unchanged by a time shift:
-      $(e_{t_1},\ldots,e_{t_m})\overset{d}{=}(e_{t_1+k},\ldots,e_{t_m+k})$
-    \item \textbf{Weak stationarity.} Mean, variance, and lag covariance are stable:
-      $\mathbb{E}[e_t]=\mu,\ \operatorname{Var}(e_t)=\sigma^2,\ \operatorname{Cov}(e_t,e_{t-k})=\gamma(k)$
-    \item \textbf{ACF and PACF.} $\rho(k)=\gamma(k)/\gamma(0)$ measures lag correlation. PACF removes shorter-lag effects
-    \item \textbf{White-noise shocks.} $\varepsilon_t\sim\mathrm{WN}(0,\sigma_\varepsilon^2)$ means zero mean, constant variance, and no correlation across nonzero lags
-    \item \textbf{ARMA.} $e_t=c+\sum_{i=1}^{p}\phi_i e_{t-i}+\varepsilon_t+
-      \sum_{j=1}^{q}\theta_j\varepsilon_{t-j}$. Residual ACF checks for serial correlation
-    \item \textbf{Block bootstrap.} Resample consecutive blocks
-      $\mathbf B_s=(e_s,\ldots,e_{s+L-1})$ to preserve dependence
-  \end{itemize}
-\end{frame}
-
 \figurebullets{Error moments change over time}
   {ipca_forecast_error_stationarity_rolling.png}{
     \item Weak stationarity requires a constant mean and variance, with autocovariance depending only on the time lag
@@ -171,9 +150,15 @@
 
 \figurebullets{ARMA captures much of the linear dependence}
   {ipca_forecast_error_arma_best_residual_acf.png}{
-    \item AICc selects ARMA(3,2), ARMA(2,5), and ARMA(2,11) for the three horizons
-    \item Residual ACFs are broadly within white-noise reference bounds
-    \item These are in-sample diagnostics; forecast gains remain untested
+    \setlength{\itemsep}{0.4em}
+    \item \textbf{ARMA($p,q$):}
+      {\small\par\vspace{0.1em}
+      $\begin{array}{@{}l@{}}
+        e_t = c + \sum\nolimits_{i=1}^{p}\phi_i e_{t-i} \\
+        \qquad + \varepsilon_t + \sum\nolimits_{j=1}^{q}\theta_j\varepsilon_{t-j}
+      \end{array}$\par}
+    \item AICc selects ARMA(3,2) for 3 months, ARMA(2,5) for 6 months, and ARMA(2,11) for 12 months
+    \item In-sample residual ACFs are broadly within white-noise reference bounds
   }
 
 \begin{frame}{Focus and an AR(1) forecasting rule}
@@ -181,7 +166,7 @@
     \begin{column}{0.62\textwidth}
       \centering
       \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
-        {ipca_focus_vs_ar1_3m_timeseries.png}
+        {ipca_focus_ar1_three_horizons.png}
     \end{column}
     \begin{column}{0.35\textwidth}
       \begin{itemize}
@@ -203,25 +188,83 @@
       \end{tabular}\par}
       \vspace{0.25cm}
       {\scriptsize MAE in p.p. Gain is AR(1) minus Focus.\\
+       95\% percentile CI from a paired circular block bootstrap\\
+       (12-month blocks, $B=10{,}000$).\\
        The 12-month CI includes zero.\par}
     \end{column}
   \end{columns}
 \end{frame}
 
-\figurebullets{A single out-of-sample forecast path}
-  {ipca_focus_arma_ar1_realized_202510_202609.png}{
-    \item At the 31 October 2025 origin, ARMA uses only completed forecast errors
-    \item At 12 months: realized $4.58\%$, Focus $3.90\%$, Focus + ARMA $5.08\%$, AR(1) $6.05\%$
-    \item The outcome is inside the AR(1) 90\% prediction interval. One origin is illustrative
-  }
+\begin{frame}{A single out-of-sample forecast path}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.59\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]
+        {ipca_focus_arma_ar1_realized_202510_202609.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item At the 31 October 2025 origin, ARMA uses only completed forecast errors
+      \end{itemize}
+      \vspace{0.35cm}
+      \centering
+      {\scriptsize\bfseries Cumulative IPCA (\%)\par}
+      \vspace{0.12cm}
+      {\scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \renewcommand{\arraystretch}{1.5}
+      \begin{tabular}{@{}l r r r@{}}
+        \hline
+                     & 3m & 6m & 12m \\
+        \hline
+        Realized     & $0.60$ & $2.53$ & $4.58$ \\
+        Focus        & $0.86$ & $2.24$ & $3.90$ \\
+        Focus + ARMA & $0.99$ & $2.55$ & $5.08$ \\
+        AR(1)        & $1.47$ & $2.97$ & $6.05$ \\
+        \hline
+      \end{tabular}\par}
+      \vspace{0.25cm}
+      {\scriptsize The 12-month outcome is inside the AR(1) 90\% prediction interval. One origin is illustrative.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
 
 \begin{frame}{Conclusions}
   \begin{itemize}
     \setlength{\itemsep}{0.8em}
-    \item Focus tends to underpredict IPCA at 3, 6, and 12 months. The block-bootstrap intervals for mean signed error all lie below zero
-    \item Forecast errors show serial dependence beyond what overlapping outcomes alone explain. The rolling standard deviation also changes substantially over time
-    \item ARMA fits reduce in-sample residual autocorrelation. Focus + ARMA was closest to realized 12-month IPCA at one origin, so broader gains need multi-origin tests
-    \item Focus has lower MAE than the simple AR(1) rule at all three horizons. The 12-month gain remains uncertain because its bootstrap interval includes zero
+    \item Focus tends to \textbf{underestimate IPCA} at all three horizons. Mean absolute error decreases at \textbf{shorter horizons}
+    \item Mean forecast errors show some stationarity properties, but \textbf{serial dependence persists beyond overlap} and \textbf{rolling SD changes} substantially over time
+    \item \textbf{ARMA seems a good fit} for the in-sample exercise. Focus has \textbf{lower MAE} than the simple AR(1) rule at all three horizons, while Focus + ARMA was closest to realized 12-month IPCA at one origin
+    \item Focus forecast errors may be approximated as \textbf{stationary over short periods}, but understanding their changing dynamics calls for a \textbf{time-varying structural model}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Time-series statistics crash course}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.3em}
+    \item \textbf{Lags and overlap.} Adjacent $h$-month errors share $h-1$ realized months, a source of serial dependence
+    \item \textbf{Strong stationarity.} Every joint distribution is unchanged by a time shift:
+      $(e_{t_1},\ldots,e_{t_m})\overset{d}{=}(e_{t_1+k},\ldots,e_{t_m+k})$
+    \item \textbf{Weak stationarity.} Mean, variance, and lag covariance are stable:
+      $\mathbb{E}[e_t]=\mu,\ \operatorname{Var}(e_t)=\sigma^2,\ \operatorname{Cov}(e_t,e_{t-k})=\gamma(k)$
+    \item \textbf{ACF and PACF.} $\rho(k)=\gamma(k)/\gamma(0)$ measures lag correlation. PACF removes shorter-lag effects
+    \item \textbf{White-noise shocks.} $\varepsilon_t\sim\mathrm{WN}(0,\sigma_\varepsilon^2)$ means zero mean, constant variance, and no correlation across nonzero lags
+    \item \textbf{ARMA.} $e_t=c+\sum_{i=1}^{p}\phi_i e_{t-i}+\varepsilon_t+
+      \sum_{j=1}^{q}\theta_j\varepsilon_{t-j}$. Residual ACF checks for serial correlation
+    \item \textbf{Block bootstrap.} Resample consecutive blocks
+      $\mathbf B_s=(e_s,\ldots,e_{s+L-1})$ to preserve dependence
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.85em}
+    \item Banco Central do Brasil. \href{https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado}{\emph{Expectativas de mercado}}. Focus survey data
+    \item Instituto Brasileiro de Geografia e Estatística. \href{https://sidra.ibge.gov.br/tabela/1737}{\emph{IPCA, SIDRA table 1737}}. Realized inflation data
+    \item Poledna, S., Miess, M. G., Hommes, C., and Rabitsch, K. (2023). \href{https://doi.org/10.1016/j.euroecorev.2022.104306}{Economic forecasting with an agent-based model}. \emph{European Economic Review}, 151, 104306
+    \item Carvalho, F. A., and Minella, A. (2012). \href{https://doi.org/10.1016/j.jimonfin.2012.02.006}{Survey forecasts in Brazil: A prismatic assessment of epidemiology, performance, and determinants}. \emph{Journal of International Money and Finance}, 31(6), 1371--1391
   \end{itemize}
 \end{frame}
 
