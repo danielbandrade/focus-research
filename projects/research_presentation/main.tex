@@ -81,8 +81,9 @@
     \begin{column}{0.40\textwidth}
       \begin{itemize}
         \item 279 monthly origins, November 2001 to January 2025
+        \item At origin $t$, the signed $h$-month error is cumulative Focus forecast minus cumulative realized IPCA: $e_{t,h}=\pi^e_{t,h}-\pi_{t,h}$
       \end{itemize}
-      \vspace{0.45cm}
+      \vspace{0.25cm}
       \centering
       {\footnotesize\bfseries Descriptive statistics (p.p.)\par}
       \vspace{0.12cm}
@@ -235,8 +236,9 @@
     \setlength{\itemsep}{0.8em}
     \item Focus tends to \textbf{underestimate IPCA} at all three horizons. Mean absolute error decreases at \textbf{shorter horizons}
     \item Mean forecast errors show some stationarity properties, but \textbf{serial dependence persists beyond overlap} and \textbf{rolling SD changes} substantially over time
-    \item \textbf{ARMA seems a good fit} for the in-sample exercise. Focus has \textbf{lower MAE} than the simple AR(1) rule at all three horizons, while Focus + ARMA was closest to realized 12-month IPCA at one origin
-    \item Focus forecast errors may be approximated as \textbf{stationary over short periods}, but understanding their changing dynamics calls for a \textbf{time-varying structural model}
+    \item \textbf{ARMA seems a good fit} for the in-sample exercise. Focus has \textbf{lower MAE} than the simple AR(1) rule, while Focus + ARMA was closest to realized 12-month IPCA in the out-of-sample exercise 
+    \item Focus forecast errors may be approximated as \textbf{stationary over short periods}, but understanding their changing dynamics calls for a \textbf{time-varying structural model}. 
+    \item \textbf{Focus' data can be used for enriching ABMs for the Brazilian economy}
   \end{itemize}
 \end{frame}
 
