@@ -61,19 +61,19 @@
 
   \draw[softgray,line width=0.8pt] (0.3,0.65) rectangle (16.15,10.75);
   \node[anchor=west,font=\rmfamily\bfseries\fontsize{16}{18}\selectfont]
-    at (0.85,10.13) {Inflation feedback loop};
+    at (0.85,10.13) {Inflation $\times$ Expectations};
   \draw[SeminarRed,line width=1.6pt] (0.85,9.72) -- (15.6,9.72);
 
-  \node[circle,draw=SeminarRed,line width=1.2pt,fill=SeminarRed,minimum size=3cm]
+  \node[circle,draw=SeminarRed,line width=1.2pt,fill=white,minimum size=3cm]
     (inflation) at (3.2,5.35) {};
   \node[circle,draw=SeminarRed,line width=1.2pt,fill=white,minimum size=3cm]
     (expected) at (13.25,5.35) {};
   \draw[arrow] (4.32,6.36) .. controls (6.5,7.83) and (9.95,7.83) .. (12.13,6.36);
   \draw[arrow] (12.13,4.34) .. controls (9.95,2.87) and (6.5,2.87) .. (4.32,4.34);
-  \node[text=white,font=\rmfamily\bfseries\normalsize] at (3.2,5.62) {Inflation};
-  \node[text=white,font=\rmfamily\small] at (3.2,5.06) {IPCA};
-  \node[font=\rmfamily\bfseries\normalsize] at (13.25,5.65)
+  \node[text=black,font=\rmfamily\bfseries\normalsize] at (3.2,5.62) {Inflation};
+  \node[text=black,font=\rmfamily\small] at (3.2,5.06) {IPCA};
+  \node[text=black,font=\rmfamily\bfseries\normalsize] at (13.25,5.65)
     {Expected\\inflation};
-  \node[font=\rmfamily\small] at (13.25,4.77) {Focus};
+  \node[text=black,font=\rmfamily\small] at (13.25,4.77) {Focus};
 \end{tikzpicture}
 \end{document}

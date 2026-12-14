@@ -1,4 +1,4 @@
-# Matched Focus, AR(1), and realized cumulative IPCA for slide 8.
+# Matched Focus and AR(1) signed errors for slide 8.
 comparison <- read.csv("../../projects/data/ipca_focus_vs_ar1_200611_202501.csv")
 stopifnot(nrow(comparison) == 219L)
 dates <- as.Date(paste0(comparison$forecast_month, "-01"))
@@ -11,23 +11,22 @@ oldpar <- par(mfrow = c(3, 1), mar = c(1.3, 5.0, 2.0, 0.45),
               oma = c(2.3, 0.1, 0.1, 0.1), family = "serif", las = 1,
               cex.axis = 0.9)
 for (h in horizons) {
-  realized <- comparison[[paste0("realized_", h, "m_pct")]]
-  focus <- comparison[[paste0("forecast_", h, "m_pct")]]
-  ar1 <- comparison[[paste0("ar1_forecast_", h, "m_pct")]]
-  stopifnot(all(is.finite(c(realized, focus, ar1))))
-  plot(dates, realized, type = "n", xaxt = "n", xlab = "", ylab = "%",
-       xlim = range(dates), ylim = range(c(realized, focus, ar1)))
+  focus_error <- comparison[[paste0("error_", h, "m_pp")]]
+  ar1_error <- comparison[[paste0("ar1_error_", h, "m_pp")]]
+  stopifnot(all(is.finite(c(focus_error, ar1_error))))
+  plot(dates, focus_error, type = "n", xaxt = "n", xlab = "", ylab = "p.p.",
+       xlim = range(dates), ylim = range(c(0, focus_error, ar1_error)))
   abline(v = ticks, col = "#E8E8E8", lwd = 0.8)
-  lines(dates, realized, col = "#171717", lwd = 1.6)
-  lines(dates, focus, col = "#245A9C", lwd = 1.5, lty = 2)
-  lines(dates, ar1, col = "#D97721", lwd = 1.5, lty = 3)
+  abline(h = 0, col = "#CC0100", lty = 2, lwd = 1.2)
+  lines(dates, focus_error, col = "#9BBFE0", lwd = 1.7)
+  lines(dates, ar1_error, col = "#E5B78D", lwd = 1.7)
   mtext(sprintf("%d months", h), side = 3, line = 0.15, adj = 0,
         font = 2, cex = 1.0)
   if (h == 3L) {
-    legend("topright", c("Realized", "Focus", "AR(1)"),
-           col = c("#171717", "#245A9C", "#D97721"),
-           lty = c(1, 2, 3), lwd = 1.6, horiz = TRUE, bty = "n",
-           cex = 0.9, inset = c(0, -0.23), xpd = NA)
+    legend("topright", c("Focus error", "AR(1) error"),
+           col = c("#9BBFE0", "#E5B78D"), lty = 1, lwd = 1.7,
+           horiz = TRUE, bty = "n", cex = 0.9,
+           inset = c(0, -0.23), xpd = NA)
   }
   if (h == 12L) axis.Date(1, at = ticks, format = "%Y", las = 1)
 }
